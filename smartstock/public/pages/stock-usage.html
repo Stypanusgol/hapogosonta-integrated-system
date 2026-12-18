@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Penggunaan (Stock Usage)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/font/fonts.css" />
+    <link rel="stylesheet" href="../css/app.css" />
+    <link rel="stylesheet" href="../css/komponen.css" />
+    <link rel="stylesheet" href="../css/bahan-baku.css" />
+    <link rel="stylesheet" href="../css/stock-in.css" />
+    <link rel="stylesheet" href="../css/stock-usage.css" />
+    <meta name="theme-color" content="#1b4332" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="256x256"
+      href="../assets/img/tab-icon.png"
+    />
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SmartStock" />
+    <script src="../js/core/pwa.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar"></aside>
+
+      <div class="main">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="konten-halaman">
+          <!-- ===== Judul halaman ===== -->
+          <section class="halaman-kepala">
+            <div>
+              <h1>Penggunaan (Stock Usage)</h1>
+              <p>
+                Catatan bahan baku yang terpakai. Pesanan dari Roadside
+                Angkringan dicatat otomatis berdasarkan resep menu. Pemakaian di
+                luar pesanan pelanggan (sampel, testing resep, konsumsi
+                internal) dicatat manual lengkap dengan alasannya.
+              </p>
+            </div>
+            <div class="aksi-kepala">
+              <button type="button" class="btn-garis" id="btnFoto">
+                <i class="fa-solid fa-camera"></i> Scan Foto Catatan
+              </button>
+              <button type="button" class="btn-garis" id="btnPesanan">
+                <i class="fa-solid fa-receipt"></i> Catat Pesanan Manual
+              </button>
+              <button type="button" class="btn-utama" id="btnTambah">
+                <i class="fa-solid fa-pen-to-square"></i> Catat Penggunaan
+                Manual
+              </button>
+            </div>
+          </section>
+
+          <!-- ===== Ringkasan ===== -->
+          <section
+            class="grid-ringkas"
+            id="ringkasan"
+            aria-label="Ringkasan penggunaan"
+          ></section>
+          <p class="catatan-ringkasan" id="catatanRingkasan" hidden>
+            <i class="fa-solid fa-circle-info"></i> Angka ringkasan dihitung
+            dari catatan terbaru yang dimuat. Klik "Muat catatan lebih lama" di
+            bawah untuk angka yang lebih lengkap.
+          </p>
+
+          <!-- ===== Sinkronisasi pesanan Roadside ===== -->
+          <section
+            class="kartu-dash panel-sinkron"
+            id="panelSinkron"
+            aria-label="Sinkronisasi pesanan Roadside"
+          ></section>
+
+          <!-- ===== Total per bahan ===== -->
+          <section class="kartu-dash panel-bahan" id="panelBahan" hidden>
+            <div class="panel-bahan-kepala">
+              <div>
+                <h2>Total penggunaan per bahan</h2>
+                <p id="teksPeriodeBahan"></p>
+              </div>
+              <button
+                type="button"
+                class="btn-garis kecil"
+                id="btnSemuaBahan"
+                hidden
+              ></button>
+            </div>
+            <div class="daftar-bahan-pakai" id="daftarBahanPakai"></div>
+          </section>
+
+          <!-- ===== Riwayat ===== -->
+          <section class="kartu-dash">
+            <div class="toolbar">
+              <label class="cari-lokal">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                  type="search"
+                  id="inputCari"
+                  placeholder="Cari menu, bahan, alasan, atau pencatat..."
+                  autocomplete="off"
+                />
+              </label>
+              <select class="pilih" id="filterJenis" aria-label="Filter jenis">
+                <option value="">Semua jenis</option>
+                <option value="otomatis">Otomatis (pesanan)</option>
+                <option value="manual">Manual</option>
+              </select>
+              <select
+                class="pilih"
+                id="filterBahan"
+                aria-label="Filter bahan"
+              ></select>
+              <select class="pilih" id="filterPeriode" aria-label="Periode">
+                <option value="bulan">Bulan ini</option>
+                <option value="7">7 hari terakhir</option>
+                <option value="30">30 hari terakhir</option>
+                <option value="semua">Semua yang dimuat</option>
+              </select>
+            </div>
+
+            <div class="bar-pilih" id="barPilih" hidden>
+              <strong id="jumlahPilih">0 catatan dipilih</strong>
+              <div class="bar-pilih-aksi">
+                <button
+                  type="button"
+                  class="btn-garis kecil"
+                  id="btnBatalPilih"
+                >
+                  Batal pilih
+                </button>
+                <button type="button" class="btn-bahaya" id="btnHapusTerpilih">
+                  <i class="fa-solid fa-trash-can"></i> Hapus yang dipilih
+                </button>
+              </div>
+            </div>
+            <div id="areaDaftar" aria-live="polite"></div>
+            <p class="info-jumlah" id="infoJumlah"></p>
+            <div class="muat-lagi">
+              <button type="button" class="btn-garis" id="btnMuatLagi" hidden>
+                <i class="fa-solid fa-clock-rotate-left"></i> Muat catatan lebih
+                lama
+              </button>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ===== Modal catat penggunaan manual ===== -->
+    <dialog class="modal lebar" id="dlgPakai" aria-labelledby="judulPakai">
+      <form id="formPakai" novalidate>
+        <div class="modal-kepala">
+          <h2 id="judulPakai">Catat Penggunaan Manual</h2>
+          <button
+            type="button"
+            class="btn-ikon"
+            id="btnTutupForm"
+            aria-label="Tutup"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="modal-isi">
+          <p class="catatan-pencatat" id="infoPencatat"></p>
+
+          <div class="form-grid">
+            <div class="field" data-field="tanggal">
+              <label for="fTanggal">Tanggal penggunaan <b>*</b></label>
+              <input type="date" id="fTanggal" />
+              <p class="galat" hidden></p>
+            </div>
+
+            <div class="field" data-field="kategori">
+              <label for="fKategori">Keperluan <b>*</b></label>
+              <select id="fKategori">
+                <option value="">Pilih keperluan...</option>
+                <option value="sampel">Sampel produk</option>
+                <option value="testing">Testing resep</option>
+                <option value="internal">Konsumsi internal karyawan</option>
+                <option value="catatan">Catatan tertulis (dari foto)</option>
+                <option value="lainnya">Keperluan operasional lainnya</option>
+              </select>
+              <p class="galat" hidden></p>
+            </div>
+
+            <div class="field span-2" data-field="alasan">
+              <label for="fAlasan">Alasan <b>*</b></label>
+              <input
+                type="text"
+                id="fAlasan"
+                maxlength="200"
+                autocomplete="off"
+                placeholder="Contoh: uji rasa resep Es Kopi Aren baru"
+              />
+              <p class="galat" hidden></p>
+            </div>
+          </div>
+
+          <div class="beli-editor">
+            <div class="beli-editor-kepala">
+              <h3>Bahan yang dipakai</h3>
+              <button type="button" class="btn-garis kecil" id="btnTambahBaris">
+                <i class="fa-solid fa-plus"></i> Tambah bahan
+              </button>
+            </div>
+            <p class="bantuan">
+              Pilih bahan lalu isi jumlah beserta satuannya (misalnya 200 g atau
+              1 kg). Jumlah tidak boleh melebihi stok yang tercatat.
+            </p>
+            <div id="barisPakai"></div>
+            <p class="galat" id="galatBaris" hidden></p>
+          </div>
+
+          <div class="kotak-preview" id="preview" aria-live="polite"></div>
+        </div>
+
+        <div class="modal-kaki">
+          <button type="button" class="btn-garis" id="btnBatalForm">
+            Batal
+          </button>
+          <button type="submit" class="btn-utama" id="btnSimpan">
+            <i class="fa-solid fa-floppy-disk"></i> Simpan Penggunaan
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- ===== Modal catat pesanan manual (menu + harga, stok berkurang sesuai resep) ===== -->
+    <dialog class="modal lebar" id="dlgPesanan" aria-labelledby="judulPesanan">
+      <form id="formPesanan" novalidate>
+        <div class="modal-kepala">
+          <h2 id="judulPesanan">Catat Pesanan Manual</h2>
+          <button
+            type="button"
+            class="btn-ikon"
+            id="btnTutupPesanan"
+            aria-label="Tutup"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="modal-isi">
+          <p class="catatan-pencatat" id="infoPencatatPesanan"></p>
+          <p class="bantuan">
+            Untuk pesanan yang sudah dibayar tetapi tidak masuk lewat Roadside
+            (misalnya dititip atau dipesan lewat chat). Pilih menu dan jumlah,
+            harga terisi otomatis. Setelah disimpan, bahan baku berkurang sesuai
+            resep menu.
+          </p>
+
+          <div class="form-grid">
+            <div class="field" data-field="tanggalPesanan">
+              <label for="fTanggalPesanan">Tanggal pesanan <b>*</b></label>
+              <input type="date" id="fTanggalPesanan" />
+              <p class="galat" hidden></p>
+            </div>
+
+            <div class="field" data-field="namaPesanan">
+              <label for="fNamaPesanan">Atas nama (opsional)</label>
+              <input
+                type="text"
+                id="fNamaPesanan"
+                maxlength="60"
+                autocomplete="off"
+                placeholder="Contoh: Kak Rina"
+              />
+              <p class="galat" hidden></p>
+            </div>
+          </div>
+
+          <div class="beli-editor">
+            <div class="beli-editor-kepala">
+              <h3>Menu yang dipesan</h3>
+              <button type="button" class="btn-garis kecil" id="btnTambahMenu">
+                <i class="fa-solid fa-plus"></i> Tambah menu
+              </button>
+            </div>
+            <div id="barisPesanan"></div>
+            <p class="galat" id="galatBarisPesanan" hidden></p>
+          </div>
+
+          <div
+            class="kotak-preview"
+            id="ringkasPesanan"
+            aria-live="polite"
+          ></div>
+        </div>
+
+        <div class="modal-kaki">
+          <button type="button" class="btn-garis" id="btnBatalPesanan">
+            Batal
+          </button>
+          <button type="submit" class="btn-utama" id="btnSimpanPesanan">
+            <i class="fa-solid fa-check"></i> Simpan Pesanan
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- ===== Modal scan foto catatan ===== -->
+    <dialog class="modal lebar" id="dlgFoto" aria-labelledby="judulFoto">
+      <div class="modal-kepala">
+        <h2 id="judulFoto">Scan Foto Catatan</h2>
+        <button
+          type="button"
+          class="btn-ikon"
+          id="btnTutupFoto"
+          aria-label="Tutup"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-isi">
+        <!-- Langkah 1: ambil / pilih foto -->
+        <div id="langkahFoto1">
+          <p class="bantuan">
+            Foto kertas catatan pemakaian. Bisa menu + jumlah (<em
+              >americano 2x</em
+            >) atau bahan + takaran (<em>kopi 30g</em>, <em>susu 200 ml</em>).
+            Satu baris satu catatan. Hasil bacaan ditampilkan dulu untuk Anda
+            periksa, stok belum berkurang sebelum Anda simpan.
+          </p>
+
+          <div class="foto-pilih">
+            <button type="button" class="btn-utama" id="btnAmbilFoto">
+              <i class="fa-solid fa-camera"></i> Ambil Foto
+            </button>
+            <button type="button" class="btn-garis" id="btnPilihFoto">
+              <i class="fa-solid fa-image"></i> Pilih dari Galeri
+            </button>
+            <input
+              type="file"
+              id="inputFotoKamera"
+              accept="image/*"
+              capture="environment"
+              hidden
+            />
+            <input type="file" id="inputFotoGaleri" accept="image/*" hidden />
+          </div>
+
+          <div class="foto-preview" id="fotoPreview" hidden>
+            <img id="fotoImg" alt="Pratinjau foto catatan" />
+          </div>
+
+          <p class="catatan-foto-tips">
+            <i class="fa-solid fa-lightbulb"></i> Tips: cahaya terang, kertas
+            lurus dan memenuhi frame, tulisan tidak terpotong, satu baris satu
+            catatan.
+          </p>
+          <p class="galat-umum" id="galatFoto" hidden></p>
+        </div>
+
+        <!-- Langkah 2: periksa hasil bacaan -->
+        <div id="langkahFoto2" hidden>
+          <div id="hasilFoto" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="modal-kaki">
+        <button type="button" class="btn-garis" id="btnFotoUlang" hidden>
+          <i class="fa-solid fa-rotate-left"></i> Foto Ulang
+        </button>
+        <button type="button" class="btn-garis" id="btnFotoBatal">Batal</button>
+        <button type="button" class="btn-utama" id="btnFotoBaca" disabled>
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Baca Foto
+        </button>
+        <button type="button" class="btn-utama" id="btnFotoPakai" hidden>
+          <i class="fa-solid fa-arrow-right"></i> Lanjut ke Form
+        </button>
+      </div>
+    </dialog>
+
+    <!-- ===== Modal detail ===== -->
+    <dialog class="modal lebar" id="dlgDetail" aria-labelledby="judulDetail">
+      <div class="modal-kepala">
+        <h2 id="judulDetail">Detail Penggunaan</h2>
+        <button
+          type="button"
+          class="btn-ikon"
+          id="btnTutupDetail"
+          aria-label="Tutup"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-isi" id="isiDetail"></div>
+      <div class="modal-kaki">
+        <button type="button" class="btn-garis" id="btnDetailKembali">
+          Tutup
+        </button>
+      </div>
+    </dialog>
+
+    <!-- ===== Modal batalkan catatan (owner) ===== -->
+    <dialog class="modal kecil" id="dlgBatal" aria-labelledby="judulBatal">
+      <div class="modal-kepala">
+        <h2 id="judulBatal">Batalkan catatan penggunaan?</h2>
+      </div>
+      <div class="modal-isi">
+        <p class="modal-pesan" id="teksBatal"></p>
+        <div class="field" style="margin-top: 12px">
+          <label for="fAlasanBatal">Alasan pembatalan <b>*</b></label>
+          <input
+            type="text"
+            id="fAlasanBatal"
+            maxlength="120"
+            autocomplete="off"
+            placeholder="Contoh: salah input jumlah"
+          />
+        </div>
+        <p class="galat-umum" id="galatBatal" hidden></p>
+      </div>
+      <div class="modal-kaki">
+        <button type="button" class="btn-garis" id="btnBatalTutup">
+          Kembali
+        </button>
+        <button type="button" class="btn-bahaya" id="btnBatalYa">
+          <i class="fa-solid fa-rotate-left"></i> Batalkan Catatan
+        </button>
+      </div>
+    </dialog>
+
+    <!-- ===== Modal hapus catatan (owner) ===== -->
+    <dialog class="modal kecil" id="dlgHapus" aria-labelledby="judulHapus">
+      <div class="modal-kepala">
+        <h2 id="judulHapus">Hapus catatan penggunaan?</h2>
+      </div>
+      <div class="modal-isi">
+        <p class="modal-pesan" id="teksHapus"></p>
+        <label class="cek-kembalikan" id="wadahKembalikan" hidden>
+          <input type="checkbox" id="cekKembalikanStok" checked />
+          <span>
+            <strong>Kembalikan stok bahan</strong>
+            <small id="infoKembalikan"></small>
+          </span>
+        </label>
+        <p class="galat-umum" id="galatHapus" hidden></p>
+      </div>
+      <div class="modal-kaki">
+        <button type="button" class="btn-garis" id="btnHapusTutup">
+          Kembali
+        </button>
+        <button type="button" class="btn-bahaya" id="btnHapusYa">
+          <i class="fa-solid fa-trash-can"></i> Hapus
+        </button>
+      </div>
+    </dialog>
+
+    <!-- ===== Modal lewati pesanan (owner) ===== -->
+    <dialog class="modal kecil" id="dlgLewati" aria-labelledby="judulLewati">
+      <div class="modal-kepala">
+        <h2 id="judulLewati">Lewati pesanan ini?</h2>
+      </div>
+      <div class="modal-isi">
+        <p class="modal-pesan" id="teksLewati"></p>
+        <div class="field" style="margin-top: 12px">
+          <label for="fAlasanLewati">Alasan <b>*</b></label>
+          <input
+            type="text"
+            id="fAlasanLewati"
+            maxlength="120"
+            autocomplete="off"
+            placeholder="Contoh: menu sudah dihapus dari Roadside"
+          />
+        </div>
+        <p class="galat-umum" id="galatLewati" hidden></p>
+      </div>
+      <div class="modal-kaki">
+        <button type="button" class="btn-garis" id="btnLewatiTutup">
+          Kembali
+        </button>
+        <button type="button" class="btn-bahaya" id="btnLewatiYa">
+          <i class="fa-solid fa-forward"></i> Lewati Pesanan
+        </button>
+      </div>
+    </dialog>
+
+    <!-- ===== Modal titik mulai sinkronisasi (owner) ===== -->
+    <dialog class="modal kecil" id="dlgMulai" aria-labelledby="judulMulai">
+      <div class="modal-kepala">
+        <h2 id="judulMulai">Titik mulai sinkronisasi</h2>
+      </div>
+      <div class="modal-isi">
+        <p class="modal-pesan">
+          Hanya pesanan Roadside sejak tanggal ini (pukul 00.00) yang akan
+          mengurangi stok. Pesanan sebelumnya diabaikan supaya stok awal yang
+          sudah Anda isi tidak terpotong dua kali.
+        </p>
+        <div class="field" data-field="mulai" style="margin-top: 12px">
+          <label for="fMulai">Mulai dari tanggal <b>*</b></label>
+          <input type="date" id="fMulai" />
+          <p class="galat" hidden></p>
+        </div>
+        <p class="bantuan-mulai">
+          <i class="fa-solid fa-circle-info"></i> Pilih hari ini kalau stok awal
+          di Bahan Baku adalah stok sebelum pesanan hari ini. Memilih tanggal
+          yang lebih awal akan langsung memproses pesanan-pesanan lama.
+        </p>
+        <p class="galat-umum" id="galatMulai" hidden></p>
+      </div>
+      <div class="modal-kaki">
+        <button type="button" class="btn-garis" id="btnMulaiTutup">
+          Batal
+        </button>
+        <button type="button" class="btn-utama" id="btnMulaiSimpan">
+          <i class="fa-solid fa-floppy-disk"></i> Simpan
+        </button>
+      </div>
+    </dialog>
+
+    <script type="module" src="../js/stock-usage.js"></script>
+  </body>
+</html>

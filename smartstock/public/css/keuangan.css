@@ -1,0 +1,470 @@
+/* ===========================================================
+   SmartStock — keuangan.css
+   Khusus halaman Keuangan (pages/keuangan.html).
+
+   Dimuat SETELAH app.css, komponen.css, dan bahan-baku.css, jadi
+   yang dipakai ulang dari sana tidak ditulis lagi:
+     .halaman-kepala, .grid-ringkas, .ringkas, .ringkas-ikon,
+     .ringkas-label, .ringkas-nilai, .kartu-dash, .tabel,
+     .badge-ok/-warn/-danger, .badge-abu, .btn-utama, .btn-garis,
+     .pilih, .toolbar.
+
+   Semua warna memakai variabel tema (--card, --ink, --accent, ...),
+   jadi tema terang dan gelap ikut otomatis.
+   =========================================================== */
+
+/* ---------- Jarak antar blok ---------- */
+
+#isiKeuangan > .kartu-dash,
+#isiKeuangan > .grid-rincian {
+  margin-bottom: 16px;
+}
+
+/* ---------- Tombol export di kepala halaman ---------- */
+
+.aksi-kepala {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- Pesan khusus owner ---------- */
+
+.pesan-keuangan {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 560px;
+}
+
+.pesan-keuangan > i {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: 17px;
+}
+
+.pesan-keuangan strong {
+  font-size: 14.5px;
+}
+
+.pesan-keuangan p {
+  margin-top: 4px;
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* ---------- Periode ---------- */
+
+.toolbar-periode {
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 0;
+}
+
+.isian-keuangan {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.isian-keuangan > span {
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.isian-keuangan .pilih {
+  min-width: 180px;
+}
+
+/* Kolom tanggal memakai ikon kalender bawaan, bukan panah dropdown */
+input[type="date"].pilih {
+  padding-right: 12px;
+  background-image: none;
+  color-scheme: light dark;
+}
+
+.info-periode {
+  margin-top: 12px;
+  color: var(--text-dim);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.galat-periode {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--danger-tint);
+  color: var(--danger);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* ---------- Peringatan data ---------- */
+
+.daftar-peringatan {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.peringatan {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--warn-tint);
+  border: 1px solid var(--line);
+}
+
+.peringatan > i {
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: var(--warn);
+  font-size: 14px;
+}
+
+.peringatan p {
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+/* ---------- Status memuat / galat ---------- */
+
+.status-muat {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text-dim);
+  font-size: 13.5px;
+}
+
+.status-muat i {
+  margin-right: 6px;
+  color: var(--accent);
+}
+
+.status-muat.galat {
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+
+.status-muat.galat i {
+  color: var(--danger);
+}
+
+/* ---------- 4 kartu ringkasan ---------- */
+
+.grid-keuangan .status-muat {
+  grid-column: 1 / -1;
+}
+
+.grid-keuangan .ringkas {
+  align-items: flex-start;
+}
+
+.ringkas-isi {
+  min-width: 0;
+}
+
+.grid-keuangan .ringkas-nilai {
+  margin-top: 1px;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.ringkas-nilai.minus {
+  color: var(--danger);
+}
+
+.ringkas-sub {
+  margin-top: 4px;
+  color: var(--text-faint);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.perubahan {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.perubahan i {
+  font-size: 10px;
+}
+
+.perubahan.baik {
+  color: var(--ok);
+}
+
+.perubahan.buruk {
+  color: var(--danger);
+}
+
+.perubahan.netral {
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+/* ---------- Judul kartu (h2 + keterangan) ---------- */
+
+.kartu-kepala {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 3px;
+}
+
+.kartu-kepala h2 {
+  font-family: var(--font-judul);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.kartu-kepala p {
+  color: var(--text-faint);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ---------- Grafik ---------- */
+
+.grafik-keuangan {
+  position: relative;
+  height: 300px;
+}
+
+.kosong-grafik {
+  padding: 36px 12px;
+  color: var(--text-faint);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- Rincian pendapatan dan laba ---------- */
+
+.grid-rincian {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.baris-rincian {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.baris-rincian span {
+  color: var(--text-dim);
+  min-width: 0;
+}
+
+.baris-rincian strong {
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.baris-rincian.total {
+  margin-top: 4px;
+  padding-top: 13px;
+  border-top: 2px solid var(--line);
+  border-bottom: none;
+}
+
+.baris-rincian.total span {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.baris-rincian.total strong {
+  color: var(--accent-deep);
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.baris-rincian.redup span,
+.baris-rincian.redup strong {
+  color: var(--text-faint);
+}
+
+.kosong-rincian {
+  padding: 14px 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* ---------- Catatan waste ---------- */
+
+.catatan-waste {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+}
+
+.catatan-waste > i {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--info-tint);
+  color: var(--info);
+  font-size: 14px;
+}
+
+.catatan-waste p {
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.catatan-waste strong {
+  color: var(--ink);
+}
+
+/* ---------- Saklar tab tabel ---------- */
+
+.saklar-tabel {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--kontrol-bg);
+}
+
+.saklar-tabel button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background 0.18s var(--ease),
+    color 0.18s var(--ease);
+}
+
+.saklar-tabel button:hover {
+  color: var(--ink);
+}
+
+.saklar-tabel button.aktif {
+  background: var(--card);
+  color: var(--accent-deep);
+  box-shadow: 0 1px 3px rgba(27, 67, 50, 0.12);
+}
+
+.saklar-tabel button:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 1px;
+}
+
+/* ---------- Tabel ---------- */
+
+#areaTabel .tabel {
+  min-width: 640px;
+}
+
+#areaTabel .tabel td.kanan,
+#areaTabel .tabel th.kanan {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.redup {
+  color: var(--text-faint);
+}
+
+.minus {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.info-jumlah {
+  margin-top: 12px;
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+.lagi-wrap {
+  padding-top: 14px;
+  text-align: center;
+}
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 860px) {
+  .grid-rincian {
+    grid-template-columns: 1fr;
+  }
+
+  /* bahan-baku.css menyembunyikan .tabel-bungkus di lebar ini (halaman itu
+     punya tampilan kartu). Di Keuangan tabel tetap tampil dan bisa digeser. */
+  #areaTabel .tabel-bungkus {
+    display: block;
+  }
+}
+
+@media (max-width: 520px) {
+  .aksi-kepala {
+    width: 100%;
+  }
+
+  .aksi-kepala .btn-utama,
+  .aksi-kepala .btn-garis {
+    flex: 1 1 0;
+    width: auto;
+  }
+
+  .toolbar-periode .isian-keuangan {
+    flex: 1 1 100%;
+  }
+
+  .isian-keuangan .pilih {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .grafik-keuangan {
+    height: 240px;
+  }
+
+  .saklar-tabel {
+    width: 100%;
+  }
+
+  .saklar-tabel button {
+    flex: 1 1 0;
+    padding: 8px 8px;
+  }
+}

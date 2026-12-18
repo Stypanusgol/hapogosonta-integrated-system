@@ -1,0 +1,333 @@
+/* ============================================================
+   STATUS PESANAN — FAB kiri bawah + modal detail
+   Dipakai bersama di: menu.html, keranjang.html, struk.html,
+   qrcode.html. Dibuat terpisah dari css lain (prefix "sp-")
+   biar nggak bentrok sama style/id yang sudah ada di tiap halaman.
+============================================================ */
+
+.sp-fab {
+  position: fixed;
+  left: 20px;
+  bottom: 24px;
+  z-index: 1550;
+
+  display: none;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 18px 12px 14px;
+  border: none;
+  border-radius: var(--radius-pill, 999px);
+
+  background: var(--bg-card, #1b1512);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.07));
+  color: var(--text, #f6efe7);
+  font-family: "Baloo 2", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  animation: spFabMuncul 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sp-fab.show {
+  display: flex;
+}
+
+.sp-fab-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #f2b33d; /* amber default */
+  box-shadow: 0 0 0 0 rgba(242, 179, 61, 0.55);
+  animation: spDenyut 1.8s ease-in-out infinite;
+}
+
+.sp-fab.status-selesai .sp-fab-dot {
+  background: var(--green, #3fae58);
+  box-shadow: 0 0 0 0 rgba(63, 174, 88, 0.55);
+}
+
+.sp-fab.status-dibatalkan .sp-fab-dot {
+  background: var(--red, #e15c4f);
+  animation: none;
+  box-shadow: none;
+}
+
+.sp-fab-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.sp-fab-label small {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-faint, #6f6259);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.sp-fab-label span {
+  font-size: 13px;
+}
+
+@keyframes spFabMuncul {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes spDenyut {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(242, 179, 61, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(242, 179, 61, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-fab,
+  .sp-fab-dot {
+    animation: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .sp-fab-label {
+    display: none;
+  }
+  .sp-fab {
+    padding: 12px;
+  }
+}
+
+/* ---------- Modal detail status ---------- */
+
+.sp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.sp-overlay.show {
+  display: flex;
+}
+
+.sp-sheet {
+  width: 100%;
+  max-width: 460px;
+  max-height: 85vh;
+  overflow-y: auto;
+
+  background: var(--bg-card, #1b1512);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.07));
+  border-radius: 22px 22px 0 0;
+  padding: 22px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+
+  animation: spSheetNaik 0.3s ease;
+}
+
+@media (min-width: 560px) {
+  .sp-overlay {
+    align-items: center;
+  }
+  .sp-sheet {
+    border-radius: 22px;
+  }
+}
+
+@keyframes spSheetNaik {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.sp-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.sp-sheet-head h3 {
+  font-family: "Baloo 2", sans-serif;
+  font-size: 17px;
+  color: var(--text, #f6efe7);
+  margin: 0;
+}
+
+.sp-close {
+  background: none;
+  border: none;
+  color: var(--text-dim, #b2a296);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.sp-nomor {
+  font-size: 12px;
+  color: var(--text-faint, #6f6259);
+  margin-bottom: 18px;
+}
+
+.sp-badge-besar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill, 999px);
+  font-weight: 800;
+  font-size: 14px;
+  margin-bottom: 20px;
+  background: rgba(242, 179, 61, 0.14);
+  color: #f2b33d;
+}
+
+.sp-badge-besar.selesai {
+  background: var(--green-bg, rgba(63, 174, 88, 0.12));
+  color: var(--green, #3fae58);
+}
+
+.sp-badge-besar.dibatalkan {
+  background: var(--red-bg, rgba(225, 92, 79, 0.12));
+  color: var(--red, #e15c4f);
+}
+
+/* ---- timeline 3 langkah ---- */
+.sp-timeline {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 22px;
+}
+
+.sp-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  position: relative;
+}
+
+.sp-step-lingkaran {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card-soft, #221a16);
+  border: 2px solid var(--border, rgba(255, 255, 255, 0.1));
+  color: var(--text-faint, #6f6259);
+  font-size: 12px;
+  z-index: 1;
+}
+
+.sp-step-garis {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--border, rgba(255, 255, 255, 0.1));
+  z-index: 0;
+}
+
+.sp-step:last-child .sp-step-garis {
+  display: none;
+}
+
+.sp-step span.sp-step-label {
+  font-size: 11px;
+  color: var(--text-faint, #6f6259);
+  font-weight: 600;
+}
+
+.sp-step.aktif .sp-step-lingkaran,
+.sp-step.selesai .sp-step-lingkaran {
+  background: #f2b33d;
+  border-color: #f2b33d;
+  color: #1b0f04;
+}
+
+.sp-step.selesai .sp-step-garis {
+  background: #f2b33d;
+}
+
+.sp-step.selesai.hijau .sp-step-lingkaran {
+  background: var(--green, #3fae58);
+  border-color: var(--green, #3fae58);
+  color: #06210d;
+}
+
+.sp-step.selesai.hijau .sp-step-garis {
+  background: var(--green, #3fae58);
+}
+
+.sp-step.aktif span.sp-step-label,
+.sp-step.selesai span.sp-step-label {
+  color: var(--text, #f6efe7);
+}
+
+.sp-keterangan {
+  font-size: 13px;
+  color: var(--text-dim, #b2a296);
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.sp-btn-oke {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: var(--radius-md, 16px);
+  background: linear-gradient(
+    135deg,
+    var(--accent, #e8934a),
+    var(--accent-deep, #c97534)
+  );
+  color: #1b0f04;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.sp-btn-tutup-saja {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  border-radius: var(--radius-md, 16px);
+  background: transparent;
+  color: var(--text-dim, #b2a296);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}

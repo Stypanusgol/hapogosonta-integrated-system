@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <title>Roadside — Kelola Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/menu-admin.css" />
+    <!-- ==== PWA: Manifest, Icon & Meta (jangan dihapus) ==== -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#170f0a" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/icons/favicon-16x16.png"
+    />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Roadside" />
+    <!-- ==== Tema Gelap/Terang (jangan dihapus) ==== -->
+    <link rel="stylesheet" href="/css/tema-terang.css" />
+    <script src="/js/tema.js"></script>
+  </head>
+  <body>
+    <div class="layout-admin">
+      <!-- ============================================================
+           SIDEBAR
+      ============================================================ -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <img src="/assets/img/logo-roadside.png" alt="Roadside" />
+          <span>Roadside Admin</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-item">
+            <i class="fa-solid fa-chart-line"></i> Dashboard
+          </a>
+          <a href="menu-admin.html" class="nav-item aktif">
+            <i class="fa-solid fa-mug-saucer"></i> Kelola Menu
+          </a>
+          <a href="pesanan.html" class="nav-item">
+            <i class="fa-solid fa-receipt"></i> Pesanan Masuk
+          </a>
+          <a href="riwayat.html" class="nav-item">
+            <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Transaksi
+          </a>
+          <a href="pengunjung.html" class="nav-item">
+            <i class="fa-solid fa-users"></i> Data Pengunjung
+          </a>
+          <a href="akun.html" class="nav-item">
+            <i class="fa-solid fa-user-gear"></i> Akun Saya
+          </a>
+        </nav>
+
+        <button class="btn-logout" id="btnLogout">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </aside>
+
+      <div class="overlay-sidebar" id="overlaySidebar"></div>
+
+      <!-- ============================================================
+           KONTEN UTAMA
+      ============================================================ -->
+      <main class="konten-admin">
+        <header class="topbar-admin">
+          <button class="btn-burger" id="btnBurger" aria-label="Buka menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="topbar-judul">
+            <h1>Kelola Menu</h1>
+            <p>Atur menu dan kategorinya yang tampil di halaman pelanggan.</p>
+          </div>
+          <button
+            type="button"
+            class="btn-kelola-kategori"
+            id="btnBukaKategori"
+          >
+            <i class="fa-solid fa-tags"></i> Kelola Kategori
+          </button>
+          <button class="btn-tambah-menu" id="btnBukaFormTambah">
+            <i class="fa-solid fa-plus"></i> Tambah Menu
+          </button>
+        </header>
+
+        <!-- Ringkasan kecil -->
+        <section class="ringkasan-menu">
+          <div class="kartu-ringkasan">
+            <span class="ringkasan-angka" id="ringkasanTotal">0</span>
+            <span class="ringkasan-label">Total Menu</span>
+          </div>
+          <div class="kartu-ringkasan">
+            <span class="ringkasan-angka" id="ringkasanReady">0</span>
+            <span class="ringkasan-label">Ready</span>
+          </div>
+          <div class="kartu-ringkasan">
+            <span class="ringkasan-angka" id="ringkasanSoldOut">0</span>
+            <span class="ringkasan-label">Sold Out</span>
+          </div>
+        </section>
+
+        <!-- Pencarian menu -->
+        <div class="cari-menu-wrap">
+          <i class="fa-solid fa-magnifying-glass cari-menu-ikon"></i>
+          <input
+            type="text"
+            id="inputCariMenu"
+            class="cari-menu-input"
+            placeholder="Cari menu..."
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            class="cari-menu-clear"
+            id="btnClearCari"
+            aria-label="Hapus pencarian"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Filter kategori -->
+        <nav class="filter-kategori" id="filterKategori">
+          <button class="filter-btn aktif" data-kategori="Semua">Semua</button>
+          <!-- tombol kategori lain dibuat otomatis oleh menu-admin.js -->
+        </nav>
+
+        <!-- Tombol tambah menu khusus kategori yang sedang dipilih
+             (muncul otomatis kalau filter bukan "Semua") -->
+        <div class="bar-tambah-kategori" id="barTambahKategori" hidden>
+          <span class="bar-tambah-info">
+            Kategori: <strong id="namaKategoriAktif">-</strong>
+          </span>
+          <button
+            type="button"
+            class="btn-tambah-kategori-ini"
+            id="btnTambahDiKategori"
+          >
+            <i class="fa-solid fa-plus"></i>
+            <span id="labelTambahDiKategori">Tambah Menu</span>
+          </button>
+        </div>
+
+        <!-- Grid daftar menu -->
+        <section class="grid-menu-admin" id="gridMenuAdmin"></section>
+        <p class="status-kosong" id="statusKosong">Memuat menu...</p>
+
+        <!-- Pagination -->
+        <nav class="pagination-menu" id="paginationMenu"></nav>
+      </main>
+    </div>
+
+    <!-- ============================================================
+         MODAL TAMBAH / EDIT MENU
+    ============================================================ -->
+    <div class="modal-overlay" id="modalFormOverlay">
+      <form class="modal-form" id="formMenu">
+        <div class="modal-form-head">
+          <h2 id="judulModalForm">Tambah Menu</h2>
+          <button type="button" class="modal-close" id="btnTutupForm">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <input type="hidden" id="inputMenuId" value="" />
+
+        <label class="form-label">Gambar Menu</label>
+        <div class="upload-gambar-wrap">
+          <div class="preview-gambar" id="previewGambar">
+            <i class="fa-solid fa-image"></i>
+            <span>Belum ada gambar</span>
+          </div>
+          <label class="btn-pilih-gambar" for="inputGambar">
+            <i class="fa-solid fa-upload"></i> Pilih Gambar
+          </label>
+          <input type="file" id="inputGambar" accept="image/*" hidden />
+          <p class="progres-upload" id="progresUpload"></p>
+        </div>
+
+        <label class="form-label" for="inputNama">Nama Menu</label>
+        <input
+          type="text"
+          id="inputNama"
+          class="form-input"
+          placeholder="Contoh: Cappuccino"
+          required
+        />
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="inputKategori">Kategori</label>
+            <select id="inputKategori" class="form-input" required>
+              <!-- opsi diisi otomatis dari daftar kategori -->
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="inputSuhu">Suhu</label>
+            <select id="inputSuhu" class="form-input">
+              <option value="Panas">Panas</option>
+              <option value="Dingin">Dingin</option>
+              <option value="Panas & Dingin">Panas & Dingin</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="inputHarga">Harga Panas</label>
+            <div class="input-rupiah">
+              <span>Rp</span>
+              <input
+                type="text"
+                id="inputHarga"
+                class="form-input"
+                inputmode="numeric"
+                autocomplete="off"
+                maxlength="11"
+                placeholder="22.000"
+              />
+            </div>
+          </div>
+          <div>
+            <label class="form-label" for="inputHargaDingin"
+              >Harga Dingin</label
+            >
+            <div class="input-rupiah">
+              <span>Rp</span>
+              <input
+                type="text"
+                id="inputHargaDingin"
+                class="form-input"
+                inputmode="numeric"
+                autocomplete="off"
+                maxlength="11"
+                placeholder="29.500"
+              />
+            </div>
+          </div>
+        </div>
+        <p class="form-hint">Kolom harga aktif sesuai pilihan Suhu.</p>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="inputStok">Stok</label>
+            <input
+              type="number"
+              id="inputStok"
+              class="form-input"
+              min="0"
+              step="1"
+              placeholder="20"
+            />
+          </div>
+          <div>
+            <label class="form-label" for="inputRating">Rating (0—5)</label>
+            <input
+              type="number"
+              id="inputRating"
+              class="form-input"
+              min="0"
+              max="5"
+              step="0.1"
+              placeholder="4.9"
+            />
+          </div>
+        </div>
+
+        <label class="form-label" for="inputStatus">Status</label>
+        <select id="inputStatus" class="form-input">
+          <option value="ready">Ready</option>
+          <option value="sold-out">Sold Out</option>
+        </select>
+
+        <label class="form-label" for="inputDeskripsi">Deskripsi</label>
+        <textarea
+          id="inputDeskripsi"
+          class="form-input form-textarea"
+          rows="6"
+          maxlength="300"
+          placeholder="Espresso dengan susu steam dan foam lembut."
+        ></textarea>
+        <p class="hitung-karakter" id="hitungDeskripsi">0 / 300</p>
+
+        <label class="form-label" for="inputUrutan">Urutan Tampil</label>
+        <input
+          type="number"
+          id="inputUrutan"
+          class="form-input"
+          min="0"
+          step="1"
+          placeholder="0"
+        />
+        <p class="form-hint">
+          Angka lebih kecil tampil lebih dulu di menu.html.
+        </p>
+
+        <p class="pesan-error-form" id="pesanErrorForm"></p>
+
+        <button type="submit" class="btn-simpan-menu" id="btnSimpanMenu">
+          <i class="fa-solid fa-floppy-disk"></i> Simpan Menu
+        </button>
+      </form>
+    </div>
+
+    <!-- ============================================================
+         MODAL KELOLA KATEGORI
+    ============================================================ -->
+    <div class="modal-overlay" id="modalKategoriOverlay">
+      <div class="modal-form modal-kategori">
+        <div class="modal-form-head">
+          <h2>Kelola Kategori</h2>
+          <button type="button" class="modal-close" id="btnTutupKategori">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <p class="form-hint">
+          Kategori tampil sebagai tab di menu pelanggan &amp; kasir, serta
+          filter di halaman ini. Ubah di sini, semua halaman ikut berubah.
+        </p>
+
+        <ul class="daftar-kategori" id="daftarKategori"></ul>
+
+        <form class="form-kategori" id="formKategori" autocomplete="off">
+          <label
+            class="form-label"
+            for="inputNamaKategori"
+            id="labelFormKategori"
+            >Tambah kategori baru</label
+          >
+          <input
+            type="text"
+            id="inputNamaKategori"
+            class="form-input"
+            maxlength="24"
+            placeholder="Contoh: Snack, Makanan Berat, Dessert"
+          />
+          <span class="form-label">Ikon</span>
+          <div class="ikon-grid" id="ikonGridKategori"></div>
+          <p class="pesan-error-form" id="pesanErrorKategori"></p>
+          <div class="form-kategori-tombol">
+            <button
+              type="button"
+              class="btn-batal"
+              id="btnBatalEditKategori"
+              hidden
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              class="btn-simpan-menu"
+              id="btnSimpanKategori"
+            >
+              <i class="fa-solid fa-plus"></i> Tambah Kategori
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Konfirmasi hapus -->
+    <div class="modal-overlay" id="modalHapusOverlay">
+      <div class="modal-konfirmasi">
+        <i class="fa-solid fa-trash-can ikon-hapus"></i>
+        <p class="konfirmasi-judul">Hapus menu ini?</p>
+        <p class="konfirmasi-sub" id="konfirmasiNamaMenu">
+          Menu akan langsung hilang dari menu.html.
+        </p>
+        <div class="konfirmasi-tombol">
+          <button type="button" class="btn-batal" id="btnBatalHapus">
+            Batal
+          </button>
+          <button type="button" class="btn-hapus" id="btnKonfirmasiHapus">
+            Ya, Hapus
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/badge-pesanan.js"></script>
+    <script type="module" src="js/menu-admin.js"></script>
+    <script type="module" src="js/akun-nav.js"></script>
+    <!-- ==== PWA: registrasi Service Worker (app shell cache) ==== -->
+    <script type="module">
+      import { registerServiceWorker } from "/js/pwa-install.js";
+      registerServiceWorker();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <title>Roadside — Akun Saya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/menu-admin.css" />
+    <link rel="stylesheet" href="css/akun.css" />
+    <!-- ==== PWA: Manifest, Icon & Meta (jangan dihapus) ==== -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#170f0a" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/icons/favicon-16x16.png"
+    />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Roadside" />
+    <!-- ==== Tema Gelap/Terang (jangan dihapus) ==== -->
+    <link rel="stylesheet" href="/css/tema-terang.css" />
+    <script src="/js/tema.js"></script>
+  </head>
+  <body>
+    <div class="layout-admin">
+      <!-- ============================================================
+           SIDEBAR (drawer di mobile, tetap terbuka di desktop)
+      ============================================================ -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <img src="/assets/img/logo-roadside.png" alt="Roadside" />
+          <span>Roadside Admin</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-item">
+            <i class="fa-solid fa-chart-line"></i> Dashboard
+          </a>
+          <a href="menu-admin.html" class="nav-item">
+            <i class="fa-solid fa-mug-saucer"></i> Kelola Menu
+          </a>
+          <a href="pesanan.html" class="nav-item">
+            <i class="fa-solid fa-receipt"></i> Pesanan Masuk
+          </a>
+          <a href="riwayat.html" class="nav-item">
+            <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Transaksi
+          </a>
+          <a href="pengunjung.html" class="nav-item">
+            <i class="fa-solid fa-users"></i> Data Pengunjung
+          </a>
+          <a href="akun.html" class="nav-item aktif">
+            <i class="fa-solid fa-user-gear"></i> Akun Saya
+          </a>
+        </nav>
+
+        <button class="btn-logout" id="btnLogout">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </aside>
+
+      <div class="overlay-sidebar" id="overlaySidebar"></div>
+
+      <!-- ============================================================
+           KONTEN UTAMA
+      ============================================================ -->
+      <main class="konten-admin">
+        <header class="topbar-admin">
+          <button class="btn-burger" id="btnBurger" aria-label="Buka menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="topbar-judul">
+            <h1>Akun Saya</h1>
+            <p>Atur profil, foto, password, atau hapus akun admin kamu.</p>
+          </div>
+        </header>
+
+        <div class="akun-wrap">
+          <!-- ============== PROFIL ============== -->
+          <section class="kartu-akun">
+            <h2 class="kartu-akun-judul">
+              <i class="fa-solid fa-id-card"></i> Profil
+            </h2>
+
+            <div class="akun-foto-baris">
+              <div class="akun-avatar" id="akunAvatar">
+                <span id="akunInisial">?</span>
+              </div>
+              <div class="akun-foto-aksi">
+                <label class="btn-pilih-gambar" for="inputFotoAkun">
+                  <i class="fa-solid fa-camera"></i> Ganti Foto
+                </label>
+                <input type="file" id="inputFotoAkun" accept="image/*" hidden />
+                <button
+                  type="button"
+                  class="btn-teks-bahaya"
+                  id="btnHapusFoto"
+                  hidden
+                >
+                  <i class="fa-solid fa-trash-can"></i> Hapus Foto
+                </button>
+                <p class="form-hint" id="statusFoto">
+                  JPG / PNG, otomatis dikecilkan jadi persegi.
+                </p>
+              </div>
+            </div>
+
+            <form id="formProfil" class="form-akun" novalidate>
+              <div class="form-grid-2">
+                <div>
+                  <label class="form-label" for="inputNamaDepan"
+                    >Nama Depan</label
+                  >
+                  <input
+                    type="text"
+                    id="inputNamaDepan"
+                    class="form-input"
+                    maxlength="30"
+                    autocomplete="given-name"
+                  />
+                </div>
+                <div>
+                  <label class="form-label" for="inputNamaBelakang"
+                    >Nama Belakang</label
+                  >
+                  <input
+                    type="text"
+                    id="inputNamaBelakang"
+                    class="form-input"
+                    maxlength="30"
+                    autocomplete="family-name"
+                  />
+                </div>
+              </div>
+
+              <label class="form-label" for="inputEmailAkun">Email</label>
+              <input
+                type="email"
+                id="inputEmailAkun"
+                class="form-input"
+                disabled
+              />
+              <p class="form-hint">Email tidak bisa diubah.</p>
+
+              <p class="pesan-akun" id="pesanProfil"></p>
+              <button
+                type="submit"
+                class="btn-simpan-menu"
+                id="btnSimpanProfil"
+              >
+                <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan
+              </button>
+            </form>
+          </section>
+
+          <!-- ============== PASSWORD ============== -->
+          <section class="kartu-akun" id="kartuPassword">
+            <h2 class="kartu-akun-judul">
+              <i class="fa-solid fa-key"></i> Ubah Password
+            </h2>
+
+            <p class="form-hint" id="catatanGoogle" hidden>
+              Akun ini masuk lewat Google, jadi password-nya dikelola oleh
+              Google dan tidak bisa diubah dari sini.
+            </p>
+
+            <form id="formPassword" class="form-akun" novalidate>
+              <label class="form-label" for="inputPasswordLama"
+                >Password Lama</label
+              >
+              <input
+                type="password"
+                id="inputPasswordLama"
+                class="form-input"
+                autocomplete="current-password"
+              />
+              <label class="form-label" for="inputPasswordBaru"
+                >Password Baru</label
+              >
+              <input
+                type="password"
+                id="inputPasswordBaru"
+                class="form-input"
+                autocomplete="new-password"
+                placeholder="Minimal 6 karakter"
+              />
+              <label class="form-label" for="inputPasswordKonfirmasi"
+                >Ulangi Password Baru</label
+              >
+              <input
+                type="password"
+                id="inputPasswordKonfirmasi"
+                class="form-input"
+                autocomplete="new-password"
+              />
+              <p class="pesan-akun" id="pesanPassword"></p>
+              <button
+                type="submit"
+                class="btn-simpan-menu"
+                id="btnSimpanPassword"
+              >
+                <i class="fa-solid fa-lock"></i> Ubah Password
+              </button>
+            </form>
+          </section>
+
+          <!-- ============== HAPUS AKUN ============== -->
+          <section class="kartu-akun kartu-bahaya">
+            <h2 class="kartu-akun-judul">
+              <i class="fa-solid fa-triangle-exclamation"></i> Hapus Akun
+            </h2>
+            <p class="form-hint">
+              Akun admin beserta fotonya akan dihapus permanen dan kamu tidak
+              bisa login lagi. Tindakan ini tidak bisa dibatalkan.
+            </p>
+            <button type="button" class="btn-hapus-akun" id="btnBukaHapusAkun">
+              <i class="fa-solid fa-user-xmark"></i> Hapus Akun
+            </button>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- ============================================================
+         MODAL KONFIRMASI HAPUS AKUN
+    ============================================================ -->
+    <div class="modal-overlay" id="modalHapusAkunOverlay">
+      <form class="modal-form modal-hapus-akun" id="formHapusAkun" novalidate>
+        <div class="modal-hapus-akun-ikon">
+          <i class="fa-solid fa-user-xmark"></i>
+        </div>
+        <p class="konfirmasi-judul">Anda yakin ingin menghapus akun?</p>
+        <p class="konfirmasi-sub">
+          Akun <strong id="hapusEmail"></strong> akan dihapus permanen dan tidak
+          bisa dikembalikan.
+        </p>
+
+        <label class="form-label" for="inputKataHapus">
+          Ketik <strong>HAPUS</strong> untuk melanjutkan
+        </label>
+        <input
+          type="text"
+          id="inputKataHapus"
+          class="form-input"
+          autocomplete="off"
+          autocapitalize="characters"
+          placeholder="HAPUS"
+        />
+
+        <div id="blokPasswordHapus">
+          <label class="form-label" for="inputPasswordHapus"
+            >Password kamu</label
+          >
+          <input
+            type="password"
+            id="inputPasswordHapus"
+            class="form-input"
+            autocomplete="current-password"
+          />
+        </div>
+        <p class="form-hint" id="catatanHapusGoogle" hidden>
+          Akun ini masuk lewat Google. Setelah klik hapus, kamu akan diminta
+          konfirmasi login Google sekali lagi.
+        </p>
+
+        <p class="pesan-akun" id="pesanHapusAkun"></p>
+
+        <div class="konfirmasi-tombol">
+          <button type="button" class="btn-batal" id="btnBatalHapusAkun">
+            Batal
+          </button>
+          <button
+            type="submit"
+            class="btn-hapus"
+            id="btnKonfirmasiHapusAkun"
+            disabled
+          >
+            Hapus Akun
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <script type="module" src="js/badge-pesanan.js"></script>
+    <script type="module" src="js/akun.js"></script>
+    <!-- ==== PWA: registrasi Service Worker (app shell cache) ==== -->
+    <script type="module">
+      import { registerServiceWorker } from "/js/pwa-install.js";
+      registerServiceWorker();
+    </script>
+  </body>
+</html>

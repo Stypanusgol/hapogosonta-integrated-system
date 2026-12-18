@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>Roadside — Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@500;600;700;800&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/menu.css" />
+    <link rel="stylesheet" href="css/status-pesanan.css" />
+    <!-- ==== PWA: Manifest, Icon & Meta (jangan dihapus) ==== -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#170f0a" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/icons/favicon-16x16.png"
+    />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Roadside" />
+    <!-- ==== Tema Gelap/Terang (jangan dihapus) ==== -->
+    <link rel="stylesheet" href="/css/tema-terang.css" />
+    <script src="/js/tema.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <!-- Header: logo + tombol keranjang -->
+      <header class="topbar">
+        <div class="topbar-side"></div>
+        <img
+          src="assets/img/logo-roadside.png"
+          alt="Roadside"
+          class="topbar-logo"
+        />
+        <button class="btn-cart" id="btnCart" aria-label="Buka keranjang">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </header>
+
+      <!-- Sapaan dinamis dari Firestore/sessionStorage -->
+      <section class="sapaan">
+        <p class="sapaan-hai">Hey, <span id="namaUser"></span>!</p>
+        <p class="sapaan-sub">Mau ngopi apa hari ini?</p>
+      </section>
+
+      <!-- Kategori -->
+      <div class="sticky-menu">
+        <nav class="kategori-tabs" id="kategoriTabs">
+          <!-- Tab kategori dibuat otomatis dari Firestore (collection
+               "Kategori") oleh js/menu.js — admin bisa tambah/ubah. -->
+        </nav>
+
+        <!-- Search -->
+        <div class="cari-wrap">
+          <i class="fa-solid fa-magnifying-glass icon-cari"></i>
+          <input
+            type="text"
+            id="inputCari"
+            placeholder="Search coffee..."
+            autocomplete="off"
+          />
+          <i class="fa-solid fa-sliders icon-filter"></i>
+        </div>
+      </div>
+
+      <!-- Promo banner -->
+      <section class="promo-banner panas" id="promoBanner">
+        <div class="promo-text">
+          <p class="promo-judul">
+            Find your<br />best <span class="promo-coffee">coffee</span>
+          </p>
+          <p class="promo-sub">Setiap tegukan,<br />cerita baru.</p>
+          <button class="btn-explore" id="btnExplore">
+            Explore Now <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+        <div class="promo-badge" aria-hidden="true">
+          <svg viewBox="0 0 100 100" class="promo-badge-ring">
+            <defs>
+              <path
+                id="lingkarTeks"
+                d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"
+              />
+            </defs>
+            <text>
+              <textPath href="#lingkarTeks" startOffset="0%">
+                GOOD COFFEE • GOOD VIBES •
+              </textPath>
+            </text>
+          </svg>
+          <i class="fa-regular fa-face-smile"></i>
+        </div>
+      </section>
+
+      <!-- Favorit / grid menu -->
+      <section class="favorit-section">
+        <div class="favorit-head">
+          <p class="favorit-judul">Pilih favoritmu</p>
+          <div class="suhu-toggle" id="suhuToggle">
+            <button class="btn-suhu aktif" data-suhu="Panas">
+              <i class="fa-solid fa-mug-hot"></i> Panas
+            </button>
+            <button class="btn-suhu" data-suhu="Dingin">
+              <i class="fa-solid fa-snowflake"></i> Dingin
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+        <p class="menu-kosong" id="menuKosong">Memuat menu...</p>
+      </section>
+    </div>
+
+    <!-- ============================================================
+         FAB "Pesanan Saya" — muncul kalau user punya pesanan yang
+         belum kelar (baru pesan tapi balik lagi ke menu.html sebelum
+         bayar). Klik -> balik ke struk.html buat lanjut bayar.
+         Disembunyikan lewat JS (class "show") kalau nggak ada data.
+    ============================================================ -->
+    <button
+      type="button"
+      class="fab-struk"
+      id="fabStruk"
+      aria-label="Lihat struk pesanan saya"
+    >
+      <i class="fa-solid fa-receipt"></i>
+      <span class="fab-struk-text">Pesanan Saya</span>
+    </button>
+
+    <!-- ============================================================
+         MODAL DETAIL MENU (bottom sheet + blur background)
+         Muncul saat tombol "+" di kartu menu manapun ditekan.
+         Isinya di-render ulang lewat JS sesuai menu yang diklik.
+    ============================================================ -->
+    <div class="modal-overlay" id="modalMenuOverlay">
+      <div
+        class="modal-sheet"
+        id="modalMenuSheet"
+        role="dialog"
+        aria-modal="true"
+      >
+        <button class="modal-close" id="modalClose" aria-label="Tutup">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modal-menu-head">
+          <div class="modal-menu-img" id="modalGambar"></div>
+          <div class="modal-menu-info">
+            <h3 class="modal-menu-nama" id="modalNama">—</h3>
+            <p class="modal-menu-rating">
+              <i class="fa-solid fa-star"></i>
+              <span id="modalRating">4.9</span>
+            </p>
+            <p class="modal-menu-harga" id="modalHarga">Rp 0</p>
+            <div class="modal-badges">
+              <span class="modal-badge-suhu" id="modalSuhuBadge">
+                <i class="fa-solid fa-mug-hot"></i> <span>Hot</span>
+              </span>
+              <span class="modal-badge-status" id="modalStatusBadge">
+                <i class="fa-solid fa-circle-check"></i> <span>Ready</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-menu-body">
+          <p class="modal-menu-desk" id="modalDeskripsi">—</p>
+
+          <div class="modal-jumlah-row">
+            <span class="modal-jumlah-label">Jumlah</span>
+            <div class="modal-stepper">
+              <button
+                type="button"
+                class="modal-stepper-btn"
+                id="btnKurangJumlah"
+                aria-label="Kurangi jumlah"
+              >
+                <i class="fa-solid fa-minus"></i>
+              </button>
+              <span class="modal-stepper-value" id="modalJumlah">1</span>
+              <button
+                type="button"
+                class="modal-stepper-btn"
+                id="btnTambahJumlah"
+                aria-label="Tambah jumlah"
+              >
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="modal-catatan-wrap">
+            <label for="modalCatatan" class="modal-catatan-label">
+              Catatan <span>(opsional)</span>
+            </label>
+            <textarea
+              id="modalCatatan"
+              class="modal-catatan-input"
+              rows="2"
+              maxlength="120"
+              placeholder="Contoh: gula sedikit, air anget, es dikit..."
+            ></textarea>
+          </div>
+
+          <div class="modal-total-row">
+            <span>Total</span>
+            <span id="modalTotal">Rp 0</span>
+          </div>
+
+          <button
+            type="button"
+            class="btn-pesan-sekarang"
+            id="btnPesanSekarang"
+          >
+            <i class="fa-solid fa-bolt"></i> Pesan Sekarang
+          </button>
+          <button
+            type="button"
+            class="btn-masuk-keranjang"
+            id="btnMasukKeranjang"
+          >
+            <i class="fa-solid fa-cart-plus"></i> Masukkan ke Keranjang
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/menu.js"></script>
+    <script type="module" src="js/status-pesanan.js"></script>
+    <!-- ==== PWA: registrasi Service Worker (app shell cache) ==== -->
+    <script type="module">
+      import { registerServiceWorker } from "/js/pwa-install.js";
+      registerServiceWorker();
+    </script>
+  </body>
+</html>

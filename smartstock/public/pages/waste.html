@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Waste Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/font/fonts.css" />
+    <link rel="stylesheet" href="../css/app.css" />
+    <link rel="stylesheet" href="../css/komponen.css" />
+    <link rel="stylesheet" href="../css/bahan-baku.css" />
+    <link rel="stylesheet" href="../css/stock-in.css" />
+    <link rel="stylesheet" href="../css/waste.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <meta name="theme-color" content="#1b4332" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="256x256"
+      href="../assets/img/tab-icon.png"
+    />
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SmartStock" />
+    <script src="../js/core/pwa.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar"></aside>
+
+      <div class="main">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="konten-halaman">
+          <!-- ===== Judul halaman ===== -->
+          <section class="halaman-kepala">
+            <div>
+              <h1>Waste Management</h1>
+              <p>
+                Catat bahan baku yang terbuang atau rusak. Stok bahan otomatis
+                berkurang dan kerugiannya dihitung dari harga bahan di Bahan
+                Baku, supaya kelihatan berapa uang yang hilang dan apa
+                penyebabnya.
+              </p>
+            </div>
+            <button type="button" class="btn-utama" id="btnTambah">
+              <i class="fa-solid fa-plus"></i> Catat Waste
+            </button>
+          </section>
+
+          <!-- ===== Ringkasan ===== -->
+          <section
+            class="grid-ringkas"
+            id="ringkasan"
+            aria-label="Ringkasan waste"
+          ></section>
+          <p class="catatan-ringkasan" id="catatanRingkasan" hidden>
+            <i class="fa-solid fa-circle-info"></i> Sebagian waste bulan ini
+            dicatat saat harga bahannya belum diisi di Bahan Baku, jadi
+            kerugiannya terhitung Rp 0.
+          </p>
+
+          <!-- ===== Grafik waste ===== -->
+          <section class="grid-analisis" id="panelAnalisis" hidden>
+            <article class="kartu-dash kartu-grafik span-penuh">
+              <div class="grafik-kepala">
+                <h2 class="judul-panel">
+                  <i class="fa-solid fa-chart-column"></i> Tren kerugian harian
+                  <small id="subTren">(7 hari terakhir)</small>
+                </h2>
+                <div
+                  class="toggle-waste"
+                  id="toggleTren"
+                  role="group"
+                  aria-label="Rentang tren"
+                >
+                  <button type="button" class="aktif" data-hari="7">
+                    7 hari
+                  </button>
+                  <button type="button" data-hari="30">30 hari</button>
+                </div>
+              </div>
+              <div class="area-grafik-waste">
+                <canvas
+                  id="grafikTren"
+                  aria-label="Grafik tren kerugian waste harian"
+                  role="img"
+                ></canvas>
+              </div>
+              <div class="info-tren" id="infoTren"></div>
+            </article>
+
+            <article class="kartu-dash kartu-grafik">
+              <h2 class="judul-panel">
+                <i class="fa-solid fa-chart-pie"></i> Kerugian per penyebab
+                <small>(bulan ini)</small>
+              </h2>
+              <div class="donat-wrap">
+                <div class="area-donat">
+                  <canvas
+                    id="grafikPenyebab"
+                    aria-label="Grafik kerugian waste per penyebab"
+                    role="img"
+                  ></canvas>
+                  <div class="donat-tengah" id="donatTengah"></div>
+                </div>
+                <ul class="legenda-penyebab" id="legendaPenyebab"></ul>
+              </div>
+            </article>
+
+            <article class="kartu-dash kartu-grafik">
+              <h2 class="judul-panel">
+                <i class="fa-solid fa-ranking-star"></i> Bahan paling merugikan
+                <small>(bulan ini, 5 teratas)</small>
+              </h2>
+              <div class="area-grafik-waste pendek">
+                <canvas
+                  id="grafikBahan"
+                  aria-label="Grafik bahan paling merugikan"
+                  role="img"
+                ></canvas>
+              </div>
+              <p class="redup kecil-info" id="kosongBahan" hidden>
+                Belum ada waste bulan ini.
+              </p>
+            </article>
+          </section>
+
+          <!-- ===== Riwayat ===== -->
+          <section class="kartu-dash">
+            <div class="toolbar">
+              <label class="cari-lokal">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                  type="search"
+                  id="inputCari"
+                  placeholder="Cari bahan, keterangan, atau pencatat..."
+                  autocomplete="off"
+                />
+              </label>
+              <select
+                class="pilih"
+                id="filterKategori"
+                aria-label="Filter penyebab"
+              ></select>
+              <select
+                class="pilih"
+                id="filterBahan"
+                aria-label="Filter bahan"
+              ></select>
+              <select class="pilih" id="filterPeriode" aria-label="Periode">
+                <option value="bulan">Bulan ini</option>
+                <option value="7">7 hari terakhir</option>
+                <option value="30">30 hari terakhir</option>
+                <option value="semua">Semua yang dimuat</option>
+              </select>
+            </div>
+
+            <div id="areaDaftar" aria-live="polite"></div>
+            <p class="info-jumlah" id="infoJumlah"></p>
+            <div class="muat-lagi">
+              <button type="button" class="btn-garis" id="btnMuatLagi" hidden>
+                <i class="fa-solid fa-clock-rotate-left"></i> Muat catatan waste
+                lebih lama
+              </button>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ===== Modal catat waste ===== -->
+    <dialog class="modal lebar" id="dlgWaste" aria-labelledby="judulWaste">
+      <form id="formWaste" novalidate>
+        <div class="modal-kepala">
+          <div>
+            <h2 id="judulWaste">Catat Waste Baru</h2>
+            <p class="sub-modal">Catat bahan baku yang terbuang atau rusak.</p>
+          </div>
+          <button
+            type="button"
+            class="btn-ikon"
+            id="btnTutupForm"
+            aria-label="Tutup"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="modal-isi">
+          <!-- A. Informasi bahan baku -->
+          <h3 class="bagian-form"><span>A</span> Informasi Bahan Baku</h3>
+          <div class="form-grid">
+            <div class="field span-2" data-field="bahan">
+              <label for="fBahan">Nama bahan baku <b>*</b></label>
+              <select id="fBahan"></select>
+              <p class="galat" hidden></p>
+            </div>
+
+            <div class="field" data-field="stok">
+              <label for="fStok">Stok saat ini</label>
+              <input type="text" id="fStok" value="–" readonly tabindex="-1" />
+            </div>
+
+            <div class="field" data-field="jumlah">
+              <label for="fJumlah">Jumlah waste <b>*</b></label>
+              <div class="jumlah-grup">
+                <input
+                  type="number"
+                  id="fJumlah"
+                  min="0"
+                  step="any"
+                  inputmode="decimal"
+                  placeholder="Contoh: 20"
+                />
+                <select id="fSatuan" aria-label="Satuan" disabled></select>
+              </div>
+              <p class="galat" hidden></p>
+            </div>
+          </div>
+
+          <!-- B. Penyebab waste -->
+          <h3 class="bagian-form"><span>B</span> Penyebab Waste</h3>
+          <div class="field" data-field="kategori">
+            <label>Kategori penyebab <b>*</b></label>
+            <div
+              class="grid-kategori"
+              id="gridKategori"
+              role="radiogroup"
+            ></div>
+            <p class="galat" hidden></p>
+          </div>
+
+          <div class="form-grid" style="margin-top: 14px">
+            <div class="field span-2" data-field="keterangan">
+              <label for="fKeterangan"
+                >Keterangan kejadian <span id="tandaKet"></span
+              ></label>
+              <textarea
+                id="fKeterangan"
+                rows="2"
+                maxlength="300"
+                placeholder="Contoh: Biji kopi tumpah ketika proses grinding."
+              ></textarea>
+              <p class="galat" hidden></p>
+            </div>
+
+            <div class="field" data-field="tanggal">
+              <label for="fTanggal">Tanggal kejadian <b>*</b></label>
+              <input type="date" id="fTanggal" />
+              <p class="galat" hidden></p>
+            </div>
+
+            <div class="field" data-field="oleh">
+              <label for="fOleh">Dicatat oleh</label>
+              <input type="text" id="fOleh" readonly tabindex="-1" />
+            </div>
+
+            <div class="field span-2" data-field="foto">
+              <label for="fFoto">Foto bukti (opsional)</label>
+              <div class="foto-grup">
+                <label class="btn-garis kecil" for="fFoto">
+                  <i class="fa-solid fa-camera"></i> Pilih / ambil foto
+                </label>
+                <input type="file" id="fFoto" accept="image/*" hidden />
+                <div class="foto-pratinjau" id="fotoPratinjau" hidden>
+                  <img id="fotoImg" alt="Pratinjau foto bukti" />
+                  <button
+                    type="button"
+                    class="btn-ikon bahaya"
+                    id="btnHapusFoto"
+                    aria-label="Hapus foto"
+                  >
+                    <i class="fa-solid fa-xmark"></i>
+                  </button>
+                </div>
+              </div>
+              <p class="bantuan">
+                Foto otomatis dikecilkan sebelum disimpan. Cukup satu foto.
+              </p>
+              <p class="galat" hidden></p>
+            </div>
+          </div>
+
+          <!-- C. Estimasi kerugian -->
+          <h3 class="bagian-form"><span>C</span> Estimasi Kerugian</h3>
+          <div
+            class="kotak-kerugian"
+            id="kotakKerugian"
+            aria-live="polite"
+          ></div>
+        </div>
+
+        <div class="modal-kaki">
+          <button type="button" class="btn-garis" id="btnReset">Reset</button>
+          <button type="submit" class="btn-utama" id="btnSimpan">
+            <i class="fa-solid fa-floppy-disk"></i> Simpan Waste
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- ===== Modal batalkan waste (owner) ===== -->
+    <dialog class="modal kecil" id="dlgBatal" aria-labelledby="judulBatal">
+      <div class="modal-kepala">
+        <h2 id="judulBatal">Batalkan catatan waste?</h2>
+      </div>
+      <div class="modal-isi">
+        <p class="modal-pesan" id="teksBatal"></p>
+        <div class="field" style="margin-top: 12px">
+          <label for="fAlasan">Alasan (opsional)</label>
+          <input
+            type="text"
+            id="fAlasan"
+            maxlength="120"
+            autocomplete="off"
+            placeholder="Contoh: salah input jumlah"
+          />
+        </div>
+        <p class="galat-umum" id="galatBatal" hidden></p>
+      </div>
+      <div class="modal-kaki">
+        <button type="button" class="btn-garis" id="btnBatalTutup">
+          Kembali
+        </button>
+        <button type="button" class="btn-bahaya" id="btnBatalYa">
+          <i class="fa-solid fa-rotate-left"></i> Batalkan Waste
+        </button>
+      </div>
+    </dialog>
+
+    <!-- ===== Modal foto bukti ===== -->
+    <dialog class="modal" id="dlgFoto" aria-labelledby="judulFoto">
+      <div class="modal-kepala">
+        <h2 id="judulFoto">Foto bukti</h2>
+        <button
+          type="button"
+          class="btn-ikon"
+          id="btnTutupFoto"
+          aria-label="Tutup"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-isi">
+        <div class="foto-besar" id="isiFoto"></div>
+      </div>
+    </dialog>
+
+    <script type="module" src="../js/waste.js"></script>
+  </body>
+</html>

@@ -1,0 +1,128 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/admin/$(request.auth.uid));
+    }
+
+    // Format kode pelanggan, contoh: HAPOG-GR12-K7Q4
+    // (harus sama dengan REGEX_KODE di js/kode-pelanggan.js)
+    function kodeValid(kode) {
+      return kode is string
+        && kode.matches('^HAPOG-[A-Z]{2}[A-Z0-9]{1,4}-[A-Z0-9]{4}$');
+    }
+
+    // Pesanan yang ditulis di batch yang sama memang milik kode ini
+    function pesananMilikKode(idPesanan, kode) {
+      return getAfter(/databases/$(database)/documents/Pesanan/$(idPesanan))
+        .data.kodePelanggan == kode;
+    }
+
+    // Menu: semua orang boleh lihat, hanya admin yang boleh ubah
+    match /Menu/{menuId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Kategori menu: semua orang boleh lihat, hanya admin yang boleh ubah
+    match /Kategori/{kategoriId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Pesanan: pelanggan boleh MEMBUAT pesanan baru, tapi hanya dengan status
+    // "diproses" (sudah bayar Cash/QRIS) dan waktu dari server, serta hanya
+    // membaca satu dokumen miliknya lewat id (halaman Order). Mengubah status
+    // (Tandai Selesai), menghapus, dan melihat daftar pesanan khusus admin/kasir.
+    match /Pesanan/{pesananId} {
+      allow get: if true;
+      allow list: if isAdmin();
+
+      allow create: if isAdmin()
+        || (request.resource.data.status == 'diproses'
+            && request.resource.data.metodeBayar in ['cash', 'qris']
+            && !request.resource.data.keys().hasAny(['sumber'])
+            && request.resource.data.items is list
+            && request.resource.data.items.size() > 0
+            && request.resource.data.items.size() <= 40
+            && request.resource.data.total is number
+            && request.resource.data.total > 0
+            && request.resource.data.total <= 5000000
+            && request.resource.data.waktu == request.time
+            && request.resource.data.dibayarPada == request.time
+            && (!('kodePelanggan' in request.resource.data)
+                || kodeValid(request.resource.data.kodePelanggan)));
+
+      allow update, delete: if isAdmin();
+    }
+
+    // Kode pelanggan: dibuat saat pembayaran pertama, lalu tiap pesanan
+    // berikutnya cuma boleh MENAMBAH satu id pesanan ke daftar. Dibaca
+    // per kode (get) dari halaman awal "Cek pesananmu"; daftar semua
+    // kode (list) khusus admin.
+    match /KodePelanggan/{kode} {
+      allow get: if true;
+      allow list: if isAdmin();
+
+      allow create: if isAdmin()
+        || (kodeValid(kode)
+            && request.resource.data.keys().hasOnly(
+                 ['nama', 'meja', 'userId', 'pesanan', 'dibuatPada', 'diubahPada'])
+            && request.resource.data.nama is string
+            && request.resource.data.nama.size() <= 40
+            && request.resource.data.meja is string
+            && request.resource.data.meja.size() <= 10
+            && request.resource.data.pesanan is list
+            && request.resource.data.pesanan.size() == 1
+            && request.resource.data.dibuatPada == request.time
+            && pesananMilikKode(request.resource.data.pesanan[0], kode));
+
+      allow update: if isAdmin()
+        || (request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['pesanan', 'diubahPada'])
+            && request.resource.data.pesanan is list
+            && request.resource.data.pesanan.size() == resource.data.pesanan.size() + 1
+            && request.resource.data.pesanan.size() <= 50
+            && request.resource.data.pesanan.hasAll(resource.data.pesanan)
+            && pesananMilikKode(
+                 request.resource.data.pesanan[request.resource.data.pesanan.size() - 1],
+                 kode));
+
+      allow delete: if isAdmin();
+    }
+
+    // Data pengunjung: publik cuma boleh nulis baru, baca/hapus hanya admin
+    match /Masuk_User/{userId} {
+      allow create: if true;
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+
+    // Counter: USER dipakai publik (nomor antrian), MENU khusus admin
+    match /Counter/{counterId} {
+      allow read: if true;
+      allow update: if counterId == 'USER' || isAdmin();
+      allow create, delete: if isAdmin();
+    }
+
+    // Data akun admin: hanya pemilik uid itu sendiri
+    match /admin/{adminId} {
+      allow read, create: if request.auth != null && request.auth.uid == adminId;
+      // pemilik akun boleh ubah nama, foto & hash password (email/provider tetap)
+      allow update: if request.auth != null && request.auth.uid == adminId
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['namaDepan', 'namaBelakang', 'fotoUrl', 'fotoPath',
+                       'passwordHash', 'diubahPada']);
+      // pemilik akun boleh menghapus datanya sendiri (fitur Hapus Akun)
+      allow delete: if request.auth != null && request.auth.uid == adminId;
+    }
+
+    // Tutup semua collection lain secara default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
+

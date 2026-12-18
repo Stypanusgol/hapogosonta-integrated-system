@@ -1,0 +1,74 @@
+/* ==========================================================================
+   FONT SMARTSTOCK
+   --------------------------------------------------------------------------
+   Cara ganti font seluruh aplikasi: ubah 2 baris di bawah (bagian ":root").
+
+     --font-heading : judul, angka besar, tombol, label tebal
+     --font-body    : teks biasa, tabel, form, paragraf
+
+   Pilihan nama font yang tersedia di folder ini:
+     "Satoshi"        (variabel, bobot 300-900, paling serbaguna)
+     "Geliat"         (display; ExtraLight & ExtraBold)
+     "Hubot Sans"     (hanya bobot Medium)
+     "Rumela Smart"   (versi Trial, hanya bobot Regular)
+     "Stenz Graxon"   (dekoratif, cocok untuk judul saja)
+     "Inter"          (dari Google Fonts, dipasang di setiap halaman)
+
+   Contoh: --font-heading: "Geliat", system-ui, sans-serif;
+   ========================================================================== */
+
+:root {
+  --font-heading: "Satoshi", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-judul: "Satoshi", system-ui, sans-serif;
+  --font-motivasi: "Peachtea", system-ui, sans-serif;
+}
+
+/* Satoshi: satu file untuk semua bobot (300-900) */
+@font-face {
+  font-family: "Satoshi";
+  src: url("./Satoshi-Variable.ttf") format("truetype");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Peachtea";
+  src: url("./Peachtea-BF68fcd726682b8.otf") format("opentype");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Geliat: dua file, bobot ringan dan sangat tebal */
+@font-face {
+  font-family: "Geliat";
+  src: url("./GeliatExtralight-6YLRq.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Font satu bobot: rentang 100-900 agar browser tidak membuat "tebal palsu" */
+@font-face {
+  font-family: "Hubot Sans";
+  src: url("./Hubot-Sans-Medium.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Rumela Smart";
+  src: url("./Rumela-Smart-Trial-BF6abc900117ba2.otf") format("opentype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Stenz Graxon";
+  src: url("./Stenz-Graxon-Pro.otf") format("opentype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

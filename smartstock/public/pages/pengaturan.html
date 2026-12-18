@@ -1,0 +1,1323 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pengaturan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/font/fonts.css" />
+    <link rel="stylesheet" href="../css/app.css" />
+    <link rel="stylesheet" href="../css/komponen.css" />
+    <link rel="stylesheet" href="../css/pengaturan.css" />
+    <meta name="theme-color" content="#1b4332" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="256x256"
+      href="../assets/img/tab-icon.png"
+    />
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SmartStock" />
+    <script src="../js/core/pwa.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar"></aside>
+
+      <div class="main">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="konten-halaman">
+          <section class="set-kepala">
+            <h1>Pengaturan</h1>
+            <p>
+              Kelola akun, identitas toko, notifikasi, dan tampilan SmartStock.
+            </p>
+          </section>
+
+          <div class="set-layout" id="setLayout">
+            <!-- ===================== Daftar menu ===================== -->
+            <nav class="set-nav" aria-label="Menu pengaturan">
+              <ul>
+                <li>
+                  <a href="#profil" class="set-nav-item" data-bagian="profil">
+                    <span class="set-nav-ikon"
+                      ><i class="fa-solid fa-user"></i
+                    ></span>
+                    <span class="set-nav-teks">
+                      <strong>Profil Saya</strong>
+                      <small
+                        >Informasi pribadi pengguna yang sedang login.</small
+                      >
+                    </span>
+                    <span class="set-prioritas wajib">Wajib</span>
+                    <i class="fa-solid fa-chevron-right set-nav-panah"></i>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#keamanan"
+                    class="set-nav-item"
+                    data-bagian="keamanan"
+                  >
+                    <span class="set-nav-ikon"
+                      ><i class="fa-solid fa-shield-halved"></i
+                    ></span>
+                    <span class="set-nav-teks">
+                      <strong>Keamanan Akun</strong>
+                      <small>Pengaturan password dan keamanan akun.</small>
+                    </span>
+                    <span class="set-prioritas wajib">Wajib</span>
+                    <i class="fa-solid fa-chevron-right set-nav-panah"></i>
+                  </a>
+                </li>
+                <li data-owner-saja>
+                  <a href="#toko" class="set-nav-item" data-bagian="toko">
+                    <span class="set-nav-ikon"
+                      ><i class="fa-solid fa-store"></i
+                    ></span>
+                    <span class="set-nav-teks">
+                      <strong>Informasi Toko</strong>
+                      <small>Identitas coffee shop yang dikelola.</small>
+                    </span>
+                    <span class="set-prioritas wajib">Wajib</span>
+                    <i class="fa-solid fa-chevron-right set-nav-panah"></i>
+                  </a>
+                </li>
+                <li data-owner-saja>
+                  <a
+                    href="#notifikasi"
+                    class="set-nav-item"
+                    data-bagian="notifikasi"
+                  >
+                    <span class="set-nav-ikon"
+                      ><i class="fa-solid fa-bell"></i
+                    ></span>
+                    <span class="set-nav-teks">
+                      <strong>Notifikasi</strong>
+                      <small>Pemberitahuan stok dan aktivitas sistem.</small>
+                    </span>
+                    <span class="set-prioritas penting">Penting</span>
+                    <i class="fa-solid fa-chevron-right set-nav-panah"></i>
+                  </a>
+                </li>
+                <li data-owner-saja>
+                  <a
+                    href="#integrasi"
+                    class="set-nav-item"
+                    data-bagian="integrasi"
+                  >
+                    <span class="set-nav-ikon"
+                      ><i class="fa-solid fa-plug"></i
+                    ></span>
+                    <span class="set-nav-teks">
+                      <strong>Integrasi Sistem</strong>
+                      <small
+                        >Koneksi SmartStock dengan Roadside Angkringan.</small
+                      >
+                    </span>
+                    <span class="set-prioritas penting">Penting</span>
+                    <i class="fa-solid fa-chevron-right set-nav-panah"></i>
+                  </a>
+                </li>
+                <li data-owner-saja>
+                  <a href="#staff" class="set-nav-item" data-bagian="staff">
+                    <span class="set-nav-ikon"
+                      ><i class="fa-solid fa-user-group"></i
+                    ></span>
+                    <span class="set-nav-teks">
+                      <strong
+                        >Manajemen Staff
+                        <span
+                          class="set-badge-tunggu"
+                          id="badgeStaffTunggu"
+                          hidden
+                        ></span
+                      ></strong>
+                      <small
+                        >Kelola akun karyawan yang memakai SmartStock.</small
+                      >
+                    </span>
+                    <span class="set-prioritas penting">Penting</span>
+                    <i class="fa-solid fa-chevron-right set-nav-panah"></i>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#preferensi"
+                    class="set-nav-item"
+                    data-bagian="preferensi"
+                  >
+                    <span class="set-nav-ikon"
+                      ><i class="fa-solid fa-palette"></i
+                    ></span>
+                    <span class="set-nav-teks">
+                      <strong>Preferensi Aplikasi</strong>
+                      <small>Tema dan tampilan aplikasi.</small>
+                    </span>
+                    <span class="set-prioritas tambahan">Tambahan</span>
+                    <i class="fa-solid fa-chevron-right set-nav-panah"></i>
+                  </a>
+                </li>
+                <li>
+                  <a href="#tentang" class="set-nav-item" data-bagian="tentang">
+                    <span class="set-nav-ikon"
+                      ><i class="fa-solid fa-circle-info"></i
+                    ></span>
+                    <span class="set-nav-teks">
+                      <strong>Tentang Aplikasi</strong>
+                      <small>Identitas, versi, tujuan, dan pengembang.</small>
+                    </span>
+                    <span class="set-prioritas wajib">Wajib</span>
+                    <i class="fa-solid fa-chevron-right set-nav-panah"></i>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+
+            <!-- ===================== Isi menu ===================== -->
+            <div class="set-isi" id="setIsi">
+              <!-- ---------- 1. Profil Saya ---------- -->
+              <section
+                class="set-panel"
+                id="panel-profil"
+                data-bagian="profil"
+                hidden
+              >
+                <header class="set-panel-kepala">
+                  <button
+                    type="button"
+                    class="set-kembali"
+                    data-kembali
+                    aria-label="Kembali ke daftar pengaturan"
+                  >
+                    <i class="fa-solid fa-arrow-left"></i>
+                  </button>
+                  <div>
+                    <h2>Profil Saya</h2>
+                    <p>Informasi pribadi pengguna yang sedang login.</p>
+                  </div>
+                </header>
+
+                <form id="formProfil" class="set-form" novalidate>
+                  <article class="kartu-dash set-kartu">
+                    <div class="set-foto">
+                      <span
+                        class="set-foto-avatar"
+                        id="profilAvatar"
+                        aria-hidden="true"
+                      ></span>
+                      <div class="set-foto-isi">
+                        <h3>Foto Profil</h3>
+                        <p class="set-bantuan">
+                          JPG, PNG, atau WEBP. Maksimal 2 MB.
+                        </p>
+                        <div class="set-foto-aksi">
+                          <label
+                            class="btn-garis"
+                            for="inputFotoProfil"
+                            tabindex="0"
+                            id="lblFotoProfil"
+                          >
+                            <i class="fa-solid fa-camera"></i> Ganti foto
+                          </label>
+                          <input
+                            type="file"
+                            id="inputFotoProfil"
+                            accept="image/jpeg,image/png,image/webp"
+                            hidden
+                          />
+                          <button
+                            type="button"
+                            class="btn-garis btn-teks-bahaya"
+                            id="btnHapusFotoProfil"
+                          >
+                            <i class="fa-regular fa-trash-can"></i> Hapus foto
+                          </button>
+                        </div>
+                        <p
+                          class="galat-baris"
+                          id="galatFotoProfil"
+                          role="alert"
+                          hidden
+                        ></p>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="kartu-dash set-kartu">
+                    <div class="form-grid">
+                      <div class="field span-2" data-field="nama">
+                        <label for="fNama">Nama Lengkap <b>*</b></label>
+                        <input
+                          type="text"
+                          id="fNama"
+                          maxlength="80"
+                          autocomplete="name"
+                          placeholder="Nama lengkap Anda"
+                        />
+                        <p class="galat" hidden></p>
+                      </div>
+
+                      <div class="field span-2" data-field="email">
+                        <label for="fEmail">Email</label>
+                        <input
+                          type="text"
+                          id="fEmail"
+                          readonly
+                          aria-describedby="bantuEmail"
+                        />
+                        <p class="bantuan" id="bantuEmail">
+                          <i class="fa-solid fa-lock"></i> Email tidak dapat
+                          diubah melalui halaman ini.
+                        </p>
+                      </div>
+
+                      <div class="field span-2" data-field="wa">
+                        <label for="fWa">Nomor WhatsApp</label>
+                        <div class="input-grup">
+                          <span class="awalan">+62</span>
+                          <input
+                            type="tel"
+                            id="fWa"
+                            inputmode="tel"
+                            maxlength="16"
+                            autocomplete="tel-national"
+                            placeholder="812 3456 7890"
+                          />
+                        </div>
+                        <p class="bantuan">
+                          Contoh: 0812 3456 7890. Boleh dikosongkan.
+                        </p>
+                        <p class="galat" hidden></p>
+                      </div>
+                    </div>
+                  </article>
+
+                  <div class="set-aksi" data-aksi>
+                    <span class="set-status" aria-live="polite"></span>
+                    <button type="button" class="btn-garis" data-batal>
+                      Batalkan
+                    </button>
+                    <button
+                      type="submit"
+                      class="btn-utama"
+                      data-simpan
+                      disabled
+                    >
+                      <i class="fa-solid fa-floppy-disk"></i> Simpan perubahan
+                    </button>
+                  </div>
+                </form>
+              </section>
+
+              <!-- ---------- 2. Keamanan Akun ---------- -->
+              <section
+                class="set-panel"
+                id="panel-keamanan"
+                data-bagian="keamanan"
+                hidden
+              >
+                <header class="set-panel-kepala">
+                  <button
+                    type="button"
+                    class="set-kembali"
+                    data-kembali
+                    aria-label="Kembali ke daftar pengaturan"
+                  >
+                    <i class="fa-solid fa-arrow-left"></i>
+                  </button>
+                  <div>
+                    <h2>Keamanan Akun</h2>
+                    <p>Pengaturan password dan keamanan akun.</p>
+                  </div>
+                </header>
+
+                <form id="formPassword" class="set-form" novalidate>
+                  <article class="kartu-dash set-kartu" id="kartuPassword">
+                    <h3 class="set-judul-kartu">Ganti password</h3>
+                    <div class="form-grid">
+                      <div class="field span-2" data-field="lama">
+                        <label for="fPassLama"
+                          >Password saat ini <b>*</b></label
+                        >
+                        <div class="set-pass">
+                          <input
+                            type="password"
+                            id="fPassLama"
+                            autocomplete="current-password"
+                          />
+                          <button
+                            type="button"
+                            class="btn-ikon"
+                            data-lihat="fPassLama"
+                            aria-label="Tampilkan password saat ini"
+                          >
+                            <i class="fa-regular fa-eye"></i>
+                          </button>
+                        </div>
+                        <p class="galat" hidden></p>
+                      </div>
+
+                      <div class="field span-2" data-field="baru">
+                        <label for="fPassBaru">Password baru <b>*</b></label>
+                        <div class="set-pass">
+                          <input
+                            type="password"
+                            id="fPassBaru"
+                            autocomplete="new-password"
+                          />
+                          <button
+                            type="button"
+                            class="btn-ikon"
+                            data-lihat="fPassBaru"
+                            aria-label="Tampilkan password baru"
+                          >
+                            <i class="fa-regular fa-eye"></i>
+                          </button>
+                        </div>
+                        <div
+                          class="set-kekuatan"
+                          id="kekuatan"
+                          aria-live="polite"
+                        >
+                          <span class="set-kekuatan-bar"
+                            ><i></i><i></i><i></i><i></i
+                          ></span>
+                          <small id="kekuatanTeks"
+                            >Minimal 6 karakter. Lebih aman jika 8 karakter atau
+                            lebih.</small
+                          >
+                        </div>
+                        <p class="galat" hidden></p>
+                      </div>
+
+                      <div class="field span-2" data-field="ulang">
+                        <label for="fPassUlang"
+                          >Ulangi password baru <b>*</b></label
+                        >
+                        <div class="set-pass">
+                          <input
+                            type="password"
+                            id="fPassUlang"
+                            autocomplete="new-password"
+                          />
+                          <button
+                            type="button"
+                            class="btn-ikon"
+                            data-lihat="fPassUlang"
+                            aria-label="Tampilkan ulangi password"
+                          >
+                            <i class="fa-regular fa-eye"></i>
+                          </button>
+                        </div>
+                        <p class="galat" hidden></p>
+                      </div>
+                    </div>
+
+                    <div class="set-baris-aksi">
+                      <button type="button" class="link-kecil" id="btnLupaPass">
+                        Lupa password saat ini? Kirim tautan reset ke email
+                      </button>
+                      <button type="submit" class="btn-utama" id="btnGantiPass">
+                        <i class="fa-solid fa-key"></i> Perbarui password
+                      </button>
+                    </div>
+                  </article>
+
+                  <article class="kartu-dash set-kartu" id="kartuGoogle" hidden>
+                    <h3 class="set-judul-kartu">Password</h3>
+                    <div class="set-info">
+                      <i class="fa-brands fa-google"></i>
+                      <p>
+                        Akun ini masuk lewat Google, jadi tidak memakai password
+                        SmartStock. Ubah password atau aktifkan verifikasi dua
+                        langkah lewat pengaturan akun Google Anda.
+                      </p>
+                    </div>
+                  </article>
+                </form>
+
+                <article class="kartu-dash set-kartu">
+                  <h3 class="set-judul-kartu">Aktivitas akun</h3>
+                  <dl class="set-daftar">
+                    <div>
+                      <dt>Metode masuk</dt>
+                      <dd id="infoMetode">–</dd>
+                    </div>
+                    <div>
+                      <dt>Masuk terakhir</dt>
+                      <dd id="infoMasuk">–</dd>
+                    </div>
+                    <div>
+                      <dt>Akun dibuat</dt>
+                      <dd id="infoDibuat">–</dd>
+                    </div>
+                    <div>
+                      <dt>Peran</dt>
+                      <dd id="infoPeran">–</dd>
+                    </div>
+                  </dl>
+                  <div class="set-baris-aksi">
+                    <p class="set-bantuan">
+                      Pakai perangkat bersama? Keluar setelah selesai.
+                    </p>
+                    <button
+                      type="button"
+                      class="btn-garis btn-teks-bahaya"
+                      id="btnKeluar"
+                    >
+                      <i class="fa-solid fa-right-from-bracket"></i> Keluar dari
+                      akun
+                    </button>
+                  </div>
+                </article>
+
+                <article class="kartu-dash set-kartu set-zona-bahaya">
+                  <h3 class="set-judul-kartu">Hapus akun</h3>
+                  <p class="set-paragraf" id="teksHapusAkun"></p>
+                  <div class="set-baris-aksi">
+                    <p class="set-bantuan">
+                      Tindakan ini permanen dan tidak bisa dibatalkan.
+                    </p>
+                    <button
+                      type="button"
+                      class="btn-bahaya"
+                      id="btnBukaHapusAkun"
+                    >
+                      <i class="fa-solid fa-user-xmark"></i> Hapus akun
+                    </button>
+                  </div>
+                </article>
+              </section>
+
+              <!-- ---------- 3. Informasi Toko ---------- -->
+              <section
+                class="set-panel"
+                id="panel-toko"
+                data-bagian="toko"
+                data-owner-saja
+                hidden
+              >
+                <header class="set-panel-kepala">
+                  <button
+                    type="button"
+                    class="set-kembali"
+                    data-kembali
+                    aria-label="Kembali ke daftar pengaturan"
+                  >
+                    <i class="fa-solid fa-arrow-left"></i>
+                  </button>
+                  <div>
+                    <h2>Informasi Toko</h2>
+                    <p>Identitas coffee shop yang dikelola.</p>
+                  </div>
+                </header>
+
+                <p class="set-catatan" id="catatanTokoStaff" hidden>
+                  <i class="fa-solid fa-lock"></i>
+                  Hanya owner yang dapat mengubah informasi toko. Anda bisa
+                  melihatnya di sini.
+                </p>
+
+                <form id="formToko" class="set-form" novalidate>
+                  <article class="kartu-dash set-kartu">
+                    <div class="set-foto">
+                      <span
+                        class="set-foto-avatar kotak"
+                        id="tokoLogo"
+                        aria-hidden="true"
+                      ></span>
+                      <div class="set-foto-isi">
+                        <h3>Logo Toko</h3>
+                        <p class="set-bantuan">
+                          JPG, PNG, atau WEBP. Maksimal 2 MB. Tampil di menu
+                          samping.
+                        </p>
+                        <div class="set-foto-aksi">
+                          <label
+                            class="btn-garis"
+                            for="inputLogoToko"
+                            tabindex="0"
+                            id="lblLogoToko"
+                          >
+                            <i class="fa-solid fa-image"></i> Ganti logo
+                          </label>
+                          <input
+                            type="file"
+                            id="inputLogoToko"
+                            accept="image/jpeg,image/png,image/webp"
+                            hidden
+                          />
+                          <button
+                            type="button"
+                            class="btn-garis btn-teks-bahaya"
+                            id="btnHapusLogo"
+                          >
+                            <i class="fa-regular fa-trash-can"></i> Hapus logo
+                          </button>
+                        </div>
+                        <p
+                          class="galat-baris"
+                          id="galatLogo"
+                          role="alert"
+                          hidden
+                        ></p>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="kartu-dash set-kartu">
+                    <div class="form-grid">
+                      <div class="field span-2" data-field="namaToko">
+                        <label for="fNamaToko">Nama toko <b>*</b></label>
+                        <input
+                          type="text"
+                          id="fNamaToko"
+                          maxlength="80"
+                          placeholder="Contoh: Kopi Kita Coffee Shop"
+                        />
+                        <p class="galat" hidden></p>
+                      </div>
+
+                      <div class="field span-2" data-field="alamat">
+                        <label for="fAlamat">Alamat</label>
+                        <textarea
+                          id="fAlamat"
+                          rows="2"
+                          maxlength="200"
+                          placeholder="Jalan, nomor, kelurahan"
+                        ></textarea>
+                      </div>
+
+                      <div class="field" data-field="kota">
+                        <label for="fKota">Kota</label>
+                        <input
+                          type="text"
+                          id="fKota"
+                          maxlength="60"
+                          placeholder="Contoh: Balige"
+                        />
+                      </div>
+
+                      <div class="field" data-field="telepon">
+                        <label for="fTelpToko">Telepon toko</label>
+                        <input
+                          type="tel"
+                          id="fTelpToko"
+                          inputmode="tel"
+                          maxlength="20"
+                          placeholder="0812 3456 7890"
+                        />
+                        <p class="galat" hidden></p>
+                      </div>
+
+                      <div class="field" data-field="buka">
+                        <label for="fBuka">Jam buka</label>
+                        <input type="time" id="fBuka" />
+                      </div>
+
+                      <div class="field" data-field="tutup">
+                        <label for="fTutup">Jam tutup</label>
+                        <input type="time" id="fTutup" />
+                      </div>
+                    </div>
+                  </article>
+
+                  <div class="set-aksi" data-aksi>
+                    <span class="set-status" aria-live="polite"></span>
+                    <button type="button" class="btn-garis" data-batal>
+                      Batalkan
+                    </button>
+                    <button
+                      type="submit"
+                      class="btn-utama"
+                      data-simpan
+                      disabled
+                    >
+                      <i class="fa-solid fa-floppy-disk"></i> Simpan perubahan
+                    </button>
+                  </div>
+                </form>
+              </section>
+
+              <!-- ---------- 4. Notifikasi ---------- -->
+              <section
+                class="set-panel"
+                id="panel-notifikasi"
+                data-bagian="notifikasi"
+                data-owner-saja
+                hidden
+              >
+                <header class="set-panel-kepala">
+                  <button
+                    type="button"
+                    class="set-kembali"
+                    data-kembali
+                    aria-label="Kembali ke daftar pengaturan"
+                  >
+                    <i class="fa-solid fa-arrow-left"></i>
+                  </button>
+                  <div>
+                    <h2>Notifikasi</h2>
+                    <p>Atur pemberitahuan stok dan aktivitas sistem.</p>
+                  </div>
+                </header>
+
+                <p class="set-catatan" id="catatanNotifStaff" hidden>
+                  <i class="fa-solid fa-lock"></i>
+                  Pengaturan notifikasi berlaku untuk seluruh toko, jadi hanya
+                  owner yang dapat mengubahnya.
+                </p>
+
+                <form id="formNotif" class="set-form" novalidate>
+                  <article class="kartu-dash set-kartu">
+                    <h3 class="set-judul-kartu">Stok bahan baku</h3>
+
+                    <label class="set-baris-saklar">
+                      <span class="set-saklar-teks">
+                        <strong>Stok menipis</strong>
+                        <small
+                          >Beri tahu saat perkiraan stok akan habis dalam
+                          beberapa hari.</small
+                        >
+                      </span>
+                      <input
+                        type="checkbox"
+                        role="switch"
+                        class="set-saklar"
+                        data-kunci="stokMenipis"
+                      />
+                    </label>
+
+                    <div class="set-baris-pilih" id="barisHari">
+                      <label for="fHari"
+                        >Peringatkan saat stok diperkirakan habis dalam</label
+                      >
+                      <select id="fHari" class="pilih">
+                        <option value="2">2 hari</option>
+                        <option value="3">3 hari</option>
+                        <option value="5">5 hari</option>
+                        <option value="7">7 hari</option>
+                        <option value="10">10 hari</option>
+                      </select>
+                    </div>
+
+                    <label class="set-baris-saklar">
+                      <span class="set-saklar-teks">
+                        <strong>Stok habis</strong>
+                        <small
+                          >Beri tahu saat stok bahan sudah nol dan menu bisa
+                          terdampak.</small
+                        >
+                      </span>
+                      <input
+                        type="checkbox"
+                        role="switch"
+                        class="set-saklar"
+                        data-kunci="stokHabis"
+                      />
+                    </label>
+                  </article>
+
+                  <article class="kartu-dash set-kartu">
+                    <h3 class="set-judul-kartu">Aktivitas sistem</h3>
+
+                    <label class="set-baris-saklar">
+                      <span class="set-saklar-teks">
+                        <strong>Waste baru dicatat</strong>
+                        <small
+                          >Saat ada bahan terbuang atau rusak yang
+                          dicatat.</small
+                        >
+                      </span>
+                      <input
+                        type="checkbox"
+                        role="switch"
+                        class="set-saklar"
+                        data-kunci="wasteBaru"
+                      />
+                    </label>
+
+                    <label class="set-baris-saklar">
+                      <span class="set-saklar-teks">
+                        <strong>Stock opname selesai</strong>
+                        <small
+                          >Saat pencocokan stok selesai, lengkap dengan selisih
+                          terbesar.</small
+                        >
+                      </span>
+                      <input
+                        type="checkbox"
+                        role="switch"
+                        class="set-saklar"
+                        data-kunci="opnameSelesai"
+                      />
+                    </label>
+
+                    <label class="set-baris-saklar">
+                      <span class="set-saklar-teks">
+                        <strong>Pembelian bahan baru</strong>
+                        <small>Saat ada pembelian (Stock In) yang masuk.</small>
+                      </span>
+                      <input
+                        type="checkbox"
+                        role="switch"
+                        class="set-saklar"
+                        data-kunci="pembelianBaru"
+                      />
+                    </label>
+
+                    <label class="set-baris-saklar">
+                      <span class="set-saklar-teks">
+                        <strong>Pesanan baru dari Roadside</strong>
+                        <small
+                          >Saat ada pesanan yang masuk dari Roadside
+                          Angkringan.</small
+                        >
+                      </span>
+                      <input
+                        type="checkbox"
+                        role="switch"
+                        class="set-saklar"
+                        data-kunci="pesananRoadside"
+                      />
+                    </label>
+                  </article>
+
+                  <div class="set-aksi" data-aksi>
+                    <span class="set-status" aria-live="polite"></span>
+                    <button type="button" class="btn-garis" data-batal>
+                      Batalkan
+                    </button>
+                    <button
+                      type="submit"
+                      class="btn-utama"
+                      data-simpan
+                      disabled
+                    >
+                      <i class="fa-solid fa-floppy-disk"></i> Simpan perubahan
+                    </button>
+                  </div>
+                </form>
+              </section>
+
+              <!-- ---------- 5. Integrasi Sistem ---------- -->
+              <section
+                class="set-panel"
+                id="panel-integrasi"
+                data-bagian="integrasi"
+                data-owner-saja
+                hidden
+              >
+                <header class="set-panel-kepala">
+                  <button
+                    type="button"
+                    class="set-kembali"
+                    data-kembali
+                    aria-label="Kembali ke daftar pengaturan"
+                  >
+                    <i class="fa-solid fa-arrow-left"></i>
+                  </button>
+                  <div>
+                    <h2>Integrasi Sistem</h2>
+                    <p>Kelola koneksi SmartStock dengan Roadside Angkringan.</p>
+                  </div>
+                </header>
+
+                <article class="kartu-dash set-kartu">
+                  <div class="set-integrasi-kepala">
+                    <span class="set-integrasi-logo"
+                      ><i class="fa-solid fa-utensils"></i
+                    ></span>
+                    <div class="set-integrasi-judul">
+                      <h3>Roadside Angkringan</h3>
+                      <p class="set-bantuan">Sumber data menu dan pesanan.</p>
+                    </div>
+                    <span
+                      class="set-status-koneksi"
+                      id="statusKoneksi"
+                      data-status="cek"
+                    >
+                      <i class="fa-solid fa-spinner fa-spin"></i> Memeriksa...
+                    </span>
+                  </div>
+
+                  <dl class="set-daftar">
+                    <div>
+                      <dt>Data yang dibaca</dt>
+                      <dd>Menu dan Pesanan</dd>
+                    </div>
+                    <div>
+                      <dt>Arah data</dt>
+                      <dd>
+                        Hanya baca. SmartStock tidak mengubah data Roadside.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Jumlah menu</dt>
+                      <dd id="intMenu">–</dd>
+                    </div>
+                    <div>
+                      <dt>Pesanan terakhir</dt>
+                      <dd id="intPesanan">–</dd>
+                    </div>
+                    <div>
+                      <dt>Diperiksa pada</dt>
+                      <dd id="intDiperiksa">–</dd>
+                    </div>
+                  </dl>
+
+                  <p
+                    class="set-galat-kotak"
+                    id="intGalat"
+                    role="alert"
+                    hidden
+                  ></p>
+
+                  <div class="set-baris-aksi">
+                    <p class="set-bantuan">
+                      Pesanan dipakai di halaman Penggunaan untuk menghitung
+                      bahan yang terpakai.
+                    </p>
+                    <button type="button" class="btn-garis" id="btnUjiKoneksi">
+                      <i class="fa-solid fa-rotate"></i> Uji koneksi
+                    </button>
+                  </div>
+                </article>
+              </section>
+
+              <!-- ---------- 5b. Manajemen Staff (khusus owner) ---------- -->
+              <section
+                class="set-panel"
+                id="panel-staff"
+                data-bagian="staff"
+                data-owner-saja
+                hidden
+              >
+                <header class="set-panel-kepala">
+                  <button
+                    type="button"
+                    class="set-kembali"
+                    data-kembali
+                    aria-label="Kembali ke daftar pengaturan"
+                  >
+                    <i class="fa-solid fa-arrow-left"></i>
+                  </button>
+                  <div>
+                    <h2>Manajemen Staff</h2>
+                    <p>Kelola akun karyawan yang memakai SmartStock.</p>
+                  </div>
+                </header>
+
+                <p class="set-catatan">
+                  <i class="fa-solid fa-circle-info"></i>
+                  Staff menjalankan kegiatan operasional: melihat stok, mencatat
+                  pembelian, penggunaan, dan bahan terbuang, serta melihat
+                  resep. Staff tidak bisa membuka Keuangan dan Laporan, dan
+                  tidak bisa mengubah pengaturan toko.
+                </p>
+
+                <article class="kartu-dash set-kartu">
+                  <h3 class="set-judul-kartu">Kode toko</h3>
+                  <p class="set-bantuan">
+                    Berikan kode ini ke calon Staff. Mereka memasukkannya saat
+                    mendaftar di halaman Daftar, pilih peran Staff. Akun baru
+                    baru bisa dipakai setelah kamu konfirmasi.
+                  </p>
+                  <div class="set-kode-toko">
+                    <code id="kodeToko">–</code>
+                    <button
+                      type="button"
+                      class="btn-garis"
+                      id="btnSalinKodeToko"
+                    >
+                      <i class="fa-solid fa-copy"></i> Salin
+                    </button>
+                  </div>
+                </article>
+
+                <article
+                  class="kartu-dash set-kartu"
+                  id="kartuPermintaan"
+                  hidden
+                >
+                  <h3 class="set-judul-kartu">
+                    Menunggu konfirmasi <span id="jumlahTunggu"></span>
+                  </h3>
+                  <div id="daftarTunggu" aria-live="polite"></div>
+                </article>
+
+                <form id="formStaff" class="set-form" novalidate>
+                  <article class="kartu-dash set-kartu">
+                    <h3 class="set-judul-kartu">Tambah akun Staff</h3>
+                    <div class="form-grid">
+                      <div class="field" data-field="depan">
+                        <label for="fStaffDepan">Nama depan <b>*</b></label>
+                        <input
+                          type="text"
+                          id="fStaffDepan"
+                          maxlength="40"
+                          autocomplete="off"
+                          placeholder="Nama depan Staff"
+                        />
+                        <p class="galat" hidden></p>
+                      </div>
+
+                      <div class="field" data-field="belakang">
+                        <label for="fStaffBelakang">Nama belakang</label>
+                        <input
+                          type="text"
+                          id="fStaffBelakang"
+                          maxlength="40"
+                          autocomplete="off"
+                          placeholder="Boleh dikosongkan"
+                        />
+                        <p class="galat" hidden></p>
+                      </div>
+
+                      <div class="field span-2" data-field="email">
+                        <label for="fStaffEmail">Email <b>*</b></label>
+                        <input
+                          type="email"
+                          id="fStaffEmail"
+                          maxlength="120"
+                          autocomplete="off"
+                          placeholder="email.staff@contoh.com"
+                        />
+                        <p class="galat" hidden></p>
+                      </div>
+
+                      <div class="field span-2" data-field="password">
+                        <label for="fStaffPassword"
+                          >Password sementara <b>*</b></label
+                        >
+                        <input
+                          type="password"
+                          id="fStaffPassword"
+                          maxlength="64"
+                          autocomplete="new-password"
+                          placeholder="Minimal 8 karakter"
+                        />
+                        <p class="bantuan">
+                          Berikan password ini ke Staff. Minta Staff
+                          menggantinya di Pengaturan, Keamanan Akun.
+                        </p>
+                        <p class="galat" hidden></p>
+                      </div>
+                    </div>
+
+                    <p
+                      class="set-galat-kotak"
+                      id="galatStaff"
+                      role="alert"
+                      hidden
+                    ></p>
+
+                    <div class="set-baris-aksi">
+                      <p class="set-bantuan">
+                        Akun Staff langsung aktif dan bisa login setelah
+                        ditambahkan.
+                      </p>
+                      <button
+                        type="submit"
+                        class="btn-utama"
+                        id="btnTambahStaff"
+                      >
+                        <i class="fa-solid fa-user-plus"></i> Tambah Staff
+                      </button>
+                    </div>
+                  </article>
+                </form>
+
+                <article class="kartu-dash set-kartu">
+                  <h3 class="set-judul-kartu">
+                    Daftar Staff <span id="jumlahStaff"></span>
+                  </h3>
+                  <div id="daftarStaff" aria-live="polite">
+                    <p class="set-bantuan">Memuat daftar Staff...</p>
+                  </div>
+                </article>
+              </section>
+
+              <!-- ---------- 6. Preferensi Aplikasi ---------- -->
+              <section
+                class="set-panel"
+                id="panel-preferensi"
+                data-bagian="preferensi"
+                hidden
+              >
+                <header class="set-panel-kepala">
+                  <button
+                    type="button"
+                    class="set-kembali"
+                    data-kembali
+                    aria-label="Kembali ke daftar pengaturan"
+                  >
+                    <i class="fa-solid fa-arrow-left"></i>
+                  </button>
+                  <div>
+                    <h2>Preferensi Aplikasi</h2>
+                    <p>
+                      Atur tema dan tampilan aplikasi. Berlaku di perangkat ini.
+                    </p>
+                  </div>
+                </header>
+
+                <article class="kartu-dash set-kartu">
+                  <h3 class="set-judul-kartu">Tema</h3>
+                  <div
+                    class="set-tema"
+                    role="radiogroup"
+                    aria-label="Tema aplikasi"
+                  >
+                    <label class="set-tema-opsi">
+                      <input type="radio" name="tema" value="terang" />
+                      <span class="set-tema-pratinjau terang" aria-hidden="true"
+                        ><i></i><i></i><i></i
+                      ></span>
+                      <span class="set-tema-nama">Terang</span>
+                    </label>
+                    <label class="set-tema-opsi">
+                      <input type="radio" name="tema" value="gelap" />
+                      <span class="set-tema-pratinjau gelap" aria-hidden="true"
+                        ><i></i><i></i><i></i
+                      ></span>
+                      <span class="set-tema-nama">Gelap</span>
+                    </label>
+                    <label class="set-tema-opsi">
+                      <input type="radio" name="tema" value="sistem" />
+                      <span class="set-tema-pratinjau sistem" aria-hidden="true"
+                        ><i></i><i></i><i></i
+                      ></span>
+                      <span class="set-tema-nama">Ikuti perangkat</span>
+                    </label>
+                  </div>
+                </article>
+
+                <article class="kartu-dash set-kartu">
+                  <h3 class="set-judul-kartu">Tampilan</h3>
+                  <label class="set-baris-saklar">
+                    <span class="set-saklar-teks">
+                      <strong>Kurangi animasi</strong>
+                      <small
+                        >Matikan gerakan dan transisi. Berguna jika gerakan
+                        membuat tidak nyaman atau perangkat terasa berat.</small
+                      >
+                    </span>
+                    <input
+                      type="checkbox"
+                      role="switch"
+                      class="set-saklar"
+                      id="saklarAnimasi"
+                    />
+                  </label>
+
+                  <div class="set-baris-aksi">
+                    <p class="set-bantuan">
+                      Perubahan langsung berlaku dan tersimpan di perangkat ini.
+                    </p>
+                    <button type="button" class="btn-garis" id="btnResetPref">
+                      <i class="fa-solid fa-rotate-left"></i> Kembalikan ke
+                      bawaan
+                    </button>
+                  </div>
+                </article>
+              </section>
+
+              <!-- ---------- 7. Tentang Aplikasi ---------- -->
+              <section
+                class="set-panel"
+                id="panel-tentang"
+                data-bagian="tentang"
+                hidden
+              >
+                <header class="set-panel-kepala">
+                  <button
+                    type="button"
+                    class="set-kembali"
+                    data-kembali
+                    aria-label="Kembali ke daftar pengaturan"
+                  >
+                    <i class="fa-solid fa-arrow-left"></i>
+                  </button>
+                  <div>
+                    <h2>Tentang Aplikasi</h2>
+                    <p>Identitas, versi, tujuan, dan pengembang SmartStock.</p>
+                  </div>
+                </header>
+
+                <article class="kartu-dash set-kartu set-tentang-hero">
+                  <div class="set-tentang-logo-wrap">
+                    <span class="set-tentang-logo">
+                      <img
+                        src="../assets/img/Smart1.png"
+                        alt="SmartStock — Inventory Intelligence"
+                      />
+                    </span>
+                  </div>
+                  <span class="set-versi" id="tentangVersi"></span>
+                </article>
+
+                <article class="kartu-dash set-kartu">
+                  <h3 class="set-judul-kartu">Tujuan aplikasi</h3>
+                  <p class="set-paragraf" id="tentangTujuan"></p>
+                  <ul class="set-fitur" id="tentangFitur"></ul>
+                </article>
+
+                <article class="kartu-dash set-kartu">
+                  <h3 class="set-judul-kartu">Informasi</h3>
+                  <dl class="set-daftar">
+                    <div>
+                      <dt>Versi</dt>
+                      <dd id="tentangVersi2">–</dd>
+                    </div>
+                    <div>
+                      <dt>Tahap</dt>
+                      <dd id="tentangTahap">–</dd>
+                    </div>
+                    <div>
+                      <dt>Pengembang</dt>
+                      <dd id="tentangPengembang">–</dd>
+                    </div>
+                    <div>
+                      <dt>Platform</dt>
+                      <dd id="tentangPlatform">–</dd>
+                    </div>
+                    <div>
+                      <dt>Hak cipta</dt>
+                      <dd id="tentangHakCipta">–</dd>
+                    </div>
+                  </dl>
+                </article>
+              </section>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- ===== Dialog: perubahan belum disimpan ===== -->
+    <dialog class="modal kecil" id="dlgBuang" aria-labelledby="judulBuang">
+      <div class="modal-kepala">
+        <h2 id="judulBuang">Perubahan belum disimpan</h2>
+      </div>
+      <div class="modal-isi">
+        <p class="modal-pesan">
+          Anda punya perubahan yang belum disimpan. Kalau pindah sekarang,
+          perubahan itu hilang.
+        </p>
+      </div>
+      <div class="modal-kaki">
+        <button type="button" class="btn-garis" id="btnTetap">
+          Tetap di sini
+        </button>
+        <button type="button" class="btn-bahaya" id="btnBuang">
+          Buang perubahan
+        </button>
+      </div>
+    </dialog>
+
+    <!-- ===== Dialog: ubah status akun Staff ===== -->
+    <dialog class="modal kecil" id="dlgStaff" aria-labelledby="judulStaff">
+      <div class="modal-kepala">
+        <h2 id="judulStaff">Nonaktifkan akun Staff?</h2>
+      </div>
+      <div class="modal-isi">
+        <p class="modal-pesan" id="pesanStaff"></p>
+      </div>
+      <div class="modal-kaki">
+        <button type="button" class="btn-garis" id="btnStaffBatal">
+          Batal
+        </button>
+        <button type="button" class="btn-bahaya" id="btnStaffYa">
+          Nonaktifkan
+        </button>
+      </div>
+    </dialog>
+
+    <!-- ===== Dialog: hapus akun permanen ===== -->
+    <dialog
+      class="modal kecil"
+      id="dlgHapusAkun"
+      aria-labelledby="judulHapusAkun"
+    >
+      <div class="modal-kepala">
+        <h2 id="judulHapusAkun">Hapus akun secara permanen?</h2>
+      </div>
+      <div class="modal-isi">
+        <p class="modal-pesan" id="pesanHapusAkun"></p>
+
+        <div class="field" data-field="kata" style="margin-top: 14px">
+          <label for="fKataKunci"
+            >Ketik <strong>HAPUS</strong> untuk melanjutkan <b>*</b></label
+          >
+          <input
+            type="text"
+            id="fKataKunci"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            placeholder="HAPUS"
+          />
+        </div>
+
+        <div
+          class="field"
+          data-field="passhapus"
+          id="blokPassHapus"
+          style="margin-top: 12px"
+        >
+          <label for="fPassHapus">Password Anda <b>*</b></label>
+          <div class="set-pass">
+            <input
+              type="password"
+              id="fPassHapus"
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              class="btn-ikon"
+              data-lihat="fPassHapus"
+              aria-label="Tampilkan password"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <p class="galat" hidden></p>
+        </div>
+        <p
+          class="set-bantuan"
+          id="bantuanGoogleHapus"
+          hidden
+          style="margin-top: 12px"
+        >
+          Akun ini masuk lewat Google. Anda akan diminta memilih akun Google
+          sekali lagi untuk memastikan ini benar-benar Anda.
+        </p>
+        <p class="set-galat-kotak" id="galatHapusAkun" role="alert" hidden></p>
+      </div>
+      <div class="modal-kaki">
+        <button type="button" class="btn-garis" id="btnHapusAkunBatal">
+          Batal
+        </button>
+        <button type="button" class="btn-bahaya" id="btnHapusAkunYa" disabled>
+          <i class="fa-solid fa-trash"></i> Hapus permanen
+        </button>
+      </div>
+    </dialog>
+
+    <script type="module" src="../js/pengaturan.js"></script>
+  </body>
+</html>

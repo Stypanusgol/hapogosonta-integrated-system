@@ -1,0 +1,782 @@
+/* ===========================================================
+   Roadside — tema-terang.css
+   -----------------------------------------------------------
+   Mode TERANG (hijau-putih, acuan warna SmartStock).
+   Mode GELAP (coklat) adalah tampilan bawaan dari CSS masing-
+   masing halaman dan TIDAK diubah sama sekali.
+
+   Semua aturan terang hanya aktif kalau
+       <html data-tema="terang">
+   (dipasang oleh /js/tema.js). Dipakai di halaman pelanggan,
+   admin, dan kasir -> cukup 1 file ini.
+
+   Prinsip supaya semua teks terbaca:
+   - Warna lewat variabel (--bg, --text, --accent, dst) -> otomatis ganti.
+   - Tombol/kapsul aksen: latar hijau gelap + teks PUTIH.
+   - Hero (banner promo & kartu pendapatan): tetap gelap-kehijauan
+     dengan teks terang, jadi teks di atas foto tetap jelas.
+   - Notifikasi, dropdown, modal: latar putih + teks hijau tua.
+   =========================================================== */
+
+/* ===========================================================
+   1) UI PEMILIH TEMA (berlaku di gelap & terang)
+   =========================================================== */
+
+/* --- Pelanggan: tombol bulat di topbar --- */
+.tema-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: var(--bg-card, #1b1512);
+  color: var(--text, #f6efe7);
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
+}
+.tema-btn:active {
+  transform: scale(0.92);
+}
+
+/* --- Pelanggan: menu pilihan --- */
+.tema-menu {
+  position: fixed;
+  z-index: 5000;
+  min-width: 208px;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--bg-card, #1b1512);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+  color: var(--text, #f6efe7);
+  font-family: "Inter", sans-serif;
+  animation: temaMenuMasuk 0.16s ease both;
+}
+@keyframes temaMenuMasuk {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.tema-menu-judul {
+  margin: 0;
+  padding: 8px 12px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint, #8d7f74);
+}
+.tema-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text, #f6efe7);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.tema-menu-item:hover {
+  background: var(--bg-card-soft, #221a16);
+}
+.tema-menu-item.aktif {
+  background: var(--bg-card-soft, #221a16);
+  font-weight: 700;
+}
+.tema-menu-ikon {
+  width: 18px;
+  text-align: center;
+  color: var(--accent, #e8934a);
+}
+.tema-menu-nama {
+  flex: 1;
+}
+.tema-menu-cek {
+  font-size: 12px;
+  color: var(--accent, #e8934a);
+  opacity: 0;
+}
+.tema-menu-item.aktif .tema-menu-cek {
+  opacity: 1;
+}
+
+/* --- Admin & kasir: kotak "Tampilan" di sidebar --- */
+.tema-box {
+  margin: 0 0 10px;
+  padding: 10px;
+  border-radius: var(--radius-md, 14px);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: var(--bg-card, #1b1512);
+}
+.tema-box-judul {
+  margin: 0 0 8px 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint, #8d7f74);
+}
+.tema-seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--bg, #0d0a08);
+}
+.tema-seg-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 2px 7px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-dim, #b2a296);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.tema-seg-btn i {
+  font-size: 14px;
+}
+.tema-seg-btn:hover {
+  color: var(--text, #f6efe7);
+}
+.tema-seg-btn.aktif {
+  background: var(--accent, #e8934a);
+  color: #1a0f04;
+}
+
+/* ===========================================================
+   2) PALET TERANG — variabel
+   =========================================================== */
+html[data-tema="terang"] {
+  color-scheme: light;
+
+  --bg: #f3f8f4;
+  --sidebar-bg: #1b4332;
+  --bg-card: #ffffff;
+  --bg-card-soft: #ecf4ee;
+  --border: rgba(27, 67, 50, 0.14);
+
+  --text: #17352a;
+  --text-dim: #42604f;
+  --text-faint: #546c5f;
+
+  --accent: #2d6a4f;
+  --accent-soft: #2f7d5b;
+  --accent-deep: #1b4332;
+
+  --green: #1a7f45;
+  --green-deep: #14683a;
+  --green-bg: rgba(26, 127, 69, 0.12);
+  --red: #c0392b;
+  --red-bg: rgba(192, 57, 43, 0.1);
+  --blue: #2f64a8;
+  --blue-bg: rgba(47, 100, 168, 0.1);
+
+  /* Variabel tambahan yang dipakai halaman tertentu */
+  --error: #c0392b;
+  --amber: #9a5b00;
+  --amber-bg: rgba(217, 138, 31, 0.16);
+}
+
+html[data-tema="terang"] body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Efek bara/salju di latar menu pelanggan: pada latar terang
+   partikelnya dibuat sangat tipis supaya tidak mengotori teks */
+html[data-tema="terang"] body.suhu-panas::before,
+html[data-tema="terang"] body.suhu-panas::after,
+html[data-tema="terang"] body.suhu-dingin::before,
+html[data-tema="terang"] body.suhu-dingin::after {
+  opacity: 0.12;
+}
+
+/* ---------- Pemilih tema (versi terang) ---------- */
+html[data-tema="terang"] .tema-menu {
+  box-shadow: 0 14px 34px rgba(27, 67, 50, 0.18);
+}
+html[data-tema="terang"] .tema-seg {
+  background: var(--bg-card-soft);
+}
+html[data-tema="terang"] .tema-seg-btn.aktif {
+  color: #ffffff;
+}
+
+/* ===========================================================
+   3) HEADER / BAR TRANSLUSEN (tadinya coklat gelap)
+   =========================================================== */
+html[data-tema="terang"] .topbar {
+  background: rgba(243, 248, 244, 0.94);
+}
+html[data-tema="terang"] .topbar.scrolled {
+  border-bottom: 1px solid var(--border);
+}
+html[data-tema="terang"] .sticky-menu {
+  background: rgba(243, 248, 244, 0.96);
+}
+html[data-tema="terang"] .topbar-admin {
+  background: rgba(243, 248, 244, 0.9);
+  border-bottom: 1px solid var(--border);
+}
+html[data-tema="terang"] .cari-wrap.scrolled {
+  box-shadow: 0 8px 25px rgba(27, 67, 50, 0.12);
+}
+html[data-tema="terang"] .cari-wrap:focus-within {
+  border-color: var(--accent);
+}
+/* ---------- Sidebar admin: HIJAU di mode terang ----------
+   Variabel warna didefinisikan ulang khusus di dalam sidebar, jadi menu,
+   kotak "Tampilan", dan tombol Logout otomatis jadi terang di atas hijau. */
+html[data-tema="terang"] .sidebar {
+  --text: #f2faf5;
+  --text-dim: #d3e8db;
+  --text-faint: #a9cdb9;
+  --bg: rgba(0, 0, 0, 0.22);
+  --bg-card: rgba(255, 255, 255, 0.1);
+  --bg-card-soft: rgba(255, 255, 255, 0.12);
+  --border: rgba(255, 255, 255, 0.16);
+  color: var(--text);
+  box-shadow: 2px 0 16px rgba(27, 67, 50, 0.16);
+}
+html[data-tema="terang"] .sidebar .nav-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+html[data-tema="terang"] .sidebar .nav-item.aktif,
+html[data-tema="terang"] .sidebar .nav-item.aktif i {
+  background: #ffffff;
+  color: #1b4332;
+}
+html[data-tema="terang"] .sidebar .nav-item.aktif i {
+  background: transparent;
+}
+html[data-tema="terang"] .sidebar .nav-item.aktif .badge-jumlah-aktif {
+  background: #1b4332;
+  color: #ffffff;
+}
+html[data-tema="terang"] .sidebar .tema-seg {
+  background: rgba(0, 0, 0, 0.22);
+}
+html[data-tema="terang"] .sidebar .tema-seg-btn.aktif {
+  background: #ffffff;
+  color: #1b4332;
+}
+html[data-tema="terang"] .sidebar .btn-logout {
+  color: #ffc2b8;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+html[data-tema="terang"] .sidebar .btn-logout:hover {
+  background: rgba(225, 92, 79, 0.25);
+  color: #ffffff;
+}
+
+/* ===========================================================
+   4) TOMBOL / KAPSUL AKSEN: latar hijau -> teks PUTIH
+      (di gelap teksnya coklat tua di atas oranye)
+   =========================================================== */
+/* pelanggan */
+html[data-tema="terang"] .cart-badge,
+html[data-tema="terang"] .btn-tambah,
+html[data-tema="terang"] .modal-stepper-btn.tambah,
+html[data-tema="terang"] .btn-pesan-sekarang,
+html[data-tema="terang"] .fab-struk,
+html[data-tema="terang"] .topbar-badge,
+html[data-tema="terang"] .item-check-input:checked + .item-check-kotak,
+html[data-tema="terang"] .pilih-semua-input:checked + .kotak-cek,
+html[data-tema="terang"] .btn-ke-menu,
+html[data-tema="terang"] .btn-pesan-sekarang-keranjang,
+html[data-tema="terang"] .btn-bayar-pesanan,
+html[data-tema="terang"] .modal-proses-icon,
+html[data-tema="terang"] .btn-oke-cash,
+html[data-tema="terang"] .modal-terimakasih-icon,
+html[data-tema="terang"] .btn-kirim-wa,
+html[data-tema="terang"] .sp-btn-oke,
+html[data-tema="terang"] .sp-step.selesai.hijau .sp-step-lingkaran,
+html[data-tema="terang"] .btn-suhu.aktif,
+/* admin */
+html[data-tema="terang"] .nav-item.aktif,
+html[data-tema="terang"] .nav-item.aktif i,
+html[data-tema="terang"] .btn-kasir-topbar,
+html[data-tema="terang"] .btn-tambah-menu,
+html[data-tema="terang"] .filter-btn.aktif,
+html[data-tema="terang"] .pg-btn.aktif,
+html[data-tema="terang"] .btn-simpan-menu,
+html[data-tema="terang"] .chip-filter.aktif,
+html[data-tema="terang"] .btn-catat-bayar,
+html[data-tema="terang"] .banner-izin-notif .btn-aktifkan-notif,
+html[data-tema="terang"] .item-notif-ikon,
+html[data-tema="terang"] .item-notif-ikon-pembayaran,
+/* kasir */
+html[data-tema="terang"] .tab-kategori-kasir.aktif,
+html[data-tema="terang"] .kartu-menu-kasir.ditambahkan .kmk-aksi,
+html[data-tema="terang"] .paginasi-btn.aktif,
+html[data-tema="terang"] .bar-draft-kasir,
+html[data-tema="terang"] .btn-suhu-kasir.aktif,
+html[data-tema="terang"] .btn-tambah-pesanan-kasir,
+html[data-tema="terang"] .btn-buat-pesanan-aktif,
+html[data-tema="terang"] .btn-selesaikan-bayar-kasir,
+html[data-tema="terang"] .chip-metode-kasir.aktif {
+  color: #ffffff;
+}
+
+/* Badge angka di item menu aktif (tadinya hitam di atas oranye) */
+html[data-tema="terang"] .nav-item.aktif .badge-jumlah-aktif {
+  background: #ffffff;
+  color: var(--accent-deep);
+}
+html[data-tema="terang"] .btn-lihat-draft {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--accent-deep);
+}
+html[data-tema="terang"] .btn-pesan-sekarang {
+  box-shadow: 0 10px 24px rgba(45, 106, 79, 0.28);
+}
+html[data-tema="terang"] .fab-struk {
+  box-shadow:
+    0 10px 24px rgba(45, 106, 79, 0.35),
+    0 2px 6px rgba(27, 67, 50, 0.25);
+}
+html[data-tema="terang"] .btn-tambah {
+  box-shadow: 0 2px 6px rgba(27, 67, 50, 0.3);
+}
+html[data-tema="terang"] .btn-tambah:disabled {
+  background: var(--bg-card-soft);
+  color: var(--text-faint);
+}
+html[data-tema="terang"] .btn-tambah.dipilih {
+  background: var(--green);
+  color: #ffffff;
+}
+html[data-tema="terang"] .btn-pesan-sekarang-keranjang,
+html[data-tema="terang"] .btn-ke-menu,
+html[data-tema="terang"] .btn-bayar-pesanan {
+  box-shadow: 0 10px 24px rgba(45, 106, 79, 0.26);
+}
+html[data-tema="terang"] .btn-oke-cash,
+html[data-tema="terang"] .btn-kirim-wa {
+  box-shadow: 0 10px 24px rgba(26, 127, 69, 0.26);
+}
+
+/* ===========================================================
+   5) KATEGORI & SUHU (menu pelanggan)
+   =========================================================== */
+html[data-tema="terang"] .tab-kategori.aktif {
+  color: #ffffff;
+}
+html[data-tema="terang"] .tab-kategori[data-kategori="Coffee"].aktif {
+  background: #7a5233;
+  border-color: #7a5233;
+  color: #ffffff;
+}
+html[data-tema="terang"] .tab-kategori[data-kategori="Non Coffee"].aktif {
+  background: #efd9b4;
+  border-color: #c9a46a;
+  color: #4b3523;
+}
+html[data-tema="terang"] .tab-kategori[data-kategori="Tea"].aktif {
+  background: #1f7a47;
+  border-color: #1f7a47;
+  color: #ffffff;
+}
+html[data-tema="terang"] .btn-suhu[data-suhu="Panas"].aktif {
+  background: #d4471c;
+  color: #ffffff;
+}
+html[data-tema="terang"] .btn-suhu[data-suhu="Dingin"].aktif {
+  background: #2f7fd1;
+  color: #ffffff;
+}
+html[data-tema="terang"] .modal-badge-suhu {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+html[data-tema="terang"] .modal-badge-suhu.dingin {
+  background: rgba(47, 127, 209, 0.12);
+  color: #1d5fa8;
+}
+html[data-tema="terang"] .modal-menu-rating i {
+  color: #d98a1f;
+}
+html[data-tema="terang"] .menu-card-suhu-icon.panas {
+  color: #d4361c;
+}
+html[data-tema="terang"] .menu-card-suhu-icon.dingin {
+  color: #1d6fb8;
+}
+/* Tombol ganti Panas/Dingin di kartu kasir ikut tema lewat variabel */
+
+/* ===========================================================
+   6) HERO: banner promo (pelanggan) & kartu pendapatan (admin)
+      Dibuat hijau tua + teks terang, supaya teks di atas foto jelas
+   =========================================================== */
+html[data-tema="terang"] .promo-banner,
+html[data-tema="terang"] .kartu-kpi-utama {
+  --text: #f2faf5;
+  --text-dim: #d3e8db;
+  --text-faint: #a9c8b6;
+  --accent: #74c69d;
+  --accent-soft: #a7e0c1;
+  --accent-deep: #40916c;
+  --border: rgba(255, 255, 255, 0.18);
+  --green: #8be0b0;
+  --green-bg: rgba(139, 224, 176, 0.16);
+  --red: #ffb0a5;
+  --red-bg: rgba(255, 176, 165, 0.16);
+  color: #f2faf5;
+}
+html[data-tema="terang"] .promo-banner.panas {
+  background-image:
+    linear-gradient(
+      100deg,
+      rgba(10, 45, 30, 0.93) 20%,
+      rgba(10, 45, 30, 0.58) 55%,
+      rgba(10, 45, 30, 0.14) 85%
+    ),
+    url("/assets/img/cta_coffe.png");
+}
+html[data-tema="terang"] .promo-banner.dingin {
+  background-image:
+    linear-gradient(
+      100deg,
+      rgba(8, 40, 44, 0.93) 20%,
+      rgba(8, 40, 44, 0.58) 55%,
+      rgba(8, 40, 44, 0.14) 85%
+    ),
+    url("/assets/img/cta_coffe_dingin.png");
+}
+html[data-tema="terang"] .btn-explore {
+  background: #a7e0c1;
+  color: #0f2a1e;
+}
+html[data-tema="terang"] .kartu-kpi-utama {
+  background-image:
+    linear-gradient(
+      90deg,
+      #1b4332 0%,
+      rgba(27, 67, 50, 0.8) 45%,
+      rgba(27, 67, 50, 0.28) 100%
+    ),
+    url("/assets/img/bg-pendapatan.png");
+}
+html[data-tema="terang"] .kartu-kpi-utama .kpi-label-pill {
+  background: rgba(116, 198, 157, 0.2);
+  border-color: rgba(116, 198, 157, 0.45);
+}
+html[data-tema="terang"] .kartu-kpi-utama .pendapatan-ikon-bulat,
+html[data-tema="terang"] .kartu-kpi-utama .btn-toggle-nominal.aktif {
+  color: #0f2a1e;
+}
+html[data-tema="terang"] .kartu-kpi-utama .dropdown-periode {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #f2faf5;
+}
+html[data-tema="terang"] .kartu-kpi-utama .dropdown-periode:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+html[data-tema="terang"] .kartu-kpi-utama .dropdown-periode-panah {
+  color: #d3e8db;
+}
+
+/* ===========================================================
+   7) KARTU, MODAL, OVERLAY, KERANJANG, STRUK
+   =========================================================== */
+html[data-tema="terang"] .modal-overlay,
+html[data-tema="terang"] .sp-overlay,
+html[data-tema="terang"] .overlay-sidebar.show,
+html[data-tema="terang"] .overlay-panel-notif {
+  background: rgba(15, 42, 30, 0.5);
+}
+html[data-tema="terang"] .modal-close {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+/* tombol X di modal struk (tadinya putih transparan di atas gelap) */
+html[data-tema="terang"] .modal-konten .modal-close,
+html[data-tema="terang"] .modal-sheet .modal-close {
+  background: var(--bg-card-soft);
+}
+html[data-tema="terang"] .keranjang-item-konten {
+  background: rgba(255, 255, 255, 0.95);
+}
+html[data-tema="terang"] .btn-hapus-item {
+  color: #ffffff;
+}
+html[data-tema="terang"] .item-suhu-badge {
+  background: var(--green-bg);
+}
+html[data-tema="terang"] .keranjang-footer {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 -10px 30px rgba(27, 67, 50, 0.12);
+}
+html[data-tema="terang"] .toast-kecil {
+  background: #17352a;
+  border-color: #17352a;
+  color: #ffffff;
+}
+
+/* Struk: kertas tetap putih + teks hitam (harus sama seperti hasil cetak) */
+html[data-tema="terang"] .struk {
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 14px 34px rgba(27, 67, 50, 0.16);
+}
+html[data-tema="terang"] .btn-aksi-outline:hover,
+html[data-tema="terang"] .btn-kembali-struk:hover {
+  background: var(--bg-card-soft);
+}
+html[data-tema="terang"] .btn-metode-bayar {
+  background: var(--bg-card-soft);
+}
+html[data-tema="terang"] .info-cash {
+  background: var(--green-bg);
+  border-color: rgba(26, 127, 69, 0.35);
+}
+html[data-tema="terang"] .modal-close {
+  background: var(--bg-card-soft);
+}
+html[data-tema="terang"] .qr-garis-putus {
+  border-top-color: rgba(27, 67, 50, 0.25);
+}
+html[data-tema="terang"] .qr-catatan {
+  background: var(--green-bg);
+  border-color: rgba(45, 106, 79, 0.3);
+  color: var(--text-dim);
+}
+
+/* ===========================================================
+   8) STATUS PESANAN (pelanggan) — kuning-amber jadi lebih tua
+      supaya terbaca di latar putih
+   =========================================================== */
+html[data-tema="terang"] .sp-badge-besar {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+html[data-tema="terang"] .sp-badge-besar.selesai {
+  background: var(--green-bg);
+  color: var(--green);
+}
+html[data-tema="terang"] .sp-badge-besar.dibatalkan {
+  background: var(--red-bg);
+  color: var(--red);
+}
+html[data-tema="terang"] .sp-fab,
+html[data-tema="terang"] .sp-sheet {
+  box-shadow: 0 10px 28px rgba(27, 67, 50, 0.18);
+}
+/* lingkaran langkah aktif/selesai (amber): teks tetap gelap = jelas */
+html[data-tema="terang"] .sp-step.aktif .sp-step-lingkaran,
+html[data-tema="terang"] .sp-step.selesai .sp-step-lingkaran {
+  color: #3a2300;
+}
+html[data-tema="terang"] .sp-step.selesai.hijau .sp-step-lingkaran {
+  color: #ffffff;
+}
+
+/* ===========================================================
+   9) ADMIN & KASIR — badge status, kartu, grafik, notifikasi
+   =========================================================== */
+/* Badge status pesanan: "selesai belum bayar" harus tetap AMBER
+   (kalau ikut aksen jadi hijau = mirip "diproses") */
+html[data-tema="terang"] .badge-status-pesanan.selesai_belum_bayar {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+html[data-tema="terang"] .badge-status-pesanan.selesai {
+  background: var(--bg-card-soft);
+  color: var(--text-dim);
+}
+html[data-tema="terang"] .badge-meja,
+html[data-tema="terang"] .kpl-pembeli .badge-meja,
+html[data-tema="terang"] .chip-metode-bayar.aktif,
+html[data-tema="terang"] .draft-mode-edit-info,
+html[data-tema="terang"] .btn-tambah-menu-kartu:hover {
+  background: var(--green-bg);
+}
+html[data-tema="terang"] .btn-hapus-kartu {
+  background: rgba(27, 67, 50, 0.07);
+}
+html[data-tema="terang"] .btn-hapus,
+html[data-tema="terang"] .btn-konfirmasi-selesai,
+html[data-tema="terang"] .btn-konfirmasi-hapus,
+html[data-tema="terang"] .btn-tandai-selesai,
+html[data-tema="terang"] .btn-selesaikan-kartu {
+  color: #ffffff;
+}
+
+/* Dashboard */
+html[data-tema="terang"] .kartu-pesanan-item {
+  color: var(--text);
+}
+html[data-tema="terang"] .kartu-pesanan-total,
+html[data-tema="terang"] .detail-total {
+  color: var(--green);
+}
+html[data-tema="terang"] .batang-visual.hari-ini {
+  background: linear-gradient(180deg, var(--accent-soft), var(--accent-deep));
+}
+html[data-tema="terang"] .batang-persen.naik {
+  color: var(--green);
+}
+html[data-tema="terang"] .batang-persen.turun {
+  color: var(--red);
+}
+html[data-tema="terang"] .kpi-kecil-ikon-ungu {
+  background: rgba(124, 58, 190, 0.12);
+  color: #6b2fb0;
+}
+html[data-tema="terang"] .dropdown-periode {
+  background: var(--bg-card-soft);
+  border-color: var(--border);
+  color: var(--text);
+}
+html[data-tema="terang"] .dropdown-periode:hover {
+  background: #e1eee5;
+}
+
+/* Kasir */
+html[data-tema="terang"] .bottom-nav-kasir {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: var(--border);
+  box-shadow: 0 10px 30px rgba(27, 67, 50, 0.18);
+}
+html[data-tema="terang"] .bn-item:active {
+  background: rgba(27, 67, 50, 0.08);
+}
+html[data-tema="terang"] .bn-item.aktif {
+  background: var(--green-bg);
+  color: var(--accent);
+}
+html[data-tema="terang"] .bn-badge {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+html[data-tema="terang"] .toast-kasir.sukses {
+  border-color: rgba(26, 127, 69, 0.45);
+}
+
+/* ===========================================================
+   10) NOTIFIKASI (admin) — banner izin, toast, lonceng, panel
+   =========================================================== */
+html[data-tema="terang"] .banner-izin-notif,
+html[data-tema="terang"] .toast-notif-pesanan,
+html[data-tema="terang"] .panel-notif-pesanan {
+  background: var(--bg-card);
+  color: var(--text);
+  box-shadow: 0 12px 32px rgba(27, 67, 50, 0.18);
+}
+html[data-tema="terang"] .toast-notif-pesanan {
+  border-color: var(--accent);
+}
+html[data-tema="terang"] .toast-notif-pesanan.toast-notif-pembayaran {
+  border-color: var(--green);
+}
+html[data-tema="terang"] .toast-notif-pesanan span,
+html[data-tema="terang"] .banner-izin-notif span {
+  color: var(--text-dim);
+}
+html[data-tema="terang"] .toast-notif-pesanan .toast-notif-hint {
+  color: var(--accent);
+}
+html[data-tema="terang"]
+  .toast-notif-pesanan.toast-notif-pembayaran
+  .toast-notif-hint {
+  color: var(--green);
+}
+html[data-tema="terang"] .toast-notif-pesanan i.fa-mug-hot {
+  color: var(--accent);
+}
+html[data-tema="terang"] .btn-notif-lonceng {
+  background: var(--bg-card);
+  color: var(--text);
+}
+html[data-tema="terang"] .btn-notif-lonceng:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+html[data-tema="terang"] .badge-notif-lonceng {
+  color: #ffffff;
+  border-color: var(--bg);
+}
+html[data-tema="terang"] .item-notif-konten {
+  background: var(--bg-card-soft);
+  border-color: var(--border);
+}
+html[data-tema="terang"] .item-notif-teks span {
+  color: var(--text-dim);
+}
+html[data-tema="terang"] .item-notif-teks .item-notif-waktu {
+  color: var(--text-faint);
+}
+html[data-tema="terang"] .item-notif-hapus-bg {
+  color: #ffffff;
+}
+
+/* ===========================================================
+   11) INPUT, SELECT, DROPDOWN — isi & pilihan selalu terbaca
+   =========================================================== */
+html[data-tema="terang"] input,
+html[data-tema="terang"] select,
+html[data-tema="terang"] textarea {
+  color: var(--text);
+}
+html[data-tema="terang"] input::placeholder,
+html[data-tema="terang"] textarea::placeholder {
+  color: var(--text-faint);
+  opacity: 1;
+}
+/* daftar pilihan dropdown bawaan browser */
+html[data-tema="terang"] select option,
+html[data-tema="terang"] .dropdown-periode option {
+  background: #ffffff;
+  color: #17352a;
+}
+html[data-tema="terang"] select option:checked {
+  background: #dcebe1;
+  color: #17352a;
+}
+/* ikon kalender/jam di input tanggal ikut terang */
+html[data-tema="terang"] input[type="date"],
+html[data-tema="terang"] input[type="month"],
+html[data-tema="terang"] input[type="time"] {
+  color-scheme: light;
+}
+
+/* ===========================================================
+   12) Garis halus & fokus
+   =========================================================== */
+html[data-tema="terang"] :focus-visible {
+  outline-color: var(--accent);
+}
+html[data-tema="terang"] ::selection {
+  background: rgba(45, 106, 79, 0.22);
+  color: var(--text);
+}

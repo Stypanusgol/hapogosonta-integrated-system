@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>Roadside — Order</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/order.css" />
+    <!-- ==== PWA: Manifest, Icon & Meta (jangan dihapus) ==== -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#170f0a" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/icons/favicon-16x16.png"
+    />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Roadside" />
+    <!-- ==== Tema Gelap/Terang (jangan dihapus) ==== -->
+    <link rel="stylesheet" href="/css/tema-terang.css" />
+    <script src="/js/tema.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <button class="btn-back" id="btnBack" aria-label="Kembali ke menu">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <div class="topbar-judul">Order</div>
+        <div class="topbar-side"></div>
+      </header>
+
+      <p class="or-memuat" id="orMemuat">Memuat pesananmu...</p>
+
+      <!-- ==========================================================
+           TRACKING ORDER — pesanan sudah dibayar (diproses)
+      ========================================================== -->
+      <section id="viewTracking" hidden>
+        <!-- Kode pelanggan: dipakai buat buka lagi pesanan dari halaman awal -->
+        <div class="or-kode" id="orKode" hidden>
+          <div class="or-kode-atas">
+            <small>Kode pelanggan kamu</small>
+            <strong id="orKodeTeks" aria-label="Kode pelanggan">-</strong>
+          </div>
+          <div class="or-kode-garis" aria-hidden="true"></div>
+          <div class="or-kode-bawah">
+            <button type="button" class="or-kode-salin" id="btnSalinKode">
+              <i class="fa-regular fa-copy"></i> Salin kode
+            </button>
+            <p>
+              Simpan kode ini atau screenshot halaman ini ya. Kalau kamu keluar
+              dari web, buka halaman awal lalu tekan
+              <b>"Sudah pesan? Cek pesananmu"</b>.
+            </p>
+          </div>
+        </div>
+
+        <div class="or-kartu">
+          <h2 class="or-kartu-judul">Tracking order</h2>
+          <div class="or-timeline" id="orTimeline"></div>
+        </div>
+
+        <div class="or-info">
+          <div class="or-info-baris">
+            <span>No. Pesanan</span><span id="trNomor">-</span>
+          </div>
+          <div class="or-info-baris">
+            <span>Tanggal</span><span id="trTanggal">-</span>
+          </div>
+          <div class="or-info-baris">
+            <span>Jam</span><span id="trJam">-</span>
+          </div>
+          <div class="or-info-baris">
+            <span>Meja</span><span id="trMeja">-</span>
+          </div>
+          <div class="or-info-baris">
+            <span>Pembayaran</span><span id="trMetode">-</span>
+          </div>
+          <div class="or-info-baris total">
+            <span>Total</span><span id="trTotal">Rp 0</span>
+          </div>
+        </div>
+
+        <!-- Daftar pesanan lain dengan kode yang sama (kalau pesan lagi) -->
+        <div class="or-kartu" id="orDaftar" hidden>
+          <h2 class="or-kartu-judul">Semua pesananmu</h2>
+          <div class="or-daftar" id="orDaftarIsi"></div>
+        </div>
+
+        <button type="button" class="or-btn struk" id="btnLihatStruk">
+          <i class="fa-solid fa-receipt"></i> Lihat Struk
+        </button>
+        <button type="button" class="or-btn selesai" id="btnPesanLagi" hidden>
+          <i class="fa-solid fa-mug-hot"></i> Selesai, Pesan Lagi
+        </button>
+        <button type="button" class="or-btn garis" id="btnKeMenu">
+          <i class="fa-solid fa-utensils"></i> Kembali ke Menu
+        </button>
+      </section>
+
+      <!-- ==========================================================
+           GAGAL — pesanan tidak ditemukan / dibatalkan
+      ========================================================== -->
+      <section id="viewGagal" hidden>
+        <div class="or-kartu or-tengah">
+          <div class="or-ikon gagal">
+            <i class="fa-solid fa-circle-exclamation"></i>
+          </div>
+          <h1 class="or-judul" id="gagalJudul">Pesanan tidak aktif</h1>
+          <p class="or-sub" id="gagalSub"></p>
+        </div>
+        <button type="button" class="or-btn utama" id="btnGagalMenu">
+          <i class="fa-solid fa-mug-hot"></i> Pesan Lagi
+        </button>
+      </section>
+    </div>
+
+    <div class="or-toast" id="orToast"></div>
+
+    <script type="module" src="js/order.js"></script>
+    <!-- ==== PWA: registrasi Service Worker (app shell cache) ==== -->
+    <script type="module">
+      import { registerServiceWorker } from "/js/pwa-install.js";
+      registerServiceWorker();
+    </script>
+  </body>
+</html>

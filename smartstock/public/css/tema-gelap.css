@@ -1,0 +1,269 @@
+/* ===========================================================
+   SmartStock — tema-gelap.css
+   Tema gelap (opsional). Aktif hanya kalau <html data-tema="gelap">.
+   Dimuat otomatis oleh js/core/preferensi.js, jadi tidak perlu
+   ditambahkan manual ke tiap halaman. Pilihan tema ada di
+   Pengaturan > Preferensi Aplikasi.
+   =========================================================== */
+
+html[data-tema="gelap"] {
+  color-scheme: dark;
+  --page-bg: #0f1a15;
+  --card: #17251e;
+  --ink: #e6efe9;
+  --text-dim: #aebfb5;
+  --text-faint: #839a8d;
+  --accent: #52b788;
+  --accent-soft: #5db38a;
+  --accent-deep: #95d5b2;
+  --accent-tint: #1f3329;
+  --line: rgba(255, 255, 255, 0.09);
+  --ok: #5fcf8d;
+  --ok-tint: #173324;
+  --warn: #f0b35a;
+  --warn-tint: #3a2e17;
+  --danger: #ef7b6d;
+  --danger-tint: #3b201d;
+  --info: #7fa9de;
+  --info-tint: #1b2b40;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.25);
+  --topbar-bg: rgba(15, 26, 21, 0.9);
+  --topbar-bg-solid: #0f1a15;
+  --topbar-line: rgba(255, 255, 255, 0.08);
+  --kontrol-bg: #1f3329; /* kolom cari, lonceng, profil */
+  --kontrol-bg-hover: #29402f;
+}
+
+html[data-tema="gelap"] .topbar {
+  background: rgba(15, 26, 21, 0.9);
+}
+html[data-tema="gelap"] .cari {
+  background: #1c2c24;
+}
+html[data-tema="gelap"] .toast {
+  background: #2d6a4f;
+}
+html[data-tema="gelap"] input,
+html[data-tema="gelap"] select,
+html[data-tema="gelap"] textarea {
+  color: var(--ink);
+}
+html[data-tema="gelap"] ::placeholder {
+  color: var(--text-faint);
+}
+
+/* ===========================================================
+   Warna baru dipakai di bawah:
+   permukaan kartu  #17251e   |  permukaan lembut #1c2c24
+   permukaan input  #1c2c24   |  trek/bar/badge    #223329
+   garis input      rgba(255,255,255,.16)
+   =========================================================== */
+
+/* ----- Permukaan lembut (pengganti #fafaf6, #f6f7f2, #fbfaf5, dst) ----- */
+html[data-tema="gelap"] .mini,
+html[data-tema="gelap"] .butuh-data,
+html[data-tema="gelap"] .stat-kartu,
+html[data-tema="gelap"] .cari-lokal,
+html[data-tema="gelap"] .pilih,
+html[data-tema="gelap"] .ringkas-sesi,
+html[data-tema="gelap"] .opname-kepala,
+html[data-tema="gelap"] .detail-angka > div,
+html[data-tema="gelap"] .resep-editor,
+html[data-tema="gelap"] .beli-editor,
+html[data-tema="gelap"] .langkah,
+html[data-tema="gelap"] .detail-menu,
+html[data-tema="gelap"] .kotak-kerugian,
+html[data-tema="gelap"] .jenis-kartu:hover,
+html[data-tema="gelap"] .tabel th,
+html[data-tema="gelap"] .tabel-laporan th,
+html[data-tema="gelap"] .tabel-analisis tbody tr.klik:hover,
+html[data-tema="gelap"] .tabel-menu tbody tr:hover td,
+html[data-tema="gelap"] .tabel-opname tbody tr:hover td,
+html[data-tema="gelap"] .fisik-grup .akhiran-tetap {
+  background-color: #1c2c24;
+}
+
+/* ----- Trek, bar, badge abu-abu ----- */
+html[data-tema="gelap"] .toggle,
+html[data-tema="gelap"] .bar-data,
+html[data-tema="gelap"] .bar-jalur,
+html[data-tema="gelap"] .badge-abu,
+html[data-tema="gelap"] .jenis-kartu .tag,
+html[data-tema="gelap"] .langkah .no,
+html[data-tema="gelap"] .rincian-status code,
+html[data-tema="gelap"] .input-grup .awalan,
+html[data-tema="gelap"] .input-grup .akhiran {
+  background: #223329;
+}
+html[data-tema="gelap"] .progres {
+  background: rgba(255, 255, 255, 0.12);
+}
+html[data-tema="gelap"] .skeleton span {
+  background: linear-gradient(90deg, #1c2c24 25%, #26382d 50%, #1c2c24 75%);
+  background-size: 200% 100%;
+}
+
+/* ----- Kartu yang tadinya putih ----- */
+html[data-tema="gelap"] .kartu-bahan,
+html[data-tema="gelap"] .jenis-kartu,
+html[data-tema="gelap"] .info-baca,
+html[data-tema="gelap"] .kartu-menu,
+html[data-tema="gelap"] .chip-beli,
+html[data-tema="gelap"] .kartu-beli,
+html[data-tema="gelap"] .kartu-opname,
+html[data-tema="gelap"] .panduan,
+html[data-tema="gelap"] .bahan-pakai,
+html[data-tema="gelap"] .kartu-pakai,
+html[data-tema="gelap"] .kat-pilih,
+html[data-tema="gelap"] .foto-pratinjau .btn-ikon,
+html[data-tema="gelap"] .panduan-isi kbd {
+  background: #17251e;
+}
+html[data-tema="gelap"] .panduan-isi kbd {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+html[data-tema="gelap"] .cari:focus-within {
+  background: #223329;
+}
+
+/* ----- Kolom isian ----- */
+html[data-tema="gelap"] .field input[type="text"],
+html[data-tema="gelap"] .field input[type="number"],
+html[data-tema="gelap"] .field input[type="date"],
+html[data-tema="gelap"] .field select,
+html[data-tema="gelap"] .field textarea,
+html[data-tema="gelap"] .baris-beli select,
+html[data-tema="gelap"] .baris-beli input,
+html[data-tema="gelap"] .baris-pakai select,
+html[data-tema="gelap"] .baris-pakai input,
+html[data-tema="gelap"] .baris-resep select,
+html[data-tema="gelap"] .baris-resep input[type="number"],
+html[data-tema="gelap"] .fisik-grup input,
+html[data-tema="gelap"] .fisik-grup select,
+html[data-tema="gelap"] .o-alasan select,
+html[data-tema="gelap"] .o-alasan input {
+  background-color: #1c2c24;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--ink);
+}
+html[data-tema="gelap"] .baris-resep select:hover,
+html[data-tema="gelap"] .baris-resep input[type="number"]:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+html[data-tema="gelap"] .field input:disabled,
+html[data-tema="gelap"] .field select:disabled,
+html[data-tema="gelap"] .field input[readonly],
+html[data-tema="gelap"] .baris-beli select:disabled,
+html[data-tema="gelap"] .baris-pakai select:disabled {
+  background-color: #223329;
+  color: var(--text-dim);
+}
+html[data-tema="gelap"] .input-grup .awalan,
+html[data-tema="gelap"] .input-grup .akhiran,
+html[data-tema="gelap"] .radio-kartu,
+html[data-tema="gelap"] .daftar-kategori label,
+html[data-tema="gelap"] .btn-garis {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+html[data-tema="gelap"] .btn-garis.merah {
+  border-color: rgba(239, 123, 109, 0.45);
+}
+html[data-tema="gelap"] .panel-aktif {
+  border-color: rgba(240, 179, 90, 0.4);
+}
+html[data-tema="gelap"] .butuh-data {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* ----- Latar berwarna (peringatan / galat) ----- */
+html[data-tema="gelap"] .item-tertunda,
+html[data-tema="gelap"] .baris-opname.berselisih {
+  background: #2b2619;
+}
+html[data-tema="gelap"] .item-tertunda.gagal,
+html[data-tema="gelap"] .galat-umum,
+html[data-tema="gelap"] .detail-peringatan.merah {
+  background: #3b201d;
+}
+
+/* ----- Teks berwarna yang tadinya gelap: dibuat terang ----- */
+html[data-tema="gelap"] .baca,
+html[data-tema="gelap"] .banner.info,
+html[data-tema="gelap"] .catatan-laporan,
+html[data-tema="gelap"] .langkah-sekarang {
+  color: #a9c8ee;
+}
+html[data-tema="gelap"] .baca.ok,
+html[data-tema="gelap"] .banner.ok {
+  color: #8fe0ae;
+}
+html[data-tema="gelap"] .baca.warn,
+html[data-tema="gelap"] .banner.warn,
+html[data-tema="gelap"] .peringatan,
+html[data-tema="gelap"] .peringatan-rugi {
+  color: #f3c97f;
+}
+html[data-tema="gelap"] .badge-hitung {
+  background: #2b2619;
+  color: #ffa04d;
+}
+
+/* ----- Banner & insight di dashboard ----- */
+html[data-tema="gelap"] .insight {
+  background: linear-gradient(110deg, #1b3328 0%, #17251e 100%);
+}
+
+/* ----- Tombol yang memakai hijau tua sebagai LATAR (teks putih) ----- */
+html[data-tema="gelap"] .btn-utama,
+html[data-tema="gelap"] .set-aksi .btn-utama {
+  background: linear-gradient(135deg, #40916c, #2d6a4f);
+  color: #fff;
+}
+html[data-tema="gelap"] .btn-gelap,
+html[data-tema="gelap"] .tab-kecil button.aktif {
+  background: #2d6a4f;
+  border-color: #2d6a4f;
+  color: #fff;
+}
+html[data-tema="gelap"] .btn-gelap:hover {
+  background: #40916c;
+}
+html[data-tema="gelap"] .toggle button.aktif {
+  background: #17251e;
+  color: var(--accent-deep);
+}
+
+/* ----- Chip & ikon kategori waste (campuran warna + putih -> campuran + gelap) ----- */
+html[data-tema="gelap"] .chip-penyebab {
+  background: color-mix(in srgb, var(--w, #8a9a92) 22%, #17251e);
+}
+html[data-tema="gelap"] .kat-pilih i {
+  background: color-mix(in srgb, var(--w, #8a9a92) 24%, #17251e);
+}
+html[data-tema="gelap"] .kat-pilih.aktif {
+  background: color-mix(in srgb, var(--w, var(--accent)) 16%, #17251e);
+}
+
+/* ----- Bayangan ----- */
+html[data-tema="gelap"] dialog.modal {
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+}
+html[data-tema="gelap"] .menu-profil {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ----- Topbar: lonceng, profil, tanggal ----- */
+html[data-tema="gelap"] .btn-lonceng,
+html[data-tema="gelap"] .btn-lonceng i {
+  color: var(--accent-deep);
+}
+html[data-tema="gelap"] .btn-lonceng {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+html[data-tema="gelap"] .topbar-tanggal {
+  color: var(--accent-deep);
+}
+html[data-tema="gelap"] .menu-profil {
+  background: #17251e;
+  border-color: rgba(255, 255, 255, 0.12);
+}

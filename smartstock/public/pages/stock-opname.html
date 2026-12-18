@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stock Opname</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/font/fonts.css" />
+    <link rel="stylesheet" href="../css/app.css" />
+    <link rel="stylesheet" href="../css/komponen.css" />
+    <link rel="stylesheet" href="../css/bahan-baku.css" />
+    <link rel="stylesheet" href="../css/stock-opname.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <meta name="theme-color" content="#1b4332" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="256x256"
+      href="../assets/img/tab-icon.png"
+    />
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SmartStock" />
+    <script src="../js/core/pwa.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar"></aside>
+
+      <div class="main">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="konten-halaman">
+          <!-- ===== Judul halaman ===== -->
+          <section class="halaman-kepala">
+            <div>
+              <h1>Stock Opname</h1>
+              <p>
+                Cocokkan stok di SmartStock dengan stok asli di cafe. Ikuti 4
+                langkah di bawah.
+              </p>
+              <span class="chip-mode" id="chipMode" hidden>
+                <i class="fa-solid fa-eye"></i> Mode lihat saja (staff)
+              </span>
+            </div>
+            <button type="button" class="btn-utama" id="btnBuat" hidden>
+              <i class="fa-solid fa-plus"></i> Buat Sesi Baru
+            </button>
+          </section>
+
+          <!-- ===== A. Ringkasan ===== -->
+          <section
+            class="grid-ringkas"
+            id="ringkasan"
+            aria-label="Ringkasan stock opname"
+          ></section>
+          <p class="catatan-ringkas">
+            <i class="fa-solid fa-circle-info"></i> Angka bulan ini hanya
+            menghitung sesi yang berstatus <strong>Selesai</strong>.
+          </p>
+
+          <!-- ===== Grafik stock opname ===== -->
+          <section class="op-grafik-grid" id="panelGrafik" hidden>
+            <article class="kartu-dash op-kartu op-penuh">
+              <div class="op-kepala">
+                <h2 class="op-judul">
+                  <i class="fa-solid fa-chart-column"></i> Tren selisih stok
+                  <small id="opSubTren">(5 sesi terakhir)</small>
+                </h2>
+                <div
+                  class="op-toggle"
+                  id="opToggle"
+                  role="group"
+                  aria-label="Jumlah sesi"
+                >
+                  <button type="button" class="aktif" data-n="5">5 sesi</button>
+                  <button type="button" data-n="10">10 sesi</button>
+                </div>
+              </div>
+              <div class="op-area">
+                <canvas
+                  id="grafikSelisih"
+                  role="img"
+                  aria-label="Grafik nilai selisih stok per sesi"
+                ></canvas>
+              </div>
+              <div class="op-info" id="opInfo"></div>
+            </article>
+
+            <article class="kartu-dash op-kartu">
+              <h2 class="op-judul">
+                <i class="fa-solid fa-chart-pie"></i> Penyebab selisih
+                <small id="opSubAlasan"></small>
+              </h2>
+              <div class="op-donat-wrap">
+                <div class="op-donat">
+                  <canvas
+                    id="grafikAlasan"
+                    role="img"
+                    aria-label="Grafik penyebab selisih"
+                  ></canvas>
+                  <div class="op-donat-tengah" id="opDonatTengah"></div>
+                </div>
+                <ul class="op-legenda" id="opLegenda"></ul>
+              </div>
+            </article>
+
+            <article class="kartu-dash op-kartu">
+              <h2 class="op-judul">
+                <i class="fa-solid fa-ranking-star"></i> Bahan paling sering
+                berselisih
+                <small>(5 teratas)</small>
+              </h2>
+              <div class="op-area pendek">
+                <canvas
+                  id="grafikBahanSelisih"
+                  role="img"
+                  aria-label="Grafik bahan paling sering berselisih"
+                ></canvas>
+              </div>
+              <p class="op-kosong" id="opKosongBahan" hidden>
+                Belum ada bahan yang berselisih.
+              </p>
+            </article>
+          </section>
+
+          <!-- ===== Panduan cepat ===== -->
+          <section class="panduan" id="panduan" aria-label="Panduan cepat">
+            <div class="panduan-kepala">
+              <h2>
+                <i class="fa-solid fa-route"></i> Panduan cepat: 4 langkah
+              </h2>
+              <div class="panduan-aksi">
+                <button type="button" class="btn-garis" id="btnPanduanLengkap">
+                  <i class="fa-solid fa-book-open-reader"></i> Panduan lengkap
+                </button>
+                <button
+                  type="button"
+                  class="btn-ikon"
+                  id="btnLipatPanduan"
+                  aria-label="Sembunyikan panduan cepat"
+                  aria-expanded="true"
+                >
+                  <i class="fa-solid fa-chevron-up"></i>
+                </button>
+              </div>
+            </div>
+            <div id="isiPanduan">
+              <ol class="langkah-daftar" id="langkahDaftar">
+                <li class="langkah" data-langkah="1">
+                  <span class="no">1</span>
+                  <div>
+                    <strong>Buat sesi</strong>
+                    <p>
+                      Tekan <em>Buat Sesi Baru</em>, isi tanggal, nama
+                      pemeriksa, dan pilih bahan yang dicek.
+                    </p>
+                  </div>
+                </li>
+                <li class="langkah" data-langkah="2">
+                  <span class="no">2</span>
+                  <div>
+                    <strong>Isi stok fisik</strong>
+                    <p>
+                      Timbang atau hitung bahan di cafe, lalu ketik hasilnya.
+                      Selisih muncul otomatis.
+                    </p>
+                  </div>
+                </li>
+                <li class="langkah" data-langkah="3">
+                  <span class="no">3</span>
+                  <div>
+                    <strong>Pilih penyebab</strong>
+                    <p>
+                      Di tahap review, pilih penyebab untuk setiap bahan yang
+                      berselisih.
+                    </p>
+                  </div>
+                </li>
+                <li class="langkah" data-langkah="4">
+                  <span class="no">4</span>
+                  <div>
+                    <strong>Setujui</strong>
+                    <p>
+                      Tekan <em>Setujui &amp; sesuaikan stok</em>. Stok sistem
+                      baru berubah di tahap ini.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+              <p class="langkah-sekarang" id="langkahSekarang"></p>
+            </div>
+          </section>
+
+          <!-- ===== Sesi yang sedang berjalan ===== -->
+          <section id="panelAktif" hidden></section>
+
+          <!-- ===== D. Riwayat ===== -->
+          <section class="kartu-dash">
+            <h2 class="judul-riwayat">
+              <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Stock Opname
+            </h2>
+            <div class="toolbar">
+              <label class="cari-lokal">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                  type="search"
+                  id="inputCari"
+                  placeholder="Cari pemeriksa atau catatan..."
+                  autocomplete="off"
+                />
+              </label>
+              <select
+                class="pilih"
+                id="filterStatus"
+                aria-label="Filter status"
+              >
+                <option value="">Semua status</option>
+                <option value="draft">Draft</option>
+                <option value="pemeriksaan">Dalam Pemeriksaan</option>
+                <option value="menunggu">Menunggu Persetujuan</option>
+                <option value="selesai">Selesai</option>
+                <option value="batal">Dibatalkan</option>
+              </select>
+              <select class="pilih" id="filterPeriode" aria-label="Periode">
+                <option value="semua">Semua yang dimuat</option>
+                <option value="bulan">Bulan ini</option>
+                <option value="90">90 hari terakhir</option>
+              </select>
+            </div>
+
+            <div id="areaDaftar" aria-live="polite"></div>
+            <p class="info-jumlah" id="infoJumlah"></p>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ===== Modal buat sesi baru ===== -->
+    <dialog class="modal" id="dlgBuat" aria-labelledby="judulBuat">
+      <form id="formBuat" novalidate>
+        <div class="modal-kepala">
+          <div>
+            <h2 id="judulBuat">Buat Sesi Stock Opname</h2>
+            <p class="sub-modal">
+              Mulai pemeriksaan stok fisik bahan baku cafe.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="btn-ikon"
+            id="btnTutupBuat"
+            aria-label="Tutup"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="modal-isi">
+          <div class="form-grid">
+            <div class="field" data-field="tanggal">
+              <label for="fTanggal">Tanggal pemeriksaan <b>*</b></label>
+              <input type="date" id="fTanggal" />
+              <p class="galat" hidden></p>
+            </div>
+            <div class="field" data-field="pemeriksa">
+              <label for="fPemeriksa">Nama pemeriksa <b>*</b></label>
+              <input
+                type="text"
+                id="fPemeriksa"
+                maxlength="80"
+                autocomplete="off"
+              />
+              <p class="galat" hidden></p>
+            </div>
+
+            <div class="field span-2" data-field="lingkup">
+              <label>Bahan yang diperiksa <b>*</b></label>
+              <div class="pilih-lingkup">
+                <label class="radio-kartu">
+                  <input type="radio" name="lingkup" value="semua" checked />
+                  <span>
+                    <strong>Semua bahan aktif</strong>
+                    <small id="infoSemua"></small>
+                  </span>
+                </label>
+                <label class="radio-kartu">
+                  <input type="radio" name="lingkup" value="kategori" />
+                  <span>
+                    <strong>Kategori tertentu</strong>
+                    <small>Pilih kategori yang mau diperiksa</small>
+                  </span>
+                </label>
+              </div>
+              <div class="daftar-kategori" id="daftarKategori" hidden></div>
+              <p class="galat" hidden></p>
+            </div>
+
+            <div class="field span-2" data-field="catatan">
+              <label for="fCatatanBuat"
+                >Catatan pemeriksaan
+                <span class="redup">(opsional)</span></label
+              >
+              <textarea
+                id="fCatatanBuat"
+                rows="2"
+                maxlength="500"
+                placeholder="Contoh: opname rutin akhir pekan, setelah tutup cafe"
+              ></textarea>
+            </div>
+          </div>
+          <p class="bantuan-snapshot">
+            <i class="fa-solid fa-camera"></i> Saat sesi dibuat, SmartStock
+            menyimpan stok sistem sebagai acuan (snapshot). Stok bahan baru
+            berubah setelah sesi kamu setujui.
+          </p>
+        </div>
+
+        <div class="modal-kaki">
+          <button type="button" class="btn-garis" id="btnBatalBuat">
+            Batal
+          </button>
+          <button type="submit" class="btn-utama" id="btnSimpanBuat">
+            <i class="fa-solid fa-play"></i> Buat Sesi
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- ===== Modal ruang kerja sesi ===== -->
+    <dialog class="modal sangat-lebar" id="dlgSesi" aria-labelledby="judulSesi">
+      <div class="modal-kepala">
+        <div>
+          <h2 id="judulSesi">Sesi Stock Opname</h2>
+          <p class="sub-modal" id="subSesi"></p>
+        </div>
+        <div class="kepala-kanan">
+          <button
+            type="button"
+            class="btn-garis"
+            id="btnPanduanSesi"
+            aria-label="Buka panduan"
+          >
+            <i class="fa-solid fa-circle-question"></i> Panduan
+          </button>
+          <span class="badge" id="badgeSesi"></span>
+          <button
+            type="button"
+            class="btn-ikon"
+            id="btnTutupSesi"
+            aria-label="Tutup"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div class="modal-isi" id="isiSesi"></div>
+      <div class="modal-kaki" id="kakiSesi"></div>
+    </dialog>
+
+    <!-- ===== Modal panduan lengkap ===== -->
+    <dialog
+      class="modal lebar-panduan"
+      id="dlgPanduan"
+      aria-labelledby="judulPanduan"
+    >
+      <div class="modal-kepala">
+        <div>
+          <h2 id="judulPanduan">Panduan Stock Opname</h2>
+          <p class="sub-modal">
+            Cara mencocokkan stok SmartStock dengan stok asli di cafe.
+          </p>
+        </div>
+        <button
+          type="button"
+          class="btn-ikon"
+          id="btnTutupPanduan"
+          aria-label="Tutup"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-isi panduan-isi">
+        <h3>Apa itu Stock Opname?</h3>
+        <p>
+          Stock Opname adalah mencocokkan <strong>stok sistem</strong> (angka di
+          SmartStock) dengan <strong>stok fisik</strong> (hasil hitung atau
+          timbang langsung di cafe). Hasilnya selisih yang bisa kamu telusuri
+          penyebabnya.
+        </p>
+        <div class="contoh-opname">
+          <p>
+            <strong>Contoh:</strong> Biji Kopi Arabika di sistem 5.000 g,
+            setelah ditimbang ternyata 4.800 g.
+          </p>
+          <p>
+            Selisih = stok fisik − stok sistem = 4.800 − 5.000 =
+            <strong class="neg">−200 g</strong>. Tanda minus berarti stok asli
+            lebih sedikit dari catatan. Kalau fisiknya 5.100 g, selisihnya
+            <strong class="pos">+100 g</strong> (lebih banyak dari catatan).
+          </p>
+        </div>
+
+        <h3>Persiapan sebelum mulai</h3>
+        <ul>
+          <li>Pilih waktu saat cafe sepi, misalnya setelah tutup.</li>
+          <li>
+            Hentikan dulu pencatatan pembelian, pemakaian, dan waste sampai sesi
+            selesai, supaya hasilnya paling bersih.
+          </li>
+          <li>
+            Siapkan timbangan dan wadah. Satuan bisa diketik dalam kg atau
+            liter, SmartStock mengubahnya sendiri.
+          </li>
+          <li>
+            Pastikan data di <em>Bahan Baku</em> (nama, satuan, harga) sudah
+            benar.
+          </li>
+        </ul>
+
+        <h3>Langkah demi langkah</h3>
+        <ol class="langkah-lengkap">
+          <li>
+            <strong>Buat sesi.</strong> Tekan <em>Buat Sesi Baru</em>. Isi
+            tanggal dan nama pemeriksa. Pilih <em>Semua bahan aktif</em> atau
+            <em>Kategori tertentu</em> kalau hanya mau cek sebagian. SmartStock
+            menyimpan stok sistem saat itu sebagai acuan.
+          </li>
+          <li>
+            <strong>Isi stok fisik.</strong> Ketik hasil hitung atau timbang
+            tiap bahan. Tekan <kbd>Enter</kbd> untuk pindah ke bahan berikutnya.
+            Gunakan filter <em>Belum diisi</em> untuk melihat yang tersisa.
+            Tekan <em>Simpan progres</em> kalau mau lanjut nanti, sesi tidak
+            hilang.
+          </li>
+          <li>
+            <strong>Lanjut ke review.</strong> Tombol ini aktif setelah semua
+            bahan terisi. Di sini, pilih <em>penyebab</em> untuk setiap bahan
+            yang berselisih. Kalau memilih <em>Lainnya</em>, tulis
+            keterangannya.
+          </li>
+          <li>
+            <strong>Setujui &amp; sesuaikan stok.</strong> Periksa sekali lagi,
+            lalu setujui. Stok bahan di SmartStock berubah sesuai hasil
+            hitungan, dan sesi dikunci. Setelah itu sesi tidak bisa diubah.
+          </li>
+        </ol>
+
+        <h3>Pertanyaan yang sering muncul</h3>
+        <dl class="tanya-jawab">
+          <dt>Apakah selisih otomatis masuk Waste?</dt>
+          <dd>
+            Tidak. Selisih belum tentu waste. Bisa jadi pemakaian lupa dicatat,
+            salah timbang, salah catat pembelian, atau takaran resep kurang pas.
+            Karena itu penyebabnya dipilih sendiri dan tidak dimasukkan ke Waste
+            Management.
+          </dd>
+
+          <dt>
+            Ada pembelian atau pemakaian yang tercatat saat saya menghitung.
+            Bagaimana?
+          </dt>
+          <dd>
+            Tidak tertimpa. SmartStock hanya menerapkan selisih ke stok terbaru.
+            Meski begitu, lebih baik pencatatan stok ditahan selama
+            penghitungan.
+          </dd>
+
+          <dt>Saya belum selesai menghitung. Bagaimana?</dt>
+          <dd>
+            Tekan <em>Simpan progres</em>, tutup jendela, dan lanjutkan nanti
+            lewat panel <em>Ada sesi yang belum selesai</em>. Stok di sistem
+            belum berubah sampai disetujui.
+          </dd>
+
+          <dt>Saya salah mengisi angka.</dt>
+          <dd>
+            Sebelum disetujui, ubah saja angkanya. Dari tahap review, tekan
+            <em>Kembali ke pemeriksaan</em> untuk mengisi ulang.
+          </dd>
+
+          <dt>Sesi salah dibuat atau tidak jadi dipakai.</dt>
+          <dd>
+            Tekan <em>Batalkan sesi</em>. Stok tidak berubah. Sesi tidak
+            dihapus, tetapi tercatat sebagai Dibatalkan.
+          </dd>
+
+          <dt>Kenapa tidak bisa membuat sesi baru?</dt>
+          <dd>
+            Hanya satu sesi yang boleh terbuka pada satu waktu. Selesaikan atau
+            batalkan sesi yang berjalan dulu. Pastikan juga sudah ada bahan
+            aktif di Bahan Baku.
+          </dd>
+
+          <dt>Staff bisa apa?</dt>
+          <dd>
+            Staff hanya bisa melihat. Membuat, mengisi, dan menyetujui sesi
+            hanya untuk owner.
+          </dd>
+        </dl>
+
+        <h3>Arti status sesi</h3>
+        <ul class="daftar-status">
+          <li>
+            <span class="badge badge-abu">Draft</span> sesi baru dibuat, belum
+            ada stok fisik yang disimpan.
+          </li>
+          <li>
+            <span class="badge badge-warn">Dalam Pemeriksaan</span> stok fisik
+            sedang diisi.
+          </li>
+          <li>
+            <span class="badge badge-info">Menunggu Persetujuan</span> semua
+            terisi, tinggal pilih penyebab dan setujui.
+          </li>
+          <li>
+            <span class="badge badge-ok">Selesai</span> sudah disetujui, stok
+            disesuaikan, sesi dikunci.
+          </li>
+          <li>
+            <span class="badge badge-danger">Dibatalkan</span> dibatalkan, stok
+            tidak berubah.
+          </li>
+        </ul>
+      </div>
+      <div class="modal-kaki">
+        <button type="button" class="btn-utama" id="btnPahamPanduan">
+          <i class="fa-solid fa-check"></i> Paham
+        </button>
+      </div>
+    </dialog>
+
+    <!-- ===== Modal konfirmasi ===== -->
+    <dialog
+      class="modal kecil"
+      id="dlgKonfirmasi"
+      aria-labelledby="judulKonfirmasi"
+    >
+      <form method="dialog" id="formKonfirmasi">
+        <div class="modal-kepala"><h2 id="judulKonfirmasi"></h2></div>
+        <div class="modal-isi">
+          <p class="modal-pesan" id="pesanKonfirmasi"></p>
+        </div>
+        <div class="modal-kaki">
+          <button type="button" class="btn-garis" id="btnKonfirmasiBatal">
+            Kembali
+          </button>
+          <button type="button" class="btn-utama" id="btnKonfirmasiYa">
+            Ya
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="../js/stock-opname.js"></script>
+  </body>
+</html>

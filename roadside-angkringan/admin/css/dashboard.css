@@ -1,0 +1,1058 @@
+/* ===========================================================
+   Roadside — dashboard.html
+   Mobile-first: kartu numpuk 1 kolom di HP, grid di layar lebar.
+   Palet senada menu-admin.css / login.css.
+   =========================================================== */
+
+:root {
+  --bg: #0d0a08;
+  --sidebar-bg: #170f0a;
+  --bg-card: #1b1512;
+  --bg-card-soft: #221a16;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #f6efe7;
+  --text-dim: #b2a296;
+  --text-faint: #6f6259;
+  --accent: #e8934a;
+  --accent-soft: #f2b179;
+  --accent-deep: #c97534;
+  --green: #3fae58;
+  --green-bg: rgba(63, 174, 88, 0.12);
+  --red: #e15c4f;
+  --red-bg: rgba(225, 92, 79, 0.12);
+  --blue: #5b9be8;
+  --blue-bg: rgba(91, 155, 232, 0.12);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(0.22, 0.9, 0.32, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ============== LAYOUT (sama seperti menu-admin.css) ============== */
+.layout-admin {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 22px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 30;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 22px;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.sidebar-brand img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  transition:
+    background 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+
+.nav-item i {
+  width: 18px;
+  text-align: center;
+  color: var(--text-faint);
+}
+
+.nav-item:hover {
+  background: var(--bg-card);
+  color: var(--text);
+}
+
+.nav-item.aktif {
+  background: var(--accent);
+  color: #1a0f04;
+}
+
+.nav-item.aktif i {
+  color: #1a0f04;
+}
+
+.btn-logout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--red);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s var(--ease);
+}
+
+.btn-logout:hover {
+  background: var(--red-bg);
+}
+
+.overlay-sidebar {
+  display: none;
+}
+
+.konten-admin {
+  flex: 1;
+  min-width: 0;
+  padding: 20px 20px 70px;
+}
+
+.topbar-admin {
+  /* Tidak lengket: ikut bergulir bersama halaman (sama seperti halaman admin lain).
+     Dulu sticky + z-index 1000 sehingga menimpa popup/modal. */
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.topbar-admin.hide {
+  display: none;
+}
+
+.btn-burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.topbar-judul {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar-judul h1 {
+  margin: 0 0 2px;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 21px;
+}
+
+.topbar-judul p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--green-bg);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Tombol pintasan ke halaman Kasir (POS offline untuk barista) */
+.btn-kasir-topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: #1a0f04;
+  font-weight: 800;
+  font-size: 13px;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: filter 0.15s var(--ease);
+}
+
+.btn-kasir-topbar:hover {
+  filter: brightness(1.08);
+}
+
+@media (max-width: 480px) {
+  .btn-kasir-topbar span {
+    display: none;
+  }
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: kedip 1.6s infinite;
+}
+
+@keyframes kedip {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ============== KPI CARDS ============== */
+.grid-kpi {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.kartu-kpi {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  min-width: 0;
+}
+
+/* ============== KARTU HERO: PENDAPATAN HARI INI ============== */
+.kartu-kpi-utama {
+  grid-column: 1 / -1;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      90deg,
+      #241914 0%,
+      rgba(36, 25, 20, 0.75) 45%,
+      rgba(36, 25, 20, 0.25) 100%
+    ),
+    url("/assets/img/bg-pendapatan.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1px solid var(--border);
+  padding: 22px 24px;
+}
+
+.pendapatan-atas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.pendapatan-label-grup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pendapatan-ikon-bulat {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--accent-soft), var(--accent-deep));
+  color: #2a1706;
+  font-size: 17px;
+  box-shadow: 0 0 0 6px rgba(232, 147, 74, 0.12);
+}
+
+.kpi-label-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(232, 147, 74, 0.16);
+  border: 1px solid rgba(232, 147, 74, 0.35);
+  color: var(--accent-soft);
+  font-family: "Baloo 2", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.kpi-angka-besar {
+  margin: 0 0 12px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-toggle-nominal {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.btn-toggle-nominal:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-toggle-nominal.aktif {
+  background: var(--accent, #f6923a);
+  border-color: var(--accent, #f6923a);
+  color: #1a0f04;
+}
+
+.kpi-delta-baris {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.kpi-delta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--green-bg);
+  color: var(--green);
+  border: 1px solid rgba(63, 174, 88, 0.4);
+}
+
+.kpi-delta-baris.turun .kpi-delta-pill {
+  background: var(--red-bg);
+  color: var(--red);
+  border-color: rgba(225, 92, 79, 0.4);
+}
+
+.kpi-delta-teks {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+/* ============== DROPDOWN PERIODE ============== */
+.dropdown-periode-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.dropdown-periode {
+  -moz-appearance: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 28px 8px 14px;
+  cursor: pointer;
+  outline: none;
+}
+
+.dropdown-periode:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dropdown-periode option {
+  color: #1a0f04;
+  background: #fff;
+}
+
+.dropdown-periode-panah {
+  position: absolute;
+  right: 12px;
+  font-size: 9px;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+
+/* ============== 3 KARTU KECIL: TRANSAKSI / CUP / PENGUNJUNG ============== */
+.kpi-kecil-atas {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.kpi-kecil-ikon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.kpi-kecil-ikon-ungu {
+  background: rgba(168, 105, 226, 0.16);
+  color: #c497f0;
+}
+
+.kpi-kecil-ikon-hijau {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.kpi-kecil-ikon-biru {
+  background: var(--blue-bg);
+  color: var(--blue);
+}
+
+.kpi-kecil-judul {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.kpi-kecil-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.kpi-kecil-sub {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.kpi-kecil-titik {
+  color: var(--text-faint);
+  font-size: 13px;
+  padding: 4px 6px;
+  flex-shrink: 0;
+}
+
+.kpi-kecil-garis {
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 14px;
+}
+
+.kpi-angka-kecil {
+  margin: 0;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.kpi-satuan {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-faint);
+  margin-left: 4px;
+}
+
+/* Versi kompak di HP: 3 kartu kecil dalam satu baris, jadi semua
+   ukuran (padding, ikon, teks) diperkecil biar nggak kepotong. */
+@media (max-width: 639px) {
+  .kartu-kpi-kecil {
+    padding: 12px 10px;
+  }
+
+  .kpi-kecil-atas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .kpi-kecil-ikon {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+  }
+
+  .kpi-kecil-judul {
+    align-items: center;
+  }
+
+  .kpi-kecil-label {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .kpi-kecil-sub {
+    font-size: 10px;
+  }
+
+  .kpi-kecil-titik {
+    display: none;
+  }
+
+  .kpi-kecil-garis {
+    margin-bottom: 8px;
+  }
+
+  .kpi-angka-kecil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .kpi-satuan {
+    font-size: 10px;
+    margin-left: 0;
+  }
+}
+
+/* ============== PANEL UMUM ============== */
+.kartu-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.kartu-panel-pesanan {
+  border-left: 6px solid var(--accent);
+  padding-left: 22px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 16px;
+}
+
+.panel-sub {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.panel-status {
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 13px;
+  padding: 24px 0;
+  margin: 0;
+}
+
+/* ============== CHART TREN (bar chart custom, tanpa lib) ============== */
+.chart-tren {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  min-height: 160px;
+  padding-top: 8px;
+}
+
+.batang-hari {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.batang-nilai {
+  font-size: 10px;
+  color: var(--text-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.batang-visual-wrap {
+  width: 100%;
+  height: 110px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.batang-visual {
+  width: 60%;
+  min-width: 14px;
+  background: linear-gradient(180deg, var(--accent-soft), var(--accent-deep));
+  border-radius: 6px 6px 2px 2px;
+  transition: height 0.4s var(--ease);
+}
+
+.batang-visual.hari-ini {
+  background: linear-gradient(180deg, #fff, var(--accent));
+}
+
+.batang-label {
+  font-size: 10.5px;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.batang-persen {
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.batang-persen.naik {
+  color: #1f9d55;
+}
+
+.batang-persen.turun {
+  color: #e0473f;
+}
+
+.batang-persen.netral {
+  color: var(--text-faint);
+}
+
+/* ============== INFO HARI PALING RAMAI ============== */
+.info-hari-ramai {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dim);
+  background: var(--bg-card-soft);
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+  margin: -4px 0 14px;
+}
+
+/* ============== 2 KOLOM ============== */
+.grid-2-kolom {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* ============== MENU TERLARIS ============== */
+.daftar-terlaris {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item-terlaris {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.item-terlaris-peringkat {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-card-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-soft);
+  flex-shrink: 0;
+}
+
+.item-terlaris-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-terlaris-nama-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  gap: 8px;
+}
+
+.item-terlaris-nama-row span:last-child {
+  color: var(--text-faint);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.bar-terlaris-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card-soft);
+  overflow: hidden;
+}
+
+.bar-terlaris-isi {
+  height: 100%;
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+}
+
+/* ============== METODE PEMBAYARAN (donut chart, tanpa lib) ============== */
+.metode-bayar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding-top: 4px;
+}
+
+.donut-metode {
+  width: 158px;
+  height: 158px;
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+  background: var(--bg-card-soft);
+  transition: background 0.4s var(--ease);
+}
+
+.donut-tengah {
+  position: absolute;
+  inset: 21%;
+  background: var(--bg-card);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.donut-total {
+  font-family: "Baloo 2", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.donut-label {
+  font-size: 10.5px;
+  color: var(--text-faint);
+  margin-top: 2px;
+}
+
+.legenda-metode {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.legenda-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+}
+
+.legenda-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legenda-nama {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.legenda-persen {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.legenda-jumlah {
+  color: var(--text-faint);
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+@media (min-width: 480px) and (max-width: 899px) {
+  .metode-bayar-wrap {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (min-width: 900px) {
+  .metode-bayar-wrap {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* ============== PESANAN TERBARU ============== */
+.daftar-pesanan {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kartu-pesanan {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  background: var(--bg-card-soft);
+  transition:
+    opacity 0.2s var(--ease),
+    filter 0.2s var(--ease);
+}
+
+/* Kartu yang transaksinya BENERAN sudah kelar (status "selesai" --
+   di alur ini artinya sudah dibuat, diantar, DAN sudah dibayar
+   Cash/QRIS, lihat pesanan.js) dibikin redup/abu-abu sesuai spek:
+   "card pesanan menjadi abu-abu/redup" begitu transaksi dianggap
+   selesai sepenuhnya. "selesai_belum_bayar" SENGAJA TIDAK diredupkan
+   di sini karena transaksinya belum lunas -- masih butuh perhatian
+   admin buat "Catat Pembayaran". */
+.kartu-pesanan.selesai {
+  opacity: 0.55;
+  filter: grayscale(35%);
+}
+
+.kartu-pesanan.selesai:hover {
+  opacity: 0.85;
+  filter: grayscale(0%);
+}
+
+.kartu-pesanan.dibatalkan {
+  opacity: 0.55;
+}
+
+.kartu-pesanan-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.kartu-pesanan-nomor {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent-soft);
+}
+
+.badge-status-pesanan {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-status-pesanan.menunggu_pembayaran {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.badge-status-pesanan.menunggu_konfirmasi {
+  background: var(--blue-bg);
+  color: var(--blue);
+}
+
+.badge-status-pesanan.diproses {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.badge-status-pesanan.selesai {
+  background: var(--bg-card);
+  color: var(--text-dim);
+}
+
+/* Selesai (Belum Bayar) -- pesanan udah dibuat & diantar, tapi
+   transaksinya belum lunas. Sengaja pakai warna aksen (bukan abu2
+   kayak "selesai") biar tetap kelihatan mencolok & butuh perhatian
+   admin, konsisten sama badge yang sama di pesanan.css. */
+.badge-status-pesanan.selesai_belum_bayar {
+  background: rgba(232, 147, 74, 0.14);
+  color: var(--accent);
+}
+
+.badge-status-pesanan.dibatalkan {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.kartu-pesanan-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.kartu-pesanan-nama {
+  margin: 0 0 2px;
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+.kartu-pesanan-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.kartu-pesanan-item {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.kartu-pesanan-total {
+  flex: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #03a306;
+  white-space: nowrap;
+}
+
+.kartu-pesanan-waktu {
+  font-size: 10.5px;
+  color: var(--text-faint);
+  margin-top: 4px;
+}
+
+/* ============== RESPONSIVE: TABLET ke atas ============== */
+@media (min-width: 900px) {
+  .grid-2-kolom {
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
+
+/* ============== RESPONSIVE: SIDEBAR DRAWER DI MOBILE ============== */
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-100%);
+    transition: transform 0.25s var(--ease);
+  }
+
+  .sidebar.show {
+    transform: translateX(0);
+  }
+
+  .overlay-sidebar.show {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 25;
+  }
+
+  .btn-burger {
+    display: block;
+  }
+
+  .konten-admin {
+    padding: 16px 14px 60px;
+  }
+}

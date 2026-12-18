@@ -1,0 +1,855 @@
+/* ===========================================================
+   SmartStock — resep-menu.css
+   Khusus halaman Resep & Menu. Memakai ulang kerangka dari
+   bahan-baku.css (kepala halaman, ringkasan, kartu HP) dan
+   komponen.css (tombol, modal, form).
+   =========================================================== */
+
+/* ---------- Penjelasan cara membaca ---------- */
+
+.info-baca {
+  margin-bottom: 16px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  font-size: 13px;
+}
+
+.info-baca summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.info-baca summary i {
+  margin-right: 6px;
+}
+
+.info-baca ul {
+  margin: 10px 0 4px;
+  padding-left: 20px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.info-baca li + li {
+  margin-top: 6px;
+}
+
+/* ---------- Tabel menu ---------- */
+
+.tabel-menu td {
+  vertical-align: middle;
+}
+
+.tabel-menu tr.nonaktif td {
+  opacity: 0.55;
+}
+
+.tabel-menu tr.nonaktif td:last-child {
+  opacity: 1;
+}
+
+.tabel-menu tbody tr {
+  cursor: pointer;
+}
+
+.tabel-menu tbody tr:hover td {
+  background: #f9faf6;
+}
+
+.sel-porsi strong {
+  display: block;
+}
+
+.sel-porsi small {
+  color: var(--text-faint);
+  font-size: 11.5px;
+}
+
+.sel-porsi.habis strong {
+  color: var(--danger);
+}
+
+.chip-versi {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.kartu-menu {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.kartu-menu.nonaktif {
+  opacity: 0.6;
+}
+
+.kartu-menu-atas {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.kartu-menu-atas .bahan-nama {
+  flex: 1;
+  min-width: 0;
+}
+
+.kartu-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 8px;
+}
+
+.kartu-menu-grid span {
+  display: block;
+  color: var(--text-faint);
+  font-size: 11px;
+}
+
+.kartu-menu-grid strong {
+  font-size: 12.5px;
+}
+
+.kartu-menu .aksi-baris {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Modal lebar + tombol kecil ---------- */
+
+dialog.modal.lebar {
+  width: min(720px, calc(100% - 24px));
+}
+
+.btn-garis.kecil {
+  padding: 6px 12px;
+  font-size: 12.5px;
+}
+
+/* ---------- Editor resep ---------- */
+
+.tab-resep {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--accent-tint);
+}
+
+.tab-resep-btn {
+  flex: 1;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-resep-btn.aktif {
+  background: var(--card);
+  color: var(--accent-deep);
+  box-shadow: var(--shadow);
+}
+
+.resep-editor {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fafbf7;
+}
+
+.resep-editor.ada-galat {
+  border-color: var(--danger);
+}
+
+.resep-editor-kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.resep-editor-kepala h3 {
+  font-family: var(--font-judul);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.resep-editor .bantuan {
+  margin: 2px 0 10px;
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+.baris-resep {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 96px 36px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.baris-resep:first-child {
+  border-top: none;
+}
+
+.baris-resep select,
+.baris-resep input {
+  width: 100%;
+  min-width: 0;
+}
+
+.baris-resep.ganda select {
+  border-color: var(--danger);
+}
+
+.baris-resep .biaya {
+  text-align: right;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.baris-resep .biaya small {
+  display: block;
+  color: var(--text-faint);
+  font-weight: 400;
+  font-size: 11px;
+}
+
+.resep-editor .galat {
+  margin-top: 8px;
+  color: var(--danger);
+  font-size: 12px;
+}
+
+#barisCatatan {
+  margin-top: 14px;
+}
+
+/* ---------- Detail ---------- */
+
+.detail-angka {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 4px 0 16px;
+}
+
+.detail-angka > div {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f6f7f2;
+}
+
+.detail-angka span {
+  display: block;
+  color: var(--text-faint);
+  font-size: 11.5px;
+}
+
+.detail-angka strong {
+  font-family: var(--font-heading);
+  font-size: 17px;
+}
+
+.detail-sub {
+  margin: 16px 0 8px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.peringatan {
+  margin-bottom: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--warn-tint);
+  color: #8a5a10;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.riwayat-versi details {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+}
+
+.riwayat-versi summary {
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.riwayat-versi .catatan {
+  margin: 6px 0 0 4px;
+  color: var(--text-dim);
+}
+
+.riwayat-versi ul {
+  margin: 6px 0 0;
+  padding-left: 22px;
+  color: var(--text-dim);
+}
+
+@media (max-width: 860px) {
+  .tabel-menu-bungkus {
+    display: none;
+  }
+
+  .daftar-kartu {
+    display: flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .detail-angka {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .baris-resep {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 36px;
+  }
+
+  .baris-resep .biaya {
+    grid-column: 1 / 3;
+    text-align: left;
+  }
+}
+
+/* Menu dari Roadside: foto kecil + kolom yang dikunci */
+.bahan-nama .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  display: block;
+}
+.field input[readonly] {
+  background: var(--bg-soft, #f3f5f4);
+  color: inherit;
+  opacity: 0.85;
+  cursor: default;
+}
+.bahan-nama .thumb {
+  overflow: hidden;
+}
+
+/* ---------- Tombol sinkron / tambah manual di kepala halaman ---------- */
+.kepala-aksi {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.kepala-aksi .btn-utama,
+.kepala-aksi .btn-garis {
+  flex: 0 0 auto;
+  width: auto;
+  white-space: nowrap;
+}
+
+.kepala-aksi .info-sinkron {
+  flex-basis: 100%;
+  margin: 2px 0 0;
+  max-width: none;
+  text-align: left;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+/* Tombol Sinkronkan: oranye */
+#btnSinkron,
+.btn-utama[data-aksi="sinkron"] {
+  background: #ff7c06;
+  border-color: #ff7c06;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(255, 124, 6, 0.28);
+}
+
+#btnSinkron:hover:not(:disabled),
+.btn-utama[data-aksi="sinkron"]:hover:not(:disabled) {
+  background: #e86f00;
+  border-color: #e86f00;
+}
+
+#btnSinkron:focus-visible,
+.btn-utama[data-aksi="sinkron"]:focus-visible {
+  outline: 2px solid #ff7c06;
+  outline-offset: 2px;
+}
+
+.badge-hitung {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #fff;
+  color: #e86f00;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.kosong-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+@media (max-width: 640px) {
+  .kepala-aksi {
+    width: 100%;
+  }
+
+  .kepala-aksi .btn-utama,
+  .kepala-aksi .btn-garis {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+/* ---------- Baris resep: pilihan bahan + takaran ----------
+   Dua kolom ini ada di luar .field, jadi tidak ikut gaya form umum.
+   Tampilannya disamakan dengan input lain di aplikasi. */
+.baris-resep select,
+.baris-resep input[type="number"] {
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid rgba(27, 67, 50, 0.18);
+  border-radius: 10px;
+  background-color: #fbfaf5;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.baris-resep select {
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237f958a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  -moz-appearance: none;
+  appearance: none;
+  -webkit-appearance: none;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.baris-resep .input-grup {
+  min-width: 0;
+}
+
+.baris-resep .input-grup input[type="number"] {
+  flex: 1 1 auto;
+  text-align: right;
+  -moz-appearance: textfield;
+  -webkit-appearance: textfield;
+  appearance: textfield;
+}
+
+.baris-resep .input-grup input[type="number"]::-webkit-outer-spin-button,
+.baris-resep .input-grup input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.baris-resep input[type="number"]::placeholder {
+  color: var(--text-faint);
+}
+
+.baris-resep .input-grup .akhiran {
+  justify-content: center;
+  min-width: 42px;
+}
+
+.baris-resep select:hover,
+.baris-resep input[type="number"]:hover {
+  border-color: rgba(27, 67, 50, 0.32);
+}
+
+.baris-resep select:focus,
+.baris-resep input[type="number"]:focus {
+  outline: none;
+  border-color: var(--accent-soft);
+  box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+}
+
+html[data-tema="gelap"] .baris-resep select,
+html[data-tema="gelap"] .baris-resep input[type="number"] {
+  background-color: #1c2c24;
+}
+
+/* ============================================================
+   SUHU (Panas / Dingin) + KATEGORI ROADSIDE
+   ============================================================ */
+
+:root {
+  --panas: #c2560c;
+  --panas-tint: #fff1e6;
+  --panas-garis: rgba(194, 86, 12, 0.28);
+  --dingin: #2563a8;
+  --dingin-tint: #e7f0fb;
+  --dingin-garis: rgba(37, 99, 168, 0.28);
+}
+
+html[data-tema="gelap"] {
+  --panas: #f4a46a;
+  --panas-tint: rgba(244, 164, 106, 0.14);
+  --panas-garis: rgba(244, 164, 106, 0.35);
+  --dingin: #8cbcf0;
+  --dingin-tint: rgba(140, 188, 240, 0.14);
+  --dingin-garis: rgba(140, 188, 240, 0.35);
+}
+
+/* Chip suhu di tabel, kartu HP, detail, preview */
+.chip-suhu {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.chip-suhu i {
+  font-size: 10.5px;
+}
+
+.chip-suhu.panas {
+  background: var(--panas-tint);
+  color: var(--panas);
+}
+
+.chip-suhu.dingin {
+  background: var(--dingin-tint);
+  color: var(--dingin);
+}
+
+/* Filter suhu (segmented) */
+.filter-suhu {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--kontrol-bg, #f1f6f3);
+}
+
+.filter-suhu button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.filter-suhu button:hover {
+  color: var(--ink);
+}
+
+.filter-suhu button.aktif {
+  background: var(--card);
+  color: var(--accent-deep);
+  box-shadow: var(--shadow);
+}
+
+.filter-suhu button[data-suhu="Panas"].aktif {
+  color: var(--panas);
+}
+
+.filter-suhu button[data-suhu="Dingin"].aktif {
+  color: var(--dingin);
+}
+
+/* Chip kategori (dari Roadside), bisa digeser di layar kecil */
+.filter-kategori {
+  display: flex;
+  gap: 8px;
+  margin: -4px 0 16px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.filter-kategori:empty {
+  display: none;
+}
+
+.chip-kat {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    color 0.15s;
+}
+
+.chip-kat i {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.chip-kat span {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  color: var(--accent-deep);
+  font-size: 11px;
+  text-align: center;
+}
+
+.chip-kat:hover {
+  border-color: var(--accent-soft);
+  color: var(--ink);
+}
+
+.chip-kat.aktif {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.chip-kat.aktif i {
+  color: #fff;
+}
+
+.chip-kat.aktif span {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+/* Kartu HP: chip suhu + status bertumpuk di kanan */
+.kartu-menu-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+/* ---------- Form: tab Resep Panas / Resep Dingin ---------- */
+
+.tab-resep-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.tab-resep-btn:hover {
+  color: var(--ink);
+}
+
+.tab-resep-btn.panas.aktif {
+  color: var(--panas);
+  box-shadow:
+    inset 0 -2px 0 var(--panas),
+    var(--shadow);
+}
+
+.tab-resep-btn.dingin.aktif {
+  color: var(--dingin);
+  box-shadow:
+    inset 0 -2px 0 var(--dingin),
+    var(--shadow);
+}
+
+.panel-suhu {
+  padding-left: 12px;
+  border-left: 3px solid var(--panas-garis);
+}
+
+.panel-suhu.dingin {
+  border-left-color: var(--dingin-garis);
+}
+
+.resep-editor-kepala h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-suhu.panas .resep-editor-kepala h3 > i {
+  color: var(--panas);
+}
+
+.panel-suhu.dingin .resep-editor-kepala h3 > i {
+  color: var(--dingin);
+}
+
+.pil-harga {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  color: var(--accent-deep);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.resep-editor-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.kosong-dingin {
+  padding: 12px;
+  border: 1px dashed var(--dingin-garis);
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* ---------- Form: preview per suhu ---------- */
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.preview-suhu {
+  padding: 10px 12px;
+  border: 1px solid var(--panas-garis);
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.preview-suhu.dingin {
+  border-color: var(--dingin-garis);
+}
+
+.preview-suhu-judul {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.preview-catatan {
+  margin-top: 4px;
+  color: var(--warn);
+  font-size: 11.5px;
+}
+
+/* ---------- Detail: satu blok per suhu ---------- */
+
+.detail-suhu {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--panas-garis);
+  border-radius: 12px;
+}
+
+.detail-suhu.dingin {
+  border-color: var(--dingin-garis);
+}
+
+.detail-suhu-kepala {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.detail-suhu-kepala h3 {
+  flex: 1;
+  font-family: var(--font-judul);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.detail-suhu .peringatan {
+  margin-bottom: 10px;
+}
+
+.riwayat-suhu {
+  margin: 8px 0 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+@media (max-width: 640px) {
+  .filter-suhu {
+    width: 100%;
+  }
+
+  .filter-suhu button {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .resep-editor-kepala {
+    flex-wrap: wrap;
+  }
+}

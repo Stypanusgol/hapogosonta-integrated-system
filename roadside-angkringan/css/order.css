@@ -1,0 +1,586 @@
+:root {
+  --bg: #0d0a08;
+  --bg-card: #1b1512;
+  --border: rgba(255, 255, 255, 0.07);
+  --text: #f6efe7;
+  --text-dim: #b2a296;
+  --accent: #e8934a;
+  --accent-soft: #f2b179;
+  --accent-deep: #c97534;
+  --green: #3fae58;
+  --red: #e15c4f;
+
+  /* Psikologi warna halaman order (flat, tanpa gradasi) */
+  --c-kode: #2b5fd9; /* biru = tepercaya, identitas pelanggan */
+  --c-kode-teks: #1b3a8f;
+  --c-terima: #3b82f6; /* biru = pesanan diterima, informasi */
+  --c-siap: #e8a317; /* kuning/amber = sedang diproses, menunggu */
+  --c-selesai: #2fb457; /* hijau = selesai, berhasil */
+  --c-struk: #2b5fd9; /* biru = dokumen / bukti */
+  --c-gagal: #e15c4f; /* merah = batal / gagal */
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(0.22, 0.9, 0.32, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 18px 20px 50px;
+  min-height: 100vh;
+}
+
+/* ---------- Header ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  padding: 14px 20px;
+  margin: 0 -20px 22px;
+  background: rgba(13, 10, 8, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+.btn-back {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-back:active {
+  transform: scale(0.92);
+}
+
+.topbar-side {
+  width: 40px;
+}
+
+.topbar-judul {
+  text-align: center;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.or-memuat {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 14px;
+  margin-top: 60px;
+}
+
+/* ---------- Kartu ---------- */
+.or-kartu {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 22px;
+  margin-bottom: 18px;
+  animation: orMasuk 0.45s var(--ease) both;
+}
+
+.or-tengah {
+  text-align: center;
+}
+
+@keyframes orMasuk {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.or-kartu-judul {
+  margin: 0 0 20px;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+}
+
+.or-ikon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: #fff;
+  background: var(--accent);
+}
+
+.or-ikon.gagal {
+  background: var(--c-gagal);
+}
+
+.or-judul {
+  margin: 0 0 8px;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.or-sub {
+  margin: 0 0 20px;
+  color: var(--text-dim);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.or-nomor-box {
+  margin: 0 0 18px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--accent);
+  background: rgba(232, 147, 74, 0.08);
+}
+
+.or-nomor-box small {
+  display: block;
+  color: var(--text-dim);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.or-nomor-box strong {
+  font-family: "Space Mono", monospace;
+  font-size: 26px;
+  letter-spacing: 1px;
+  color: var(--accent-soft);
+}
+
+.or-baris {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  font-size: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.or-baris span:first-child {
+  color: var(--text-dim);
+}
+
+.or-baris span:last-child {
+  font-weight: 600;
+}
+
+/* ---------- Timeline tracking ---------- */
+.or-timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.or-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 26px;
+  color: var(--text-dim);
+}
+
+.or-step:last-child {
+  padding-bottom: 0;
+}
+
+.or-step::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 24px;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+
+.or-step:last-child::before {
+  display: none;
+}
+
+.or-step.done::before {
+  background: var(--warna-step);
+}
+
+/* Warna tiap langkah: diterima = biru, disiapkan = amber, selesai = hijau */
+.or-step.s-terima {
+  --warna-step: var(--c-terima);
+  --warna-pulse: rgba(59, 130, 246, 0.45);
+}
+
+.or-step.s-siap {
+  --warna-step: var(--c-siap);
+  --warna-pulse: rgba(232, 163, 23, 0.5);
+}
+
+.or-step.s-selesai {
+  --warna-step: var(--c-selesai);
+  --warna-pulse: rgba(47, 180, 87, 0.5);
+}
+
+.or-step-titik {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #fff;
+}
+
+.or-step.done .or-step-titik {
+  background: var(--warna-step);
+  border-color: var(--warna-step);
+}
+
+.or-step.aktif .or-step-titik {
+  border-color: var(--warna-step);
+  background: var(--warna-step);
+  animation: orDenyut 1.6s ease-in-out infinite;
+}
+
+@keyframes orDenyut {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--warna-pulse);
+  }
+  50% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+.or-step-label {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.or-step.done .or-step-label,
+.or-step.aktif .or-step-label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---------- Info transaksi ---------- */
+.or-info {
+  margin: 0 4px 22px;
+}
+
+.or-info-baris {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  font-size: 14px;
+  border-bottom: 1px dotted var(--border);
+}
+
+.or-info-baris span:first-child {
+  color: var(--text-dim);
+}
+
+.or-info-baris span:last-child {
+  font-weight: 600;
+  text-align: right;
+}
+
+.or-info-baris.total {
+  border-bottom: none;
+  font-size: 16px;
+}
+
+/* ---------- Tombol ---------- */
+.or-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 15px 18px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-pill);
+  font-family: "Baloo 2", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  transition: transform 0.15s ease;
+}
+
+.or-btn:active {
+  transform: scale(0.98);
+}
+
+.or-btn.utama {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Lihat Struk: biru (dokumen / bukti) */
+.or-btn.struk {
+  background: var(--c-struk);
+  color: #fff;
+}
+
+/* Selesai, Pesan Lagi: hijau (tuntas, siap mulai lagi) */
+.or-btn.selesai {
+  background: var(--c-selesai);
+  color: #fff;
+}
+
+.or-btn.garis {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+}
+
+/* ---------- Toast ---------- */
+.or-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  background: #12281a;
+  color: #f6efe7;
+  border: 1px solid rgba(63, 174, 88, 0.5);
+  padding: 11px 18px;
+  border-radius: var(--radius-pill);
+  font:
+    600 13px Inter,
+    sans-serif;
+  z-index: 9999;
+  max-width: 90vw;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.or-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Kode pelanggan (kartu tiket, flat) ---------- */
+.or-kode {
+  position: relative;
+  margin-bottom: 18px;
+  border-radius: var(--radius-lg);
+  background: var(--c-kode);
+  color: #fff;
+  text-align: center;
+  animation: orMasuk 0.45s var(--ease) both;
+}
+
+.or-kode-atas {
+  padding: 24px 18px 22px;
+}
+
+.or-kode small {
+  display: block;
+  margin-bottom: 14px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.or-kode strong {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+.or-kode-huruf {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(38px, 12vw, 50px);
+  height: clamp(52px, 16vw, 64px);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--c-kode-teks);
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  font-size: clamp(24px, 7.5vw, 32px);
+}
+
+.or-kode-pisah {
+  align-self: center;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  font-size: 22px;
+}
+
+/* Garis sobekan tiket dengan lekukan kiri-kanan */
+.or-kode-garis {
+  position: relative;
+  margin: 0 22px;
+  border-top: 2px dashed rgba(255, 255, 255, 0.4);
+}
+
+.or-kode-garis::before,
+.or-kode-garis::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.or-kode-garis::before {
+  left: -33px;
+}
+
+.or-kode-garis::after {
+  right: -33px;
+}
+
+.or-kode-bawah {
+  padding: 18px 20px 22px;
+}
+
+.or-kode p {
+  margin: 14px 0 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.or-kode p b {
+  color: #fff;
+}
+
+.or-kode-salin {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--c-kode-teks);
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.or-kode-salin:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Daftar pesanan dengan kode yang sama ---------- */
+.or-daftar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.or-daftar-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.or-daftar-item.aktif {
+  border-color: var(--c-kode);
+}
+
+.or-daftar-item small {
+  display: block;
+  color: var(--text-dim);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.or-daftar-status {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-siap);
+}
+
+.or-daftar-status.selesai {
+  color: var(--c-selesai);
+}
+
+.or-daftar-status.dibatalkan {
+  color: var(--c-gagal);
+}
+
+/* ---------- Tema terang: warna lebih pekat supaya kontras ---------- */
+html[data-tema="terang"] {
+  --c-kode: #2250c4;
+  --c-kode-teks: #1b3a8f;
+  --c-terima: #2563eb;
+  --c-siap: #d98a0b;
+  --c-selesai: #1a7f45;
+  --c-struk: #2250c4;
+  --c-gagal: #c0392b;
+}

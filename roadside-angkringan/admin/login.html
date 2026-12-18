@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>Roadside — Login Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/login.css" />
+    <!-- ==== PWA: Manifest, Icon & Meta (jangan dihapus) ==== -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#170f0a" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/icons/favicon-16x16.png"
+    />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Roadside" />
+  </head>
+  <body>
+    <div class="panggung">
+      <div class="konten">
+        <div class="logo-wrap">
+          <img
+            src="/assets/img/logo-roadside.png"
+            alt="Roadside"
+            class="logo-img"
+          />
+        </div>
+
+        <div class="sapaan-icon">
+          <i class="fa-solid fa-mug-hot"></i>
+        </div>
+        <p class="sapaan-judul">Welcome Back!</p>
+        <p class="sapaan-sub">
+          Silakan login untuk melanjutkan ke dashboard admin.
+        </p>
+
+        <!-- ============================================================
+             KARTU LOGIN
+        ============================================================ -->
+        <form class="kartu" id="formLogin">
+          <p class="kartu-judul">Login Admin</p>
+          <p class="kartu-sub">
+            Masukkan email dan password Anda untuk mengakses dashboard.
+          </p>
+
+          <label class="input-label" for="inputEmail">Email</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-envelope icon-input"></i>
+            <input
+              type="email"
+              id="inputEmail"
+              placeholder="admin@roadsidecoffee.id"
+              autocomplete="username"
+            />
+          </div>
+          <p class="pesan-error" id="pesanErrorEmail">
+            Email jangan kosong ya, isi dulu buat lanjut login.
+          </p>
+
+          <label class="input-label" for="inputPassword">Password</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock icon-input"></i>
+            <input
+              type="password"
+              id="inputPassword"
+              placeholder="Masukkan password"
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              class="btn-toggle-password"
+              id="btnTogglePassword"
+              aria-label="Tampilkan password"
+            >
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+          <p class="pesan-error" id="pesanErrorPassword">
+            Password jangan kosong ya, isi dulu buat lanjut login.
+          </p>
+
+          <div class="baris-opsi">
+            <label class="ingat-saya">
+              <input type="checkbox" id="checkIngat" checked />
+              <span class="kotak-cek">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <span>Ingat saya</span>
+            </label>
+            <button type="button" class="link-lupa" id="btnLupaPassword">
+              Lupa password?
+            </button>
+          </div>
+
+          <button type="submit" class="btn-login" id="btnLogin">
+            <i class="fa-solid fa-lock"></i>
+            <span>Login</span>
+          </button>
+
+          <div class="pembatas">
+            <span>atau</span>
+          </div>
+
+          <label class="input-label" for="inputKodeAksesGoogle"
+            >Kode Akses Developer</label
+          >
+          <div class="input-wrap">
+            <i class="fa-solid fa-key icon-input"></i>
+            <input
+              type="text"
+              id="inputKodeAksesGoogle"
+              placeholder="Wajib diisi khusus untuk login Google"
+              autocomplete="off"
+            />
+            <span class="icon-kode-cek" id="iconKodeAksesGoogleCek">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M7 12.5l3.2 3.2L17 8.5"></path>
+              </svg>
+            </span>
+          </div>
+          <p class="pesan-error" id="pesanErrorKodeAksesGoogle">
+            Kode akses developer jangan kosong ya.
+          </p>
+
+          <button type="button" class="btn-login-google" id="btnLoginGoogle">
+            <img
+              src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+              alt="Google"
+              class="icon-google"
+            />
+            <span>Login dengan Google</span>
+          </button>
+
+          <p class="link-daftar">
+            Belum punya akun admin?
+            <a href="register.html">Daftar di sini</a>
+          </p>
+        </form>
+
+        <p class="catatan-akses">
+          <i class="fa-solid fa-shield-halved"></i>
+          Akses terbatas untuk admin.<br />
+          Pastikan Anda keluar setelah selesai.
+        </p>
+      </div>
+    </div>
+
+    <script type="module" src="js/login.js"></script>
+    <!-- ==== PWA: registrasi Service Worker (app shell cache) ==== -->
+    <script type="module">
+      import { registerServiceWorker } from "/js/pwa-install.js";
+      registerServiceWorker();
+    </script>
+  </body>
+</html>

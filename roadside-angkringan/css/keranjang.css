@@ -1,0 +1,613 @@
+/* ===========================================================
+   Roadside — Keranjang.html
+   Palet sama seperti menu.css: dark roast + amber accent
+   =========================================================== */
+
+:root {
+  --bg: #0d0a08;
+  --bg-card: #1b1512;
+  --bg-card-soft: #221a16;
+  --border: rgba(255, 255, 255, 0.07);
+  --text: #f6efe7;
+  --text-dim: #b2a296;
+  --text-faint: #6f6259;
+  --accent: #e8934a;
+  --accent-soft: #f2b179;
+  --accent-deep: #c97534;
+  --green: #3fae58;
+  --green-bg: rgba(63, 174, 88, 0.12);
+  --red: #e15c4f;
+  --red-bg: rgba(225, 92, 79, 0.12);
+  --blue: #4da8ff;
+  --blue-bg: rgba(77, 168, 255, 0.14);
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 18px 20px 190px;
+  min-height: 100vh;
+}
+
+/* ---------- Header ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+
+  padding: 14px 20px;
+  margin: 0 -20px 20px;
+
+  background: rgba(13, 10, 8, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+.btn-back {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.btn-back:active {
+  transform: scale(0.92);
+}
+
+.topbar-side {
+  width: 44px;
+}
+
+.topbar-judul {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.topbar-badge {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: #1a1108;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- List item keranjang ---------- */
+
+.keranjang-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.keranjang-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* Latar merah + tombol hapus yang muncul waktu digeser ke kiri */
+.keranjang-item-swipe-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  background: var(--red);
+  border-radius: var(--radius-md);
+}
+
+.btn-hapus-item {
+  width: 84px;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Kartu konten di depan — ini yang digeser */
+.keranjang-item-konten {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: rgba(27, 21, 18, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  touch-action: pan-y;
+  will-change: transform;
+}
+
+.keranjang-item-konten.geser-transisi {
+  transition: transform 0.25s cubic-bezier(0.22, 0.9, 0.32, 1);
+}
+
+/* ---------- Checkbox pilih item ---------- */
+
+.item-check {
+  flex-shrink: 0;
+  position: relative;
+  padding-top: 2px;
+  cursor: pointer;
+}
+
+.item-check-input {
+  position: absolute;
+  opacity: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.item-check-kotak {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-card-soft);
+  color: transparent;
+  font-size: 11px;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.item-check-input:checked + .item-check-kotak {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a1108;
+}
+
+/* ---------- Foto menu ---------- */
+
+.item-img {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-card-soft);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.item-img.no-image::after {
+  content: "\f7b6";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--text-faint);
+  opacity: 0.45;
+}
+
+/* ---------- Info item ---------- */
+
+.item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-info-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 4px;
+}
+
+.item-nama {
+  margin: 0;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+.item-suhu-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(232, 147, 74, 0.14);
+  color: var(--accent);
+}
+
+.item-suhu-badge.dingin {
+  background: var(--blue-bg);
+  color: var(--blue);
+}
+
+.item-catatan {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0 0 8px;
+  color: var(--text-dim);
+  font-size: 11.5px;
+  line-height: 1.45;
+  font-style: italic;
+}
+
+.item-catatan i {
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: var(--accent);
+  font-style: normal;
+}
+
+.item-catatan-kosong {
+  color: var(--text-faint);
+}
+
+.item-catatan-kosong i {
+  color: var(--text-faint);
+}
+
+.item-catatan span {
+  display: -webkit-box;
+  overflow: hidden;
+}
+
+.item-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.item-harga {
+  color: var(--accent);
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.item-stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.item-stepper-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-card-soft);
+  color: var(--text);
+  font-size: 10.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+
+.item-stepper-btn:active {
+  transform: scale(0.9);
+}
+
+.item-stepper-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.item-stepper-value {
+  min-width: 16px;
+  text-align: center;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+/* ---------- Keranjang kosong ---------- */
+
+.keranjang-kosong {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 70px 20px 20px;
+}
+
+.keranjang-kosong.show {
+  display: flex;
+}
+
+.keranjang-kosong-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: var(--text-faint);
+  margin-bottom: 18px;
+}
+
+.keranjang-kosong-judul {
+  margin: 0 0 6px;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.keranjang-kosong-sub {
+  margin: 0 0 20px;
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.5;
+  max-width: 260px;
+}
+
+.btn-ke-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 12px 20px;
+  background: linear-gradient(120deg, var(--accent-soft), var(--accent-deep));
+  color: #1a1108;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+/* ---------- Footer ringkasan pembayaran (sticky bottom) ---------- */
+
+.keranjang-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: none;
+
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
+
+  background: rgba(17, 13, 11, 0.86);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.keranjang-footer.show {
+  display: block;
+}
+
+.pilih-semua-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  width: fit-content;
+}
+
+.pilih-semua-input {
+  position: absolute;
+  opacity: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.kotak-cek {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-card-soft);
+  color: transparent;
+  font-size: 11px;
+  flex-shrink: 0;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.pilih-semua-input:checked + .kotak-cek {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a1108;
+}
+
+.pilih-semua-label {
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--text-dim);
+}
+
+.pilih-semua-label span {
+  color: var(--text-faint);
+}
+
+.ringkasan-subtotal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.ringkasan-total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.total-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.total-label {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.total-nilai {
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.btn-pesan-sekarang-keranjang {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 14px 22px;
+  background: linear-gradient(120deg, var(--accent-soft), var(--accent-deep));
+  color: #1a1108;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 10px 24px rgba(232, 147, 74, 0.28);
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease;
+}
+
+.btn-pesan-sekarang-keranjang:hover {
+  filter: brightness(1.05);
+}
+
+.btn-pesan-sekarang-keranjang:active {
+  transform: scale(0.97);
+}
+
+.btn-pesan-sekarang-keranjang:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ---------- Toast kecil (mis. validasi "pilih dulu menunya") ---------- */
+
+.toast-kecil {
+  position: fixed;
+  left: 50%;
+  bottom: 210px;
+  transform: translate(-50%, 12px);
+  z-index: 2500;
+  max-width: calc(480px - 40px);
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(20, 15, 12, 0.95);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  pointer-events: none;
+}
+
+.toast-kecil.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keranjang-item-konten,
+  .toast-kecil {
+    transition: none;
+  }
+}

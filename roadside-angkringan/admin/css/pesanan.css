@@ -1,0 +1,666 @@
+/* ===========================================================
+   Roadside — pesanan.html
+   Palet & layout senada dashboard.css / pengunjung.css.
+   =========================================================== */
+
+:root {
+  --bg: #0d0a08;
+  --sidebar-bg: #170f0a;
+  --bg-card: #1b1512;
+  --bg-card-soft: #221a16;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #f6efe7;
+  --text-dim: #b2a296;
+  --text-faint: #6f6259;
+  --accent: #e8934a;
+  --accent-soft: #f2b179;
+  --accent-deep: #c97534;
+  --green: #3fae58;
+  --green-bg: rgba(63, 174, 88, 0.12);
+  --red: #e15c4f;
+  --red-bg: rgba(225, 92, 79, 0.12);
+  --blue: #5b9be8;
+  --blue-bg: rgba(91, 155, 232, 0.12);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(0.22, 0.9, 0.32, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ============== LAYOUT (sama seperti dashboard.css) ============== */
+.layout-admin {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 22px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 30;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 22px;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.sidebar-brand img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  transition:
+    background 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+
+.nav-item i {
+  width: 18px;
+  text-align: center;
+  color: var(--text-faint);
+}
+
+.nav-item:hover {
+  background: var(--bg-card);
+  color: var(--text);
+}
+
+.nav-item.aktif {
+  background: var(--accent);
+  color: #1a0f04;
+}
+
+.nav-item.aktif i {
+  color: #1a0f04;
+}
+
+.badge-jumlah-aktif {
+  margin-left: auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--red);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-item.aktif .badge-jumlah-aktif {
+  background: #1a0f04;
+  color: var(--accent-soft);
+}
+
+.btn-logout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--red);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s var(--ease);
+}
+
+.btn-logout:hover {
+  background: var(--red-bg);
+}
+
+.overlay-sidebar {
+  display: none;
+}
+
+.konten-admin {
+  flex: 1;
+  min-width: 0;
+  padding: 20px 20px 70px;
+}
+
+.topbar-admin {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.btn-burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.topbar-judul {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar-judul h1 {
+  margin: 0 0 2px;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 21px;
+}
+
+.topbar-judul p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--green-bg);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: kedip 1.6s infinite;
+}
+
+@keyframes kedip {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ============== FILTER CHIPS ============== */
+.filter-status {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.chip-filter {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-dim);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.15s var(--ease),
+    color 0.15s var(--ease);
+  white-space: nowrap;
+}
+
+.chip-filter:hover {
+  background: var(--bg-card-soft);
+  color: var(--text);
+}
+
+.chip-filter.aktif {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a0f04;
+}
+
+/* ============== GRID KARTU PESANAN ============== */
+.grid-pesanan-masuk {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.kartu-pesanan-lengkap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kartu-pesanan-lengkap.status-menunggu_pembayaran {
+  border-left: 3px solid var(--red);
+}
+
+.kartu-pesanan-lengkap.status-menunggu_konfirmasi {
+  border-left: 3px solid var(--blue);
+}
+
+.kartu-pesanan-lengkap.status-diproses {
+  border-left: 3px solid var(--green);
+}
+
+.kartu-pesanan-lengkap.status-selesai_belum_bayar {
+  border-left: 3px solid var(--accent);
+}
+
+.kpl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.kpl-nomor {
+  font-family: "Baloo 2", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-soft);
+}
+
+.kpl-waktu {
+  display: block;
+  font-size: 11px;
+  color: var(--text-faint);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.badge-status-pesanan {
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.badge-status-pesanan.menunggu_pembayaran {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.badge-status-pesanan.menunggu_konfirmasi {
+  background: var(--blue-bg);
+  color: var(--blue);
+}
+
+.badge-status-pesanan.diproses {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.badge-status-pesanan.selesai_belum_bayar {
+  background: rgba(232, 147, 74, 0.14);
+  color: var(--accent);
+}
+
+.kpl-pembeli {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.kpl-pembeli .badge-meja {
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(232, 147, 74, 0.14);
+  color: var(--accent-soft);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* Pesanan yang dicatat manual lewat halaman Kasir (bukan online) */
+.kpl-pembeli .badge-meja.badge-kasir {
+  background: var(--blue-bg);
+  color: var(--blue);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.kpl-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px dashed var(--border);
+  border-bottom: 1px dashed var(--border);
+  padding: 10px 0;
+}
+
+.kpl-item-baris {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.kpl-item-nama {
+  color: var(--text);
+}
+
+.kpl-item-nama small {
+  display: block;
+  color: var(--text-faint);
+  font-size: 10.5px;
+  font-weight: 400;
+  margin-top: 1px;
+}
+
+.kpl-item-qty {
+  color: var(--text-dim);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.kpl-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kpl-total {
+  font-family: "Baloo 2", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.kpl-metode {
+  font-size: 11px;
+  color: var(--text-faint);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-tandai-selesai {
+  width: 100%;
+  padding: 11px 0;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: filter 0.15s var(--ease);
+}
+
+.btn-tandai-selesai:hover {
+  filter: brightness(1.08);
+}
+
+.btn-tandai-selesai:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-catat-bayar {
+  width: 100%;
+  padding: 11px 0;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--accent);
+  color: #1a0f04;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: filter 0.15s var(--ease);
+}
+
+.btn-catat-bayar:hover {
+  filter: brightness(1.08);
+}
+
+.btn-catat-bayar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.panel-status {
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 13px;
+  padding: 40px 0 4px;
+  margin: 0;
+}
+
+/* ============== MODAL KONFIRMASI SELESAI ============== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 3, 1, 0.72);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease);
+  z-index: 50;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-konfirmasi {
+  width: 100%;
+  max-width: 320px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 26px 22px;
+  text-align: center;
+}
+
+.ikon-selesai {
+  font-size: 26px;
+  color: var(--green);
+  margin-bottom: 10px;
+}
+
+.konfirmasi-judul {
+  margin: 0 0 4px;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 17px;
+}
+
+.konfirmasi-sub {
+  margin: 0 0 18px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.konfirmasi-sub strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+/* ============== PILIHAN METODE BAYAR (modal Catat Pembayaran) ============== */
+.metode-bayar-pilihan {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.chip-metode-bayar {
+  flex: 1;
+  padding: 13px 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-card-soft);
+  color: var(--text-dim);
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition:
+    border-color 0.15s var(--ease),
+    color 0.15s var(--ease),
+    background 0.15s var(--ease);
+}
+
+.chip-metode-bayar i {
+  font-size: 16px;
+}
+
+.chip-metode-bayar:hover {
+  color: var(--text);
+}
+
+.chip-metode-bayar.aktif {
+  border-color: var(--accent);
+  background: rgba(232, 147, 74, 0.14);
+  color: var(--accent);
+}
+
+.konfirmasi-tombol {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-batal,
+.btn-konfirmasi-selesai {
+  flex: 1;
+  padding: 11px 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.btn-batal {
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.btn-konfirmasi-selesai {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.btn-konfirmasi-selesai:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============== RESPONSIVE ============== */
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-100%);
+    transition: transform 0.25s var(--ease);
+  }
+
+  .sidebar.show {
+    transform: translateX(0);
+  }
+
+  .overlay-sidebar.show {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 25;
+  }
+
+  .btn-burger {
+    display: block;
+  }
+
+  .konten-admin {
+    padding: 16px 14px 60px;
+  }
+
+  .grid-pesanan-masuk {
+    grid-template-columns: 1fr;
+  }
+}

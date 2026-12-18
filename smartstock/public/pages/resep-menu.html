@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resep &amp; Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/font/fonts.css" />
+    <link rel="stylesheet" href="../css/app.css" />
+    <link rel="stylesheet" href="../css/komponen.css" />
+    <link rel="stylesheet" href="../css/bahan-baku.css" />
+    <link rel="stylesheet" href="../css/resep-menu.css" />
+    <meta name="theme-color" content="#1b4332" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="256x256"
+      href="../assets/img/tab-icon.png"
+    />
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SmartStock" />
+    <script src="../js/core/pwa.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar"></aside>
+
+      <div class="main">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="konten-halaman">
+          <!-- ===== Judul halaman ===== -->
+          <section class="halaman-kepala">
+            <div>
+              <h1>Resep &amp; Menu</h1>
+              <p>
+                Ada dua cara menambah menu:
+                <strong>Sinkronkan dari Roadside</strong> untuk membawa menu
+                yang sudah dikelola di Roadside Angkringan (nama, kategori, dan
+                harga jual ikut dari sana), atau
+                <strong>Tambah Menu Manual</strong> untuk menu yang tidak ada di
+                Roadside. Setelah menu tampil, Anda tinggal mengatur resepnya
+                dari bahan baku yang ada. SmartStock menghitung biaya bahan per
+                porsi (HPP), margin, dan berapa porsi yang masih bisa dibuat
+                dari stok sekarang.
+              </p>
+              <span class="chip-mode" id="chipMode" hidden>
+                <i class="fa-solid fa-eye"></i> Mode lihat saja (staff)
+              </span>
+            </div>
+            <div class="kepala-aksi">
+              <button type="button" class="btn-utama" id="btnSinkron" hidden>
+                <i class="fa-solid fa-rotate"></i> Sinkronkan dari Roadside
+                <span class="badge-hitung" id="badgeSinkron" hidden>0</span>
+              </button>
+              <button type="button" class="btn-garis" id="btnManual" hidden>
+                <i class="fa-solid fa-plus"></i> Tambah Menu Manual
+              </button>
+              <p class="info-sinkron" id="infoSinkron"></p>
+              <button
+                type="button"
+                class="btn-garis kecil"
+                id="btnPulihkan"
+                hidden
+              >
+                <i class="fa-solid fa-rotate-left"></i> Pulihkan
+              </button>
+            </div>
+          </section>
+
+          <!-- ===== Ringkasan ===== -->
+          <section
+            class="grid-ringkas"
+            id="ringkasan"
+            aria-label="Ringkasan menu"
+          ></section>
+
+          <!-- ===== Cara membaca ===== -->
+          <details class="info-baca">
+            <summary>
+              <i class="fa-solid fa-circle-info"></i> Cara membaca angka di
+              halaman ini
+            </summary>
+            <ul>
+              <li>
+                <strong>HPP</strong> = biaya bahan untuk membuat 1 porsi (jumlah
+                tiap bahan × harga bahan). Belum termasuk gaji, listrik, atau
+                sewa.
+              </li>
+              <li>
+                <strong>Margin</strong> = harga jual dikurangi HPP. Persennya
+                dibandingkan dengan harga jual. Ini <em>laba kotor</em>, bukan
+                laba bersih.
+              </li>
+              <li>
+                <strong>Estimasi porsi</strong> = berapa porsi yang bisa dibuat
+                dari stok sekarang, dibatasi bahan yang paling cepat habis.
+                Setiap menu dihitung sendiri-sendiri dari stok yang sama, jadi
+                angkanya <em>tidak boleh dijumlahkan</em> antar menu.
+              </li>
+              <li>
+                <strong>Sinkronkan dari Roadside</strong> menyalin daftar menu
+                (nama, kategori, harga jual) dari Roadside ke sini dan
+                memperbarui menu yang sudah ada. Roadside tidak diubah sama
+                sekali. Kalau ada perubahan di Roadside yang belum disalin,
+                angkanya muncul di tombol.
+              </li>
+              <li>
+                <strong>Versi</strong> naik setiap kali bahan atau takaran
+                berubah. Versi lama tetap tersimpan supaya catatan pemakaian
+                lama tidak salah hitung.
+              </li>
+            </ul>
+          </details>
+
+          <!-- ===== Daftar ===== -->
+          <section class="kartu-dash">
+            <div class="toolbar">
+              <label class="cari-lokal">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                  type="search"
+                  id="inputCari"
+                  placeholder="Cari nama atau kategori menu..."
+                  autocomplete="off"
+                />
+              </label>
+              <div
+                class="filter-suhu"
+                id="filterSuhu"
+                role="group"
+                aria-label="Filter suhu"
+              >
+                <button type="button" data-suhu="" class="aktif">Semua</button>
+                <button type="button" data-suhu="Panas">
+                  <i class="fa-solid fa-fire"></i> Panas
+                </button>
+                <button type="button" data-suhu="Dingin">
+                  <i class="fa-solid fa-snowflake"></i> Dingin
+                </button>
+              </div>
+              <select class="pilih" id="urutan" aria-label="Urutkan">
+                <option value="nama">Nama A–Z</option>
+                <option value="roadside">Urutan di Roadside</option>
+                <option value="margin">Margin terendah</option>
+                <option value="porsi">Porsi tersedia tersedikit</option>
+                <option value="hpp">HPP tertinggi</option>
+              </select>
+              <label class="cek">
+                <input type="checkbox" id="cekBelumResep" /> Belum ada resep
+                saja
+              </label>
+            </div>
+
+            <!-- Kategori dari Roadside (koleksi Kategori) -->
+            <div
+              class="filter-kategori"
+              id="filterKategori"
+              role="group"
+              aria-label="Filter kategori"
+            ></div>
+
+            <div id="areaDaftar" aria-live="polite"></div>
+            <p class="info-jumlah" id="infoJumlah"></p>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ===== Modal tambah / edit menu ===== -->
+    <dialog class="modal lebar" id="dlgMenu" aria-labelledby="judulModal">
+      <form id="formMenu" novalidate>
+        <div class="modal-kepala">
+          <h2 id="judulModal">Atur Resep</h2>
+          <button
+            type="button"
+            class="btn-ikon"
+            id="btnTutupModal"
+            aria-label="Tutup"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="modal-isi">
+          <div class="form-grid">
+            <div class="field span-2" data-field="nama">
+              <label for="fNama" id="lblNama">Nama menu (dari Roadside)</label>
+              <input
+                type="text"
+                id="fNama"
+                maxlength="80"
+                autocomplete="off"
+                readonly
+                tabindex="-1"
+              />
+              <p class="galat" hidden></p>
+            </div>
+
+            <div class="field" data-field="kategori">
+              <label for="fKategori" id="lblKategori"
+                >Kategori (dari Roadside)</label
+              >
+              <input
+                type="text"
+                id="fKategori"
+                list="daftarKategori"
+                maxlength="30"
+                autocomplete="off"
+                readonly
+                tabindex="-1"
+              />
+              <datalist id="daftarKategori"></datalist>
+              <p class="galat" hidden></p>
+            </div>
+
+            <div class="field" data-field="suhu">
+              <label for="fSuhu" id="lblSuhu">Dijual (dari Roadside)</label>
+              <select id="fSuhu" disabled>
+                <option value="Panas">Panas saja</option>
+                <option value="Dingin">Dingin saja</option>
+                <option value="Panas & Dingin">Panas &amp; Dingin</option>
+              </select>
+            </div>
+
+            <div class="field" data-field="harga">
+              <label for="fHarga" id="lblHarga"
+                >Harga jual (dari Roadside)</label
+              >
+              <div class="input-grup">
+                <span class="awalan">Rp</span>
+                <input
+                  type="number"
+                  id="fHarga"
+                  min="0"
+                  step="any"
+                  inputmode="decimal"
+                  readonly
+                  tabindex="-1"
+                />
+              </div>
+              <p class="galat" hidden></p>
+            </div>
+
+            <div
+              class="field"
+              data-field="hargaDingin"
+              id="fieldHargaDingin"
+              hidden
+            >
+              <label for="fHargaDingin" id="lblHargaDingin"
+                >Harga Dingin (dari Roadside)</label
+              >
+              <div class="input-grup">
+                <span class="awalan">Rp</span>
+                <input
+                  type="number"
+                  id="fHargaDingin"
+                  min="0"
+                  step="any"
+                  inputmode="decimal"
+                  placeholder="Sama dengan Panas"
+                  readonly
+                  tabindex="-1"
+                />
+              </div>
+              <p class="galat" hidden></p>
+            </div>
+          </div>
+
+          <!-- Editor resep: Resep Panas + Resep Dingin (takaran masing-masing) -->
+          <div class="resep-editor" data-field="resep">
+            <div
+              class="tab-resep"
+              id="tabResep"
+              role="tablist"
+              aria-label="Resep per suhu"
+            >
+              <button
+                type="button"
+                class="tab-resep-btn panas aktif"
+                id="tabDasar"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panelDasar"
+              >
+                <i class="fa-solid fa-fire"></i>
+                <span id="lblTabPanas">Resep Panas</span>
+              </button>
+              <button
+                type="button"
+                class="tab-resep-btn dingin"
+                id="tabDingin"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panelDingin"
+              >
+                <i class="fa-solid fa-snowflake"></i>
+                <span id="lblTabDingin">Resep Dingin</span>
+              </button>
+            </div>
+
+            <div id="panelDasar" class="panel-suhu panas" role="tabpanel">
+              <div class="resep-editor-kepala">
+                <h3>
+                  <i class="fa-solid fa-fire"></i> Resep Panas
+                  <span class="pil-harga" id="hargaTabPanas"></span>
+                </h3>
+                <button
+                  type="button"
+                  class="btn-garis kecil"
+                  id="btnTambahBaris"
+                >
+                  <i class="fa-solid fa-plus"></i> Tambah bahan
+                </button>
+              </div>
+              <p class="bantuan">
+                Takaran untuk 1 porsi Panas, dalam satuan dasar bahan (gram, ml,
+                atau pcs).
+              </p>
+              <div id="barisResep"></div>
+              <p class="galat" id="galatResep" hidden></p>
+            </div>
+
+            <div
+              id="panelDingin"
+              class="panel-suhu dingin"
+              role="tabpanel"
+              hidden
+            >
+              <div class="resep-editor-kepala">
+                <h3>
+                  <i class="fa-solid fa-snowflake"></i> Resep Dingin
+                  <span class="pil-harga" id="hargaTabDingin"></span>
+                </h3>
+                <div class="resep-editor-aksi">
+                  <button
+                    type="button"
+                    class="btn-garis kecil"
+                    id="btnSalinPanas"
+                  >
+                    <i class="fa-solid fa-copy"></i> Salin dari Panas
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-garis kecil"
+                    id="btnTambahDingin"
+                  >
+                    <i class="fa-solid fa-plus"></i> Tambah bahan
+                  </button>
+                </div>
+              </div>
+              <p class="bantuan" id="bantuanDingin"></p>
+              <div id="barisDingin"></div>
+              <p class="bantuan kosong-dingin" id="kosongDingin">
+                Belum ada bahan.
+              </p>
+              <p class="galat" id="galatDingin" hidden></p>
+            </div>
+          </div>
+
+          <div class="field span-2" id="barisCatatan" data-field="catatan">
+            <label for="fCatatan">Catatan perubahan resep (opsional)</label>
+            <input
+              type="text"
+              id="fCatatan"
+              maxlength="200"
+              autocomplete="off"
+              placeholder="Contoh: kopi dikurangi jadi 16 g"
+            />
+            <p class="bantuan" id="bantuanVersi"></p>
+          </div>
+
+          <div class="kotak-preview" id="preview" aria-live="polite"></div>
+        </div>
+
+        <div class="modal-kaki">
+          <button type="button" class="btn-garis" id="btnBatal">Batal</button>
+          <button type="submit" class="btn-utama" id="btnSimpan">
+            <i class="fa-solid fa-floppy-disk"></i> Simpan
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- ===== Modal detail menu ===== -->
+    <dialog class="modal lebar" id="dlgDetail" aria-labelledby="judulDetail">
+      <div class="modal-kepala">
+        <h2 id="judulDetail">Detail Menu</h2>
+        <button
+          type="button"
+          class="btn-ikon"
+          id="btnTutupDetail"
+          aria-label="Tutup"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-isi" id="isiDetail"></div>
+    </dialog>
+
+    <!-- ===== Modal konfirmasi ===== -->
+    <dialog
+      class="modal kecil"
+      id="dlgKonfirmasi"
+      aria-labelledby="judulKonfirmasi"
+    >
+      <form method="dialog" id="formKonfirmasi">
+        <div class="modal-kepala"><h2 id="judulKonfirmasi"></h2></div>
+        <div class="modal-isi">
+          <p class="modal-pesan" id="pesanKonfirmasi"></p>
+        </div>
+        <div class="modal-kaki">
+          <button type="button" class="btn-garis" id="btnKonfirmasiBatal">
+            Batal
+          </button>
+          <button type="button" class="btn-utama" id="btnKonfirmasiYa">
+            Ya
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="../js/resep-menu.js"></script>
+  </body>
+</html>

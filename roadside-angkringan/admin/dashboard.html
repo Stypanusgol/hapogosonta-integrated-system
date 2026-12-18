@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <title>Roadside — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Allura&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Space+Grotesk:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/push-notif.css" />
+    <link rel="stylesheet" href="css/pesanan-detail.css" />
+    <!-- ==== PWA: Manifest, Icon & Meta (jangan dihapus) ==== -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#170f0a" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/icons/favicon-16x16.png"
+    />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Roadside" />
+    <link rel="stylesheet" href="/css/pwa-install.css" />
+    <!-- ==== Tema Gelap/Terang (jangan dihapus) ==== -->
+    <link rel="stylesheet" href="/css/tema-terang.css" />
+    <script src="/js/tema.js"></script>
+  </head>
+  <body>
+    <div class="layout-admin">
+      <!-- ============================================================
+           SIDEBAR (drawer di mobile, tetap terbuka di desktop)
+      ============================================================ -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <img src="/assets/img/logo-roadside.png" alt="Roadside" />
+          <span>Roadside Admin</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-item aktif">
+            <i class="fa-solid fa-chart-line"></i> Dashboard
+          </a>
+          <a href="menu-admin.html" class="nav-item">
+            <i class="fa-solid fa-mug-saucer"></i> Kelola Menu
+          </a>
+          <a href="pesanan.html" class="nav-item">
+            <i class="fa-solid fa-receipt"></i> Pesanan Masuk
+          </a>
+          <a href="riwayat.html" class="nav-item">
+            <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Transaksi
+          </a>
+          <a href="pengunjung.html" class="nav-item">
+            <i class="fa-solid fa-users"></i> Data Pengunjung
+          </a>
+          <a href="akun.html" class="nav-item">
+            <i class="fa-solid fa-user-gear"></i> Akun Saya
+          </a>
+        </nav>
+
+        <button class="btn-logout" id="btnLogout">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </aside>
+
+      <div class="overlay-sidebar" id="overlaySidebar"></div>
+
+      <!-- ============================================================
+           KONTEN UTAMA
+      ============================================================ -->
+      <main class="konten-admin">
+        <header class="topbar-admin">
+          <button class="btn-burger" id="btnBurger" aria-label="Buka menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="topbar-judul">
+            <h1>Dashboard</h1>
+            <p id="tanggalHariIni">—</p>
+          </div>
+          <a class="btn-kasir-topbar" href="kasir/index.html">
+            <i class="fa-solid fa-cash-register"></i> <span>Kasir</span>
+          </a>
+          <button
+            class="btn-notif-lonceng"
+            id="btnNotifLonceng"
+            type="button"
+            aria-label="Notifikasi pesanan"
+          >
+            <i class="fa-solid fa-bell"></i>
+            <span class="badge-notif-lonceng" id="badgeNotifLonceng" hidden
+              >0</span
+            >
+          </button>
+          <span class="live-badge" id="liveBadge">
+            <span class="live-dot"></span> Live
+          </span>
+        </header>
+
+        <!-- ============== 1. PENDAPATAN HARI INI (paling dominan) ============== -->
+        <section class="grid-kpi">
+          <div class="kartu-kpi kartu-kpi-utama kartu-kpi-pendapatan">
+            <div class="pendapatan-atas">
+              <div class="pendapatan-label-grup">
+                <div class="pendapatan-ikon-bulat">
+                  <i class="fa-solid fa-arrow-trend-up"></i>
+                </div>
+                <span class="kpi-label-pill" id="labelPendapatan"
+                  >Pendapatan Hari Ini</span
+                >
+              </div>
+              <div class="dropdown-periode-wrap">
+                <select class="dropdown-periode" id="filterPendapatan">
+                  <option value="hari">Hari Ini</option>
+                  <option value="minggu">7 Hari Terakhir</option>
+                  <option value="bulan">Bulan Ini</option>
+                </select>
+                <i class="fa-solid fa-chevron-down dropdown-periode-panah"></i>
+              </div>
+            </div>
+
+            <p class="kpi-angka-besar">
+              <span id="kpiPendapatanGabungan">Rp 0</span>
+              <button
+                type="button"
+                class="btn-toggle-nominal"
+                id="btnToggleNominal"
+                aria-label="Sembunyikan/tampilkan nominal"
+                title="Sembunyikan/tampilkan nominal"
+              >
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </p>
+
+            <div class="kpi-delta-baris" id="kpiDeltaGabungan">
+              <span class="kpi-delta-pill" id="kpiDeltaPersen">— 0%</span>
+              <span class="kpi-delta-teks" id="kpiDeltaVs">vs kemarin</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============== 2. PESANAN TERBARU (kedua paling dominan) ============== -->
+        <section class="kartu-panel kartu-panel-pesanan">
+          <div class="panel-head">
+            <h2>Pesanan Terbaru</h2>
+            <select class="dropdown-periode" id="filterPesananTerbaru">
+              <option value="hari" selected>Hari Ini</option>
+              <option value="kemarin">Kemarin</option>
+              <option value="minggu">7 Hari Terakhir</option>
+            </select>
+          </div>
+          <p class="ringkasan-pesanan-terbaru" id="ringkasanPesananTerbaru">
+            Memuat data...
+          </p>
+          <div class="daftar-pesanan" id="daftarPesananTerbaru">
+            <p class="panel-status" id="statusPesanan">Memuat data...</p>
+          </div>
+        </section>
+
+        <!-- ============== 3. STATISTIK (Transaksi, Cup, Pengunjung) ============== -->
+        <section class="grid-kpi">
+          <div class="kartu-kpi kartu-kpi-kecil">
+            <div class="kpi-kecil-atas">
+              <div class="kpi-kecil-ikon kpi-kecil-ikon-ungu">
+                <i class="fa-solid fa-receipt"></i>
+              </div>
+              <div class="kpi-kecil-judul">
+                <span class="kpi-kecil-label">Transaksi</span>
+                <span class="kpi-kecil-sub">Hari Ini</span>
+              </div>
+              <span class="kpi-kecil-titik">
+                <i class="fa-solid fa-ellipsis"></i>
+              </span>
+            </div>
+            <div class="kpi-kecil-garis"></div>
+            <p class="kpi-angka-kecil">
+              <span id="kpiTransaksiHari">0</span>
+              <span class="kpi-satuan">transaksi</span>
+            </p>
+          </div>
+
+          <div class="kartu-kpi kartu-kpi-kecil">
+            <div class="kpi-kecil-atas">
+              <div class="kpi-kecil-ikon kpi-kecil-ikon-hijau">
+                <i class="fa-solid fa-mug-hot"></i>
+              </div>
+              <div class="kpi-kecil-judul">
+                <span class="kpi-kecil-label">Cup Terjual</span>
+                <span class="kpi-kecil-sub">Hari Ini</span>
+              </div>
+              <span class="kpi-kecil-titik">
+                <i class="fa-solid fa-ellipsis"></i>
+              </span>
+            </div>
+            <div class="kpi-kecil-garis"></div>
+            <p class="kpi-angka-kecil">
+              <span id="kpiCupHari">0</span>
+              <span class="kpi-satuan">cup</span>
+            </p>
+          </div>
+
+          <div class="kartu-kpi kartu-kpi-kecil">
+            <div class="kpi-kecil-atas">
+              <div class="kpi-kecil-ikon kpi-kecil-ikon-biru">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <div class="kpi-kecil-judul">
+                <span class="kpi-kecil-label">Total</span>
+                <span class="kpi-kecil-sub">Pengunjung</span>
+              </div>
+              <span class="kpi-kecil-titik">
+                <i class="fa-solid fa-ellipsis"></i>
+              </span>
+            </div>
+            <div class="kpi-kecil-garis"></div>
+            <p class="kpi-angka-kecil">
+              <span id="kpiTotalPengunjung">0</span>
+              <span class="kpi-satuan">orang</span>
+            </p>
+          </div>
+        </section>
+
+        <!-- ============== 4. TREN PENDAPATAN ============== -->
+        <section class="kartu-panel">
+          <div class="panel-head">
+            <h2>Tren Pendapatan 7 Hari Terakhir</h2>
+          </div>
+          <p class="info-hari-ramai" id="hariTersibukInfo">Memuat data...</p>
+          <div class="chart-tren" id="chartTren">
+            <p class="panel-status" id="statusChart">Memuat data...</p>
+          </div>
+        </section>
+
+        <!-- ============== 5. MENU TERLARIS + METODE PEMBAYARAN ============== -->
+        <div class="grid-2-kolom">
+          <section class="kartu-panel">
+            <div class="panel-head">
+              <h2>Menu Terlaris</h2>
+              <span class="panel-sub">Bulan ini</span>
+            </div>
+            <div class="daftar-terlaris" id="daftarTerlaris">
+              <p class="panel-status" id="statusTerlaris">Memuat data...</p>
+            </div>
+          </section>
+
+          <section class="kartu-panel">
+            <div class="panel-head">
+              <h2>Metode Pembayaran</h2>
+              <span class="panel-sub">Bulan ini</span>
+            </div>
+            <div class="metode-bayar-wrap" id="metodeBayarWrap">
+              <div class="donut-metode" id="donutMetode">
+                <div class="donut-tengah">
+                  <span class="donut-total" id="donutTotalTransaksi">0</span>
+                  <span class="donut-label">Transaksi</span>
+                </div>
+              </div>
+              <div class="legenda-metode" id="legendaMetode">
+                <p class="panel-status" id="statusMetode">Memuat data...</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- ============================================================
+         KONFIRMASI HAPUS PESANAN
+         Sama persis kayak yang di pesanan.html — klik "Ya, Hapus"
+         akan beneran hapus dokumennya dari Firestore (permanen),
+         bukan cuma disembunyikan, jadi Pendapatan Hari Ini otomatis
+         kebaruin.
+    ============================================================ -->
+    <div class="modal-overlay" id="modalHapusOverlay">
+      <div class="modal-konfirmasi">
+        <i class="fa-solid fa-triangle-exclamation ikon-hapus"></i>
+        <p class="konfirmasi-judul">Yakin mau hapus pesanan ini?</p>
+        <p class="konfirmasi-sub" id="konfirmasiNomorHapus">
+          Pesanan akan dihapus permanen dari sistem & nggak bisa dikembalikan.
+        </p>
+        <div class="konfirmasi-tombol">
+          <button type="button" class="btn-batal" id="btnBatalHapus">
+            Tidak
+          </button>
+          <button
+            type="button"
+            class="btn-konfirmasi-hapus"
+            id="btnKonfirmasiHapus"
+          >
+            Ya, Hapus
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL DETAIL PESANAN (dipakai bareng dashboard & pesanan.html)
+    ============================================================ -->
+    <div class="modal-overlay" id="modalDetailOverlay">
+      <div class="modal-detail-pesanan">
+        <button
+          type="button"
+          class="btn-tutup-detail"
+          id="btnTutupDetailPesanan"
+          aria-label="Tutup"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div id="modalDetailIsi">
+          <p class="panel-status">Memuat detail pesanan...</p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/badge-pesanan.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+    <script type="module" src="js/akun-nav.js"></script>
+    <!-- ==== PWA: registrasi Service Worker + tombol & popup Install ==== -->
+    <script type="module">
+      import { initPwaInstall } from "/js/pwa-install.js";
+      initPwaInstall();
+    </script>
+  </body>
+</html>

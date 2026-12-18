@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pembelian (Stock In)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/font/fonts.css" />
+    <link rel="stylesheet" href="../css/app.css" />
+    <link rel="stylesheet" href="../css/komponen.css" />
+    <link rel="stylesheet" href="../css/bahan-baku.css" />
+    <link rel="stylesheet" href="../css/stock-in.css" />
+    <meta name="theme-color" content="#1b4332" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="256x256"
+      href="../assets/img/tab-icon.png"
+    />
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SmartStock" />
+    <script src="../js/core/pwa.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar"></aside>
+
+      <div class="main">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="konten-halaman">
+          <!-- ===== Judul halaman ===== -->
+          <section class="halaman-kepala">
+            <div>
+              <h1>Pembelian (Stock In)</h1>
+              <p>
+                Catat bahan baku yang dibeli. Pilih bahan yang sudah terdaftar
+                di Bahan Baku, isi jumlahnya, dan stok bahan otomatis bertambah.
+              </p>
+            </div>
+            <button type="button" class="btn-utama" id="btnTambah">
+              <i class="fa-solid fa-plus"></i> Catat Pembelian
+            </button>
+          </section>
+
+          <!-- ===== Ringkasan ===== -->
+          <section
+            class="grid-ringkas"
+            id="ringkasan"
+            aria-label="Ringkasan pembelian"
+          ></section>
+          <p class="catatan-ringkasan" id="catatanRingkasan" hidden>
+            <i class="fa-solid fa-circle-info"></i> Sebagian pembelian bulan ini
+            tidak diisi total harganya, jadi tidak ikut dihitung di "Belanja
+            bulan ini".
+          </p>
+
+          <!-- ===== Bahan perlu dibeli ===== -->
+          <section
+            class="kartu-dash panel-perlu-beli"
+            id="panelPerluBeli"
+            hidden
+          >
+            <h2>
+              <i class="fa-solid fa-triangle-exclamation"></i> Bahan yang perlu
+              dibeli
+            </h2>
+            <p>
+              Stoknya sudah sama dengan atau di bawah batas minimum. Klik salah
+              satu untuk langsung mencatat pembeliannya.
+            </p>
+            <div class="chip-beli-daftar" id="chipPerluBeli"></div>
+          </section>
+
+          <!-- ===== Riwayat ===== -->
+          <section class="kartu-dash">
+            <div class="toolbar">
+              <label class="cari-lokal">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                  type="search"
+                  id="inputCari"
+                  placeholder="Cari bahan, supplier, atau catatan..."
+                  autocomplete="off"
+                />
+              </label>
+              <select
+                class="pilih"
+                id="filterBahan"
+                aria-label="Filter bahan"
+              ></select>
+              <select class="pilih" id="filterPeriode" aria-label="Periode">
+                <option value="bulan">Bulan ini</option>
+                <option value="7">7 hari terakhir</option>
+                <option value="30">30 hari terakhir</option>
+                <option value="semua">Semua yang dimuat</option>
+              </select>
+            </div>
+
+            <div id="areaDaftar" aria-live="polite"></div>
+            <p class="info-jumlah" id="infoJumlah"></p>
+            <div class="muat-lagi">
+              <button type="button" class="btn-garis" id="btnMuatLagi" hidden>
+                <i class="fa-solid fa-clock-rotate-left"></i> Muat pembelian
+                lebih lama
+              </button>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ===== Modal catat pembelian ===== -->
+    <dialog class="modal lebar" id="dlgBeli" aria-labelledby="judulBeli">
+      <form id="formBeli" novalidate>
+        <div class="modal-kepala">
+          <h2 id="judulBeli">Catat Pembelian</h2>
+          <button
+            type="button"
+            class="btn-ikon"
+            id="btnTutupForm"
+            aria-label="Tutup"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="modal-isi">
+          <div class="form-grid">
+            <div class="field" data-field="tanggal">
+              <label for="fTanggal">Tanggal pembelian <b>*</b></label>
+              <input type="date" id="fTanggal" />
+              <p class="galat" hidden></p>
+            </div>
+
+            <div class="field" data-field="supplier">
+              <label for="fSupplier">Toko / supplier (opsional)</label>
+              <input
+                type="text"
+                id="fSupplier"
+                maxlength="80"
+                autocomplete="off"
+                placeholder="Contoh: Toko Kopi Jaya"
+              />
+              <p class="galat" hidden></p>
+            </div>
+          </div>
+
+          <!-- Daftar bahan yang dibeli -->
+          <div class="beli-editor">
+            <div class="beli-editor-kepala">
+              <h3>Bahan yang dibeli</h3>
+              <button type="button" class="btn-garis kecil" id="btnTambahBaris">
+                <i class="fa-solid fa-plus"></i> Tambah bahan
+              </button>
+            </div>
+            <p class="bantuan">
+              Pilih bahan, isi jumlah beserta satuannya (misalnya 500 g atau 5
+              kg). Total harga boleh dikosongkan.
+            </p>
+            <div id="barisBeli"></div>
+            <p class="galat" id="galatBaris" hidden></p>
+          </div>
+
+          <div
+            class="field span-2"
+            data-field="catatan"
+            style="margin-top: 14px"
+          >
+            <label for="fCatatan">Catatan (opsional)</label>
+            <input
+              type="text"
+              id="fCatatan"
+              maxlength="200"
+              autocomplete="off"
+              placeholder="Contoh: belanja mingguan"
+            />
+            <p class="galat" hidden></p>
+          </div>
+
+          <label class="cek cek-harga" id="barisHarga" hidden>
+            <input type="checkbox" id="cekHarga" />
+            <span>
+              Perbarui harga bahan di Bahan Baku sesuai harga pembelian ini
+              <small
+                >Hanya untuk bahan yang total harganya diisi. Harga baru akan
+                dipakai untuk menghitung HPP resep.</small
+              >
+            </span>
+          </label>
+
+          <div class="kotak-preview" id="preview" aria-live="polite"></div>
+        </div>
+
+        <div class="modal-kaki">
+          <button type="button" class="btn-garis" id="btnBatalForm">
+            Batal
+          </button>
+          <button type="submit" class="btn-utama" id="btnSimpan">
+            <i class="fa-solid fa-floppy-disk"></i> Simpan Pembelian
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- ===== Modal batalkan pembelian (owner) ===== -->
+    <dialog class="modal kecil" id="dlgBatal" aria-labelledby="judulBatal">
+      <div class="modal-kepala">
+        <h2 id="judulBatal">Batalkan pembelian?</h2>
+      </div>
+      <div class="modal-isi">
+        <p class="modal-pesan" id="teksBatal"></p>
+        <div class="field" style="margin-top: 12px">
+          <label for="fAlasan">Alasan (opsional)</label>
+          <input
+            type="text"
+            id="fAlasan"
+            maxlength="120"
+            autocomplete="off"
+            placeholder="Contoh: salah input jumlah"
+          />
+        </div>
+        <p class="galat-umum" id="galatBatal" hidden></p>
+      </div>
+      <div class="modal-kaki">
+        <button type="button" class="btn-garis" id="btnBatalTutup">
+          Kembali
+        </button>
+        <button type="button" class="btn-bahaya" id="btnBatalYa">
+          <i class="fa-solid fa-rotate-left"></i> Batalkan Pembelian
+        </button>
+      </div>
+    </dialog>
+
+    <script type="module" src="../js/stock-in.js"></script>
+  </body>
+</html>

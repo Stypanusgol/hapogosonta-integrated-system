@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Generator Kode Akses Developer</title>
+    <style>
+      :root {
+        --bg: #0f1115;
+        --panel: #171a21;
+        --border: #262b35;
+        --text: #e7e9ee;
+        --muted: #8b93a3;
+        --accent: #4f8cff;
+        --ok: #3ddc84;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .card {
+        width: 100%;
+        max-width: 520px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 28px;
+      }
+      h1 {
+        font-size: 18px;
+        margin: 0 0 4px;
+      }
+      p.sub {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 0 0 22px;
+        line-height: 1.5;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 10px 12px;
+        background: #0f1115;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text);
+        font-size: 14px;
+        font-family: monospace;
+      }
+      input[type="text"]:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+      button {
+        margin-top: 16px;
+        width: 100%;
+        padding: 11px;
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover {
+        filter: brightness(1.08);
+      }
+      .hasil {
+        margin-top: 22px;
+        display: none;
+      }
+      .field {
+        margin-bottom: 14px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        background: #0f1115;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 12px;
+      }
+      .row code {
+        flex: 1;
+        font-size: 12px;
+        word-break: break-all;
+        color: var(--ok);
+      }
+      .row button {
+        margin: 0;
+        width: auto;
+        padding: 6px 10px;
+        font-size: 12px;
+        background: #262b35;
+      }
+      .catatan {
+        margin-top: 18px;
+        padding: 12px;
+        background: #1c1408;
+        border: 1px solid #3a2a0d;
+        border-radius: 8px;
+        font-size: 12px;
+        color: #e0b45c;
+        line-height: 1.5;
+      }
+      .statusLogin {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 12px 0 0;
+        line-height: 1.5;
+      }
+      .statusLogin.error {
+        color: #ff6b6b;
+      }
+      .statusLogin.ok {
+        color: var(--ok);
+      }
+      #btnLoginGoogle {
+        background: #262b35;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Generator Kode Akses Developer</h1>
+      <p class="sub">
+        Salt & hash dibuat lokal di browser ini. Setelah kamu login dengan akun
+        Google developer, hasilnya otomatis disimpan ke Firestore project-master
+        (<code>config/developerAccessCode</code>) — tidak perlu copy-paste
+        manual lagi.
+      </p>
+
+      <div id="gerbangLogin">
+        <button id="btnLoginGoogle">Masuk dengan Google</button>
+        <p class="statusLogin" id="statusLogin"></p>
+      </div>
+
+      <div id="formGenerator" style="display: none">
+        <p class="statusLogin" id="infoAkun"></p>
+        <label for="kode">Kode akses developer (rahasia)</label>
+        <input
+          type="text"
+          id="kode"
+          placeholder="Contoh: P0J-001-ANG-205"
+          autocomplete="off"
+        />
+
+        <button id="btnGenerate">Generate & simpan ke Firestore</button>
+
+        <div class="hasil" id="hasil">
+          <div class="field">
+            <label>salt</label>
+            <div class="row">
+              <code id="outSalt"></code
+              ><button data-copy="outSalt">Salin</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>codeHash</label>
+            <div class="row">
+              <code id="outHash"></code
+              ><button data-copy="outHash">Salin</button>
+            </div>
+          </div>
+          <div class="catatan" id="statusSimpan">
+            Tersimpan otomatis ke Firestore. Simpan / catat kode aslinya sendiri
+            di tempat aman (mis. password manager) — kode asli TIDAK pernah
+            disimpan di database, cuma salt & hash-nya.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { authMaster, dbMaster } from "./admin/js/firebase-config.js";
+      import {
+        GoogleAuthProvider,
+        signInWithPopup,
+        onAuthStateChanged,
+        signOut,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+      import {
+        doc,
+        setDoc,
+        serverTimestamp,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+      // Ganti / tambah email di sini kalau nanti developer lain butuh akses.
+      // Firestore rules di project-master-aa085 harus disesuaikan juga kalau
+      // daftar ini berubah (lihat firestore-master.rules).
+      const EMAIL_DIIZINKAN = "aicatpa01@gmail.com";
+
+      const gerbangLogin = document.getElementById("gerbangLogin");
+      const formGenerator = document.getElementById("formGenerator");
+      const statusLogin = document.getElementById("statusLogin");
+      const infoAkun = document.getElementById("infoAkun");
+      const btnLoginGoogle = document.getElementById("btnLoginGoogle");
+      const btnGenerate = document.getElementById("btnGenerate");
+      const inputKode = document.getElementById("kode");
+      const hasilBox = document.getElementById("hasil");
+      const statusSimpan = document.getElementById("statusSimpan");
+
+      function randomSaltHex(len) {
+        const bytes = new Uint8Array(len);
+        crypto.getRandomValues(bytes);
+        return Array.from(bytes)
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      async function sha256Hex(teks) {
+        const data = new TextEncoder().encode(teks);
+        const buf = await crypto.subtle.digest("SHA-256", data);
+        return Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      // ------------------------------------------------------------
+      // Gerbang login: cuma email yang cocok yang boleh lihat form
+      // generator. Ini lapisan UI aja — penjaga sesungguhnya tetap
+      // Firestore rules di project-master-aa085.
+      // ------------------------------------------------------------
+      btnLoginGoogle.addEventListener("click", async () => {
+        statusLogin.textContent = "Membuka popup Google...";
+        statusLogin.className = "statusLogin";
+        try {
+          const provider = new GoogleAuthProvider();
+          await signInWithPopup(authMaster, provider);
+        } catch (err) {
+          console.error(err);
+          statusLogin.textContent =
+            "Gagal login: " + (err.message || err.code || "coba lagi.");
+          statusLogin.className = "statusLogin error";
+        }
+      });
+
+      onAuthStateChanged(authMaster, (user) => {
+        if (!user) {
+          gerbangLogin.style.display = "block";
+          formGenerator.style.display = "none";
+          statusLogin.textContent = "";
+          statusLogin.className = "statusLogin";
+          return;
+        }
+
+        if (user.email !== EMAIL_DIIZINKAN) {
+          gerbangLogin.style.display = "block";
+          formGenerator.style.display = "none";
+          statusLogin.textContent =
+            "Akun " +
+            user.email +
+            " tidak diizinkan menggunakan generator ini.";
+          statusLogin.className = "statusLogin error";
+          signOut(authMaster);
+          return;
+        }
+
+        gerbangLogin.style.display = "none";
+        formGenerator.style.display = "block";
+        infoAkun.textContent = "Masuk sebagai " + user.email;
+        infoAkun.className = "statusLogin ok";
+      });
+
+      btnGenerate.addEventListener("click", async () => {
+        const kode = inputKode.value.trim();
+        if (!kode) {
+          alert("Isi dulu kode aksesnya.");
+          return;
+        }
+
+        btnGenerate.disabled = true;
+        btnGenerate.textContent = "Menyimpan...";
+
+        try {
+          const salt = randomSaltHex(16);
+          const hash = await sha256Hex(salt + ":" + kode);
+
+          await setDoc(doc(dbMaster, "config", "developerAccessCode"), {
+            salt,
+            codeHash: hash,
+            isActive: true,
+            updatedAt: serverTimestamp(),
+            updatedBy: authMaster.currentUser
+              ? authMaster.currentUser.email
+              : null,
+          });
+
+          document.getElementById("outSalt").textContent = salt;
+          document.getElementById("outHash").textContent = hash;
+          hasilBox.style.display = "block";
+          statusSimpan.textContent =
+            "Tersimpan otomatis ke Firestore (config/developerAccessCode). Simpan kode aslinya sendiri di tempat aman — kode asli TIDAK disimpan di database.";
+          statusSimpan.className = "catatan";
+          inputKode.value = "";
+        } catch (err) {
+          console.error(err);
+          hasilBox.style.display = "block";
+          statusSimpan.textContent =
+            "Gagal menyimpan ke Firestore: " +
+            (err.message || err.code || "coba lagi.") +
+            " Pastikan firestore-master.rules sudah di-publish di project-master-aa085.";
+          statusSimpan.style.color = "#ff6b6b";
+        } finally {
+          btnGenerate.disabled = false;
+          btnGenerate.textContent = "Generate & simpan ke Firestore";
+        }
+      });
+
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const text = document.getElementById(btn.dataset.copy).textContent;
+          navigator.clipboard.writeText(text);
+          const asli = btn.textContent;
+          btn.textContent = "Tersalin!";
+          setTimeout(() => (btn.textContent = asli), 1200);
+        });
+      });
+    </script>
+  </body>
+</html>

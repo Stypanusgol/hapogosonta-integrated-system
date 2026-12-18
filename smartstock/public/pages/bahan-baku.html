@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bahan Baku</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/font/fonts.css" />
+    <link rel="stylesheet" href="../css/app.css" />
+    <link rel="stylesheet" href="../css/komponen.css" />
+    <link rel="stylesheet" href="../css/bahan-baku.css" />
+    <meta name="theme-color" content="#1b4332" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="256x256"
+      href="../assets/img/tab-icon.png"
+    />
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SmartStock" />
+    <script src="../js/core/pwa.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar"></aside>
+
+      <div class="main">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="konten-halaman">
+          <!-- ===== Judul halaman ===== -->
+          <section class="halaman-kepala">
+            <div>
+              <h1>Bahan Baku</h1>
+              <p>
+                Kelola master data bahan: nama, kategori, stok, dan harga. Stok
+                dan harga disimpan dalam satuan dasar (gram, ml, atau pcs) agar
+                perhitungan resep akurat.
+              </p>
+              <span class="chip-mode" id="chipMode" hidden>
+                <i class="fa-solid fa-eye"></i> Mode lihat saja (staff)
+              </span>
+            </div>
+            <button type="button" class="btn-utama" id="btnTambah" hidden>
+              <i class="fa-solid fa-plus"></i> Tambah Bahan
+            </button>
+          </section>
+
+          <!-- ===== Ringkasan ===== -->
+          <section
+            class="grid-ringkas"
+            id="ringkasan"
+            aria-label="Ringkasan bahan"
+          ></section>
+
+          <!-- ===== Komposisi stok ===== -->
+          <section class="grid-wawasan" id="panelWawasan" hidden>
+            <article class="kartu-dash">
+              <div class="kartu-kepala">
+                <h3>Komposisi Stok Bahan Baku</h3>
+              </div>
+              <div id="isiKomposisi"></div>
+              <p class="penjelasan">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span
+                  ><strong>Cara membaca:</strong> bagian yang besar adalah
+                  kelompok bahan yang paling banyak "menyimpan uang" di gudang.
+                  Dihitung dari stok × harga semua bahan aktif.</span
+                >
+              </p>
+            </article>
+          </section>
+
+          <!-- ===== Daftar ===== -->
+          <section class="kartu-dash">
+            <div class="toolbar">
+              <label class="cari-lokal">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                  type="search"
+                  id="inputCari"
+                  placeholder="Cari nama atau kategori bahan..."
+                  autocomplete="off"
+                />
+              </label>
+              <select
+                class="pilih"
+                id="filterKategori"
+                aria-label="Filter kategori"
+              ></select>
+              <select
+                class="pilih"
+                id="filterStatus"
+                aria-label="Filter status stok"
+              >
+                <option value="">Semua status</option>
+                <option value="aman">Aman</option>
+                <option value="menipis">Menipis</option>
+                <option value="habis">Habis</option>
+              </select>
+              <select class="pilih" id="urutan" aria-label="Urutkan">
+                <option value="nama">Nama A–Z</option>
+                <option value="stok">Stok paling rendah</option>
+                <option value="nilai">Nilai persediaan tertinggi</option>
+              </select>
+              <label class="cek">
+                <input type="checkbox" id="cekNonaktif" /> Tampilkan nonaktif
+              </label>
+            </div>
+
+            <div id="areaDaftar" aria-live="polite"></div>
+            <p class="info-jumlah" id="infoJumlah"></p>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ===== Modal tambah / edit ===== -->
+    <dialog class="modal" id="dlgBahan" aria-labelledby="judulModal">
+      <form id="formBahan" novalidate>
+        <div class="modal-kepala">
+          <h2 id="judulModal">Tambah Bahan Baku</h2>
+          <button
+            type="button"
+            class="btn-ikon"
+            id="btnTutupModal"
+            aria-label="Tutup"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="modal-isi">
+          <div class="form-grid">
+            <div class="field span-2" data-field="nama">
+              <label for="fNama">Nama bahan <b>*</b></label>
+              <input
+                type="text"
+                id="fNama"
+                maxlength="80"
+                autocomplete="off"
+                placeholder="Contoh: Biji Kopi Arabika"
+              />
+              <p class="galat" hidden></p>
+            </div>
+
+            <div class="field" data-field="kategori">
+              <label for="fKategori">Kategori <b>*</b></label>
+              <select id="fKategori"></select>
+              <input
+                type="text"
+                id="fKategoriBaru"
+                maxlength="30"
+                placeholder="Nama kategori baru"
+                hidden
+              />
+              <p class="galat" hidden></p>
+            </div>
+
+            <div class="field" data-field="satuan">
+              <label for="fSatuan">Satuan dasar <b>*</b></label>
+              <select id="fSatuan">
+                <option value="g">Gram (g)</option>
+                <option value="ml">Mililiter (ml)</option>
+                <option value="pcs">Buah (pcs)</option>
+              </select>
+              <p class="bantuan" id="bantuanSatuan">
+                Tidak bisa diubah setelah bahan dibuat.
+              </p>
+            </div>
+
+            <div class="field span-2" data-field="satuanInput">
+              <label for="fSatuanInput">Isi angka dalam satuan</label>
+              <select id="fSatuanInput"></select>
+              <p class="bantuan">
+                Hanya untuk memudahkan pengisian. Data tetap disimpan dalam
+                satuan dasar.
+              </p>
+            </div>
+
+            <div class="field" data-field="stok">
+              <label for="fStok" id="labelStok">Stok awal</label>
+              <div class="input-grup">
+                <input
+                  type="number"
+                  id="fStok"
+                  min="0"
+                  step="any"
+                  inputmode="decimal"
+                  placeholder="0"
+                />
+                <span class="akhiran" data-akhiran>kg</span>
+              </div>
+              <p class="bantuan" id="bantuanStok"></p>
+              <p class="galat" hidden></p>
+            </div>
+
+            <div class="field" data-field="min">
+              <label for="fMin">Stok minimum</label>
+              <div class="input-grup">
+                <input
+                  type="number"
+                  id="fMin"
+                  min="0"
+                  step="any"
+                  inputmode="decimal"
+                  placeholder="0"
+                />
+                <span class="akhiran" data-akhiran>kg</span>
+              </div>
+              <p class="bantuan">Di bawah angka ini status jadi "Menipis".</p>
+              <p class="galat" hidden></p>
+            </div>
+
+            <div class="field span-2" data-field="harga">
+              <label for="fHarga">Harga <b>*</b></label>
+              <div class="input-grup">
+                <span class="awalan">Rp</span>
+                <input
+                  type="number"
+                  id="fHarga"
+                  min="0"
+                  step="any"
+                  inputmode="decimal"
+                  placeholder="0"
+                />
+                <span class="akhiran" data-akhiran-harga>per kg</span>
+              </div>
+              <p class="galat" hidden></p>
+            </div>
+
+            <div class="field span-2" id="barisAktif" hidden>
+              <label class="saklar">
+                <input type="checkbox" id="fAktif" checked />
+                Bahan aktif (nonaktif = disembunyikan dari daftar, riwayat tetap
+                aman)
+              </label>
+            </div>
+          </div>
+
+          <div class="kotak-preview" id="preview" aria-live="polite"></div>
+        </div>
+
+        <div class="modal-kaki">
+          <button type="button" class="btn-garis" id="btnBatal">Batal</button>
+          <button type="submit" class="btn-utama" id="btnSimpan">
+            <i class="fa-solid fa-floppy-disk"></i> Simpan
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- ===== Modal konfirmasi ===== -->
+    <dialog
+      class="modal kecil"
+      id="dlgKonfirmasi"
+      aria-labelledby="judulKonfirmasi"
+    >
+      <form method="dialog" id="formKonfirmasi">
+        <div class="modal-kepala"><h2 id="judulKonfirmasi"></h2></div>
+        <div class="modal-isi">
+          <p class="modal-pesan" id="pesanKonfirmasi"></p>
+        </div>
+        <div class="modal-kaki">
+          <button type="button" class="btn-garis" id="btnKonfirmasiBatal">
+            Batal
+          </button>
+          <button type="button" class="btn-utama" id="btnKonfirmasiYa">
+            Ya
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="../js/bahan-baku.js"></script>
+  </body>
+</html>

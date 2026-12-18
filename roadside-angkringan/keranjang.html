@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>Roadside — Pesanan Saya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/keranjang.css" />
+    <link rel="stylesheet" href="css/status-pesanan.css" />
+    <!-- ==== PWA: Manifest, Icon & Meta (jangan dihapus) ==== -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#170f0a" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/icons/favicon-16x16.png"
+    />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Roadside" />
+    <!-- ==== Tema Gelap/Terang (jangan dihapus) ==== -->
+    <link rel="stylesheet" href="/css/tema-terang.css" />
+    <script src="/js/tema.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <!-- Header: tombol kembali + judul + badge jumlah pesanan -->
+      <header class="topbar">
+        <button class="btn-back" id="btnBack" aria-label="Kembali ke menu">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <div class="topbar-judul">
+          <span>Pesanan Saya</span>
+          <span class="topbar-badge" id="topbarBadge">0</span>
+        </div>
+        <div class="topbar-side"></div>
+      </header>
+
+      <!-- List item keranjang, dirender lewat JS -->
+      <section class="keranjang-list" id="keranjangList"></section>
+
+      <!-- Kondisi keranjang kosong -->
+      <div class="keranjang-kosong" id="keranjangKosong">
+        <div class="keranjang-kosong-icon">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+        <p class="keranjang-kosong-judul">Keranjangmu masih kosong</p>
+        <p class="keranjang-kosong-sub">
+          Yuk pilih menu favoritmu dulu di halaman menu ☕
+        </p>
+        <button type="button" class="btn-ke-menu" id="btnKeMenu">
+          Lihat Menu <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Ringkasan pembayaran (sticky bottom) -->
+    <footer class="keranjang-footer" id="keranjangFooter">
+      <label class="pilih-semua-row">
+        <input type="checkbox" id="checkSemua" class="pilih-semua-input" />
+        <span class="kotak-cek">
+          <i class="fa-solid fa-check"></i>
+        </span>
+        <span class="pilih-semua-label">
+          Pilih Semua <span id="jumlahDipilih">(0)</span>
+        </span>
+      </label>
+
+      <div class="ringkasan-subtotal-row">
+        <span>Subtotal</span>
+        <span id="subtotalNilai">Rp 0</span>
+      </div>
+
+      <div class="ringkasan-total-row">
+        <div class="total-info">
+          <span class="total-label">Total</span>
+          <span class="total-nilai" id="totalNilai">Rp 0</span>
+        </div>
+        <button
+          type="button"
+          class="btn-pesan-sekarang-keranjang"
+          id="btnPesanSekarang"
+        >
+          <i class="fa-solid fa-bolt"></i> Pesan Sekarang
+        </button>
+      </div>
+    </footer>
+
+    <script type="module" src="js/keranjang.js"></script>
+    <script type="module" src="js/status-pesanan.js"></script>
+    <!-- ==== PWA: registrasi Service Worker (app shell cache) ==== -->
+    <script type="module">
+      import { registerServiceWorker } from "/js/pwa-install.js";
+      registerServiceWorker();
+    </script>
+  </body>
+</html>

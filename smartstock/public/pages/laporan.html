@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Laporan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/font/fonts.css" />
+    <link rel="stylesheet" href="../css/app.css" />
+    <link rel="stylesheet" href="../css/komponen.css" />
+    <link rel="stylesheet" href="../css/bahan-baku.css" />
+    <link rel="stylesheet" href="../css/laporan.css" />
+    <meta name="theme-color" content="#1b4332" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="256x256"
+      href="../assets/img/tab-icon.png"
+    />
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SmartStock" />
+    <script src="../js/core/pwa.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar"></aside>
+
+      <div class="main">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="konten-halaman">
+          <!-- ===== Judul ===== -->
+          <section class="halaman-kepala">
+            <div>
+              <h1>Laporan</h1>
+              <p>
+                Buat laporan dari data operasional yang sudah tercatat, lihat
+                pratinjaunya, lalu unduh sebagai PDF.
+              </p>
+            </div>
+          </section>
+
+          <!-- Khusus owner -->
+          <section id="bukanOwner" class="kartu-dash pesan-laporan" hidden>
+            <i class="fa-solid fa-lock"></i>
+            <div>
+              <strong>Laporan hanya untuk owner.</strong>
+              <p>
+                Laporan memuat harga, biaya, dan nilai persediaan. Minta owner
+                untuk membuat dan mengunduhnya.
+              </p>
+            </div>
+          </section>
+
+          <div id="isiLaporan" hidden>
+            <!-- ===== Langkah 1 ===== -->
+            <section class="kartu-dash langkah-laporan">
+              <header class="langkah-kepala">
+                <span class="no-langkah">1</span>
+                <h2>Pilih jenis laporan</h2>
+              </header>
+              <div class="grid-jenis" id="gridJenis"></div>
+            </section>
+
+            <!-- ===== Langkah 2 ===== -->
+            <section class="kartu-dash langkah-laporan">
+              <header class="langkah-kepala">
+                <span class="no-langkah">2</span>
+                <h2>Atur periode</h2>
+              </header>
+              <div class="alat-periode" id="alatPeriode">
+                <label class="isian-laporan">
+                  <span>Periode</span>
+                  <select class="pilih" id="selPeriode"></select>
+                </label>
+                <label class="isian-laporan" id="boxDari" hidden>
+                  <span>Dari tanggal</span>
+                  <input type="date" class="pilih" id="tglDari" />
+                </label>
+                <label class="isian-laporan" id="boxSampai" hidden>
+                  <span>Sampai tanggal</span>
+                  <input type="date" class="pilih" id="tglSampai" />
+                </label>
+              </div>
+              <p class="info-periode" id="infoPeriode"></p>
+            </section>
+
+            <!-- ===== Langkah 3 ===== -->
+            <section class="kartu-dash langkah-laporan">
+              <header class="langkah-kepala">
+                <span class="no-langkah">3</span>
+                <h2>Lihat pratinjau, lalu unduh</h2>
+              </header>
+              <div class="aksi-unduh">
+                <button type="button" class="btn-utama" id="btnUnduh" disabled>
+                  <i class="fa-solid fa-file-pdf"></i>
+                  <span id="teksUnduh">Unduh PDF</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn-garis"
+                  id="btnUnduhSemua"
+                  disabled
+                >
+                  <i class="fa-solid fa-layer-group"></i> Unduh semua laporan (1
+                  PDF)
+                </button>
+                <p class="info-unduh" id="infoUnduh"></p>
+              </div>
+            </section>
+
+            <!-- ===== Pratinjau ===== -->
+            <section
+              class="kartu-dash pratinjau"
+              id="pratinjau"
+              aria-live="polite"
+            >
+              <div class="status-muat">
+                <i class="fa-solid fa-spinner fa-spin"></i> Memuat data...
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="../js/laporan.js"></script>
+  </body>
+</html>

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <title>Roadside — Kasir</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="kasir.css" />
+    <link rel="stylesheet" href="../css/pesanan-detail.css" />
+    <!-- ==== PWA: Manifest, Icon & Meta (jangan dihapus) ==== -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#170f0a" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/icons/favicon-16x16.png"
+    />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Roadside" />
+    <!-- ==== Tema Gelap/Terang (jangan dihapus) ==== -->
+    <link rel="stylesheet" href="/css/tema-terang.css" />
+    <script src="/js/tema.js"></script>
+  </head>
+  <body>
+    <div class="layout-admin">
+      <!-- ============================================================
+           SIDEBAR
+      ============================================================ -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <img src="/assets/img/logo-roadside.png" alt="Roadside" />
+          <span>Roadside Kasir</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button
+            type="button"
+            class="nav-item aktif"
+            id="navMenuKasir"
+            data-view="menu"
+          >
+            <i class="fa-solid fa-mug-hot"></i> Menu Kasir
+          </button>
+          <a href="pesanan-aktif.html" class="nav-item" id="navPesananAktif">
+            <i class="fa-solid fa-list-check"></i> Pesanan Aktif
+            <span class="badge-jumlah-aktif" id="badgeAktifSidebar" hidden
+              >0</span
+            >
+          </a>
+          <a href="../riwayat.html" class="nav-item">
+            <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Transaksi
+          </a>
+
+          <div class="sidebar-divider"></div>
+
+          <a href="../dashboard.html" class="nav-item">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard
+          </a>
+        </nav>
+
+        <button class="btn-logout" id="btnLogout">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </aside>
+
+      <div class="overlay-sidebar" id="overlaySidebar"></div>
+
+      <!-- ============================================================
+           KONTEN UTAMA
+      ============================================================ -->
+      <main class="konten-admin">
+        <header class="topbar-admin">
+          <button class="btn-burger" id="btnBurger" aria-label="Buka menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="topbar-judul">
+            <h1 id="judulViewKasir">Kasir</h1>
+            <p>Catat pesanan pelanggan yang datang langsung ke tempat.</p>
+          </div>
+          <span class="live-badge"> <span class="live-dot"></span> Live </span>
+          <button
+            type="button"
+            class="btn-logout-topbar"
+            id="btnLogoutTopbar"
+            aria-label="Logout"
+            title="Logout"
+          >
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </header>
+
+        <!-- ============== VIEW: MENU KASIR ============== -->
+        <section class="view-kasir aktif" id="viewMenuKasir">
+          <div class="kasir-toolbar">
+            <nav class="kategori-tabs-kasir" id="kategoriTabsKasir">
+              <!-- Tab kategori dibuat otomatis dari Firestore (collection
+                   "Kategori") oleh kasir.js -->
+            </nav>
+            <div class="cari-wrap-kasir">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input
+                type="text"
+                id="inputCariKasir"
+                placeholder="Cari menu..."
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="grid-menu-kasir" id="gridMenuKasir"></div>
+          <p class="panel-status" id="statusMenuKasir">Memuat menu...</p>
+          <nav
+            class="paginasi-menu-kasir"
+            id="paginasiMenuKasir"
+            aria-label="Navigasi halaman menu"
+          ></nav>
+        </section>
+      </main>
+    </div>
+
+    <!-- ============================================================
+         BOTTOM NAV KASIR — floating nav khusus mobile/tablet (<900px).
+         Di desktop (>=900px) ini disembunyikan, sidebar di atas yang
+         tetap dipakai. Isinya sengaja sama kayak sidebar: Menu Kasir,
+         Pesanan Aktif (+badge), Riwayat, Kembali ke Dashboard.
+    ============================================================ -->
+    <nav
+      class="bottom-nav-kasir"
+      id="bottomNavKasir"
+      aria-label="Navigasi Kasir"
+    >
+      <button type="button" class="bn-item aktif" id="bnMenuKasir">
+        <span class="bn-icon-wrap"><i class="fa-solid fa-mug-hot"></i></span>
+        <span class="bn-label">Menu</span>
+      </button>
+      <a href="pesanan-aktif.html" class="bn-item" id="bnPesananAktif">
+        <span class="bn-icon-wrap">
+          <i class="fa-solid fa-list-check"></i>
+          <span class="bn-badge" id="badgeAktifBn" hidden>0</span>
+        </span>
+        <span class="bn-label">Aktif</span>
+      </a>
+      <a href="../riwayat.html" class="bn-item">
+        <span class="bn-icon-wrap"
+          ><i class="fa-solid fa-clock-rotate-left"></i
+        ></span>
+        <span class="bn-label">Riwayat</span>
+      </a>
+      <a href="../dashboard.html" class="bn-item">
+        <span class="bn-icon-wrap"><i class="fa-solid fa-arrow-left"></i></span>
+        <span class="bn-label">Dashboard</span>
+      </a>
+    </nav>
+
+    <!-- ============================================================
+         FLOATING BAR "PESANAN BERJALAN"
+    ============================================================ -->
+    <div class="bar-draft-kasir" id="barDraftKasir">
+      <div class="bdk-info">
+        <span id="barDraftJumlah">0 item</span>
+        <small id="barDraftTotal">Rp 0</small>
+      </div>
+      <button type="button" class="btn-lihat-draft" id="btnLihatDraft">
+        Lihat Pesanan
+      </button>
+    </div>
+
+    <!-- ============================================================
+         MODAL DETAIL ITEM MENU (pilih jumlah/suhu/catatan)
+    ============================================================ -->
+    <div class="modal-overlay" id="modalItemOverlay">
+      <div class="modal-sheet-kasir" role="dialog" aria-modal="true">
+        <div class="modal-sheet-kasir-head">
+          <h3 id="miNama">—</h3>
+          <button
+            type="button"
+            class="modal-close-kasir"
+            id="modalItemClose"
+            aria-label="Tutup"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <p class="mdi-harga" id="miHarga">Rp 0</p>
+
+        <p class="mdi-row-label">Suhu</p>
+        <div class="suhu-toggle-kasir" id="suhuToggleKasir">
+          <button type="button" class="btn-suhu-kasir aktif" data-suhu="Panas">
+            <i class="fa-solid fa-mug-hot"></i> Panas
+          </button>
+          <button type="button" class="btn-suhu-kasir" data-suhu="Dingin">
+            <i class="fa-solid fa-snowflake"></i> Dingin
+          </button>
+        </div>
+
+        <div class="stepper-row-kasir">
+          <p class="mdi-row-label" style="margin: 0">Jumlah</p>
+          <div class="stepper-kasir">
+            <button
+              type="button"
+              class="stepper-btn-kasir"
+              id="miKurang"
+              aria-label="Kurangi jumlah"
+            >
+              <i class="fa-solid fa-minus"></i>
+            </button>
+            <span class="stepper-value-kasir" id="miJumlah">1</span>
+            <button
+              type="button"
+              class="stepper-btn-kasir"
+              id="miTambah"
+              aria-label="Tambah jumlah"
+            >
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+        </div>
+
+        <textarea
+          id="miCatatan"
+          class="catatan-kasir-input"
+          rows="2"
+          maxlength="120"
+          placeholder="Catatan (opsional): gula sedikit, air anget, dsb."
+        ></textarea>
+
+        <div class="total-row-kasir">
+          <span>Total</span>
+          <span id="miTotal">Rp 0</span>
+        </div>
+
+        <button
+          type="button"
+          class="btn-tambah-pesanan-kasir"
+          id="btnTambahKePesanan"
+        >
+          <i class="fa-solid fa-plus"></i> Tambah ke Pesanan
+        </button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL KERANJANG / PESANAN BERJALAN
+    ============================================================ -->
+    <div class="modal-overlay" id="modalDraftOverlay">
+      <div class="modal-sheet-kasir" role="dialog" aria-modal="true">
+        <div class="modal-sheet-kasir-head">
+          <h3>Pesanan Berjalan</h3>
+          <button
+            type="button"
+            class="modal-close-kasir"
+            id="modalDraftClose"
+            aria-label="Tutup"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="draft-mode-edit-info" id="draftModeEditInfo" hidden>
+          <span>
+            <i class="fa-solid fa-pen"></i> Menambah menu ke
+            <strong id="draftModeEditNomor">—</strong>
+          </span>
+          <button
+            type="button"
+            id="btnBatalModeEdit"
+            aria-label="Batalkan, mulai pesanan baru"
+            title="Batalkan, mulai pesanan baru"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="daftar-draft-kasir" id="daftarDraftKasir"></div>
+
+        <div class="total-row-kasir">
+          <span>Total Pesanan</span>
+          <span id="draftTotalModal">Rp 0</span>
+        </div>
+
+        <button
+          type="button"
+          class="btn-buat-pesanan-aktif"
+          id="btnBuatPesananAktif"
+        >
+          <i class="fa-solid fa-receipt"></i> Buat Pesanan Aktif
+        </button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL DETAIL PESANAN — komponen bersama (sama seperti yang
+         dipakai dashboard.html / pesanan.html / riwayat.html)
+    ============================================================ -->
+    <div class="modal-overlay modal-tengah" id="modalDetailOverlay">
+      <div
+        class="modal-sheet-kasir"
+        id="modalDetailSheet"
+        role="dialog"
+        aria-modal="true"
+      >
+        <div class="modal-sheet-kasir-head">
+          <h3>Detail Pesanan</h3>
+          <button
+            type="button"
+            class="modal-close-kasir"
+            id="btnTutupDetailPesanan"
+            aria-label="Tutup"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div id="modalDetailIsi"></div>
+      </div>
+    </div>
+
+    <div class="toast-kasir" id="toastKasir"></div>
+
+    <script type="module" src="kasir.js"></script>
+    <!-- ==== PWA: registrasi Service Worker (app shell cache) ==== -->
+    <script type="module">
+      import { registerServiceWorker } from "/js/pwa-install.js";
+      registerServiceWorker();
+    </script>
+  </body>
+</html>

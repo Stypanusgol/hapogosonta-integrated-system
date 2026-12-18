@@ -1,0 +1,339 @@
+/* ===========================================================
+   Roadside — komponen bersama: modal Detail Pesanan + tombol
+   hapus (sembunyikan) kartu. Dipakai bareng di dashboard.html
+   & pesanan.html.
+   =========================================================== */
+
+/* ============== KARTU BISA DIKLIK ============== */
+.kartu-pesanan,
+.kartu-pesanan-lengkap {
+  position: relative;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.kartu-pesanan:hover,
+.kartu-pesanan-lengkap:hover {
+  border-color: var(--accent, #e8934a);
+  transform: translateY(-1px);
+}
+
+/* ============== TOMBOL HAPUS (SEMBUNYIKAN) KARTU ============== */
+.btn-hapus-kartu {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--text-faint, #6f6259);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.btn-hapus-kartu:hover {
+  background: var(--red-bg, rgba(225, 92, 79, 0.12));
+  color: var(--red, #e15c4f);
+}
+
+/* Kasih ruang biar tombol X nggak numpuk teks nomor pesanan */
+.kartu-pesanan-head,
+.kpl-head {
+  padding-right: 26px;
+}
+
+/* ============== BADGE STATUS "DIBATALKAN" ============== */
+.badge-status-pesanan.dibatalkan {
+  background: var(--red-bg, rgba(225, 92, 79, 0.12));
+  color: var(--red, #e15c4f);
+}
+
+/* ============== MODAL DETAIL PESANAN ============== */
+.modal-detail-pesanan {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--bg-card, #1b1512);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: var(--radius-lg, 20px);
+  padding: 24px 20px 20px;
+  cursor: default;
+}
+
+.btn-tutup-detail {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-card-soft, #221a16);
+  color: var(--text-dim, #b2a296);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.btn-tutup-detail:hover {
+  color: var(--text, #f6efe7);
+}
+
+.detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-right: 30px;
+  margin-bottom: 4px;
+}
+
+.detail-nomor {
+  font-family: "Baloo 2", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-soft, #f2b179);
+}
+
+.detail-waktu {
+  margin: 0 0 14px;
+  font-size: 12px;
+  color: var(--text-faint, #6f6259);
+}
+
+.detail-pembeli {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  background: var(--bg-card-soft, #221a16);
+  border-radius: var(--radius-md, 14px);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.detail-pembeli i {
+  color: var(--accent, #e8934a);
+  margin-right: 4px;
+}
+
+.detail-label-item {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-faint, #6f6259);
+}
+
+.detail-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.detail-item-baris {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border, rgba(255, 255, 255, 0.08));
+}
+
+.detail-item-baris:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.detail-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.detail-item-nama {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.detail-item-catatan {
+  font-size: 12px;
+  color: var(--text-dim, #b2a296);
+  font-style: italic;
+}
+
+.detail-item-qty {
+  flex-shrink: 0;
+  font-size: 12.5px;
+  color: var(--text-dim, #b2a296);
+  white-space: nowrap;
+}
+
+.detail-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+}
+
+.detail-metode {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dim, #b2a296);
+}
+
+.detail-metode i {
+  color: var(--accent, #e8934a);
+  margin-right: 4px;
+}
+
+.detail-total {
+  font-family: "Baloo 2", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: #3fae58;
+}
+
+/* ============== RINGKASAN PANEL PESANAN TERBARU ============== */
+.ringkasan-pesanan-terbaru {
+  margin: -6px 0 12px;
+  font-size: 12.5px;
+  color: var(--text-dim, #b2a296);
+  font-weight: 600;
+}
+
+/* ===========================================================
+   MODAL OVERLAY (dasar) + MODAL KONFIRMASI
+   ---------------------------------------------------------
+   PENTING: ini yang tadinya HILANG dari dashboard.html — file
+   ini (pesanan-detail.css) dipakai bareng dashboard & pesanan,
+   tapi rule dasar buat nyembunyiin/nampilin overlay-nya cuma ada
+   di pesanan.css (yang nggak di-load di dashboard.html). Jadi
+   modal "Detail Pesanan" di dashboard render polos numpuk di
+   bawah halaman (nggak ke-blur/overlay), bukan jadi popup.
+   Dipindah/didefinisikan ulang di sini biar dua halaman sama-sama
+   punya rule ini, dari file yang memang sudah mereka berdua load.
+
+   Dipakai juga buat modal "Tandai Selesai" (pesanan.html) & modal
+   "Konfirmasi Hapus" (dashboard.html + pesanan.html).
+   =========================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 3, 1, 0.72);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 50;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-konfirmasi {
+  width: 100%;
+  max-width: 320px;
+  background: var(--bg-card, #1b1512);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: var(--radius-lg, 20px);
+  padding: 26px 22px;
+  text-align: center;
+}
+
+.ikon-selesai {
+  font-size: 26px;
+  color: var(--green, #3fae58);
+  margin-bottom: 10px;
+}
+
+/* Ikon buat modal konfirmasi hapus — warna merah, beda dari
+   ikon-selesai yang hijau, biar user langsung ngeh ini aksi
+   yang lebih "berbahaya" (permanen, nggak bisa dibatalin). */
+.ikon-hapus {
+  font-size: 26px;
+  color: var(--red, #e15c4f);
+  margin-bottom: 10px;
+}
+
+.konfirmasi-judul {
+  margin: 0 0 4px;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 17px;
+}
+
+.konfirmasi-sub {
+  margin: 0 0 18px;
+  color: var(--text-dim, #b2a296);
+  font-size: 13px;
+}
+
+.konfirmasi-tombol {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-batal,
+.btn-konfirmasi-selesai,
+.btn-konfirmasi-hapus {
+  flex: 1;
+  padding: 11px 0;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.btn-batal {
+  background: transparent;
+  color: var(--text-dim, #b2a296);
+}
+
+.btn-konfirmasi-selesai {
+  background: var(--green, #3fae58);
+  border-color: var(--green, #3fae58);
+  color: #fff;
+}
+
+/* Tombol konfirmasi hapus — merah, nandain aksi permanen/destruktif */
+.btn-konfirmasi-hapus {
+  background: var(--red, #e15c4f);
+  border-color: var(--red, #e15c4f);
+  color: #fff;
+}
+
+.btn-batal:disabled,
+.btn-konfirmasi-selesai:disabled,
+.btn-konfirmasi-hapus:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

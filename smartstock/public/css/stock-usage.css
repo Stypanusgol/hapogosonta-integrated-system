@@ -1,0 +1,771 @@
+/* ===========================================================
+   SmartStock — stock-usage.css
+   Khusus halaman Penggunaan (Stock Usage). Dimuat SETELAH
+   stock-in.css karena memakai ulang gaya umumnya (.redup,
+   .muat-lagi, .beli-editor, .galat-umum, input tanggal, dsb).
+   =========================================================== */
+
+/* ---------- Panel sinkronisasi Roadside ---------- */
+
+.panel-sinkron {
+  margin-bottom: 16px;
+}
+
+.sinkron-kepala {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sinkron-kepala h2 {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sinkron-kepala h2 i {
+  margin-right: 6px;
+  color: var(--accent);
+}
+
+.sinkron-teks {
+  margin-top: 4px;
+  max-width: 620px;
+  color: var(--text-dim);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.sinkron-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sinkron-statistik {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+.sinkron-statistik span {
+  display: block;
+  color: var(--text-faint);
+  font-size: 11px;
+}
+
+.sinkron-statistik strong {
+  font-size: 13.5px;
+}
+
+.sinkron-statistik .perlu strong {
+  color: var(--warn);
+}
+
+.daftar-tertunda {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.daftar-tertunda h3 {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.item-tertunda {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffaf0;
+  font-size: 12.5px;
+}
+
+.item-tertunda small {
+  display: block;
+  color: var(--text-faint);
+  font-size: 11.5px;
+}
+
+.item-tertunda.gagal {
+  background: #fdf3f2;
+}
+
+.rincian-status {
+  margin-top: 10px;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.rincian-status summary {
+  cursor: pointer;
+  color: var(--text-faint);
+}
+
+.rincian-status p {
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.rincian-status code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #f1f3ec;
+  font-size: 11.5px;
+}
+
+/* ---------- Total per bahan ---------- */
+
+.panel-bahan {
+  margin-bottom: 16px;
+}
+
+.panel-bahan-kepala {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.panel-bahan h2 {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.panel-bahan-kepala p {
+  margin: 2px 0 10px;
+  color: var(--text-faint);
+  font-size: 12.5px;
+}
+
+.daftar-bahan-pakai {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.bahan-pakai {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.bahan-pakai strong {
+  display: block;
+  font-size: 13px;
+}
+
+.bahan-pakai .jumlah {
+  margin: 2px 0;
+  color: var(--accent-deep, var(--accent));
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.bahan-pakai small {
+  display: block;
+  color: var(--text-faint);
+  font-size: 11.5px;
+}
+
+/* ---------- Tabel riwayat ---------- */
+
+.tabel-pakai td {
+  vertical-align: middle;
+}
+
+.tabel-pakai td small,
+.tabel-pakai td .ket-baris {
+  display: block;
+  color: var(--text-faint);
+  font-size: 11.5px;
+}
+
+.tabel-pakai td .ket-baris:first-child {
+  color: inherit;
+  font-size: inherit;
+}
+
+.tabel-pakai tr.batal td {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+.tabel-pakai tr.batal td:last-child,
+.tabel-pakai tr.batal .badge {
+  opacity: 1;
+  text-decoration: none;
+}
+
+.badge-info {
+  background: var(--info-tint);
+  color: var(--info);
+}
+
+.badge-abu {
+  background: #eef0ea;
+  color: var(--text-dim);
+}
+
+.badge + .badge {
+  margin-left: 4px;
+}
+
+/* ---------- Kartu HP ---------- */
+
+.kartu-pakai {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.kartu-pakai.batal {
+  opacity: 0.6;
+}
+
+.kartu-pakai-atas {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kartu-pakai-atas small {
+  display: block;
+  color: var(--text-faint);
+  font-size: 11.5px;
+}
+
+.kartu-pakai .minus {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--warn-tint);
+  color: var(--warn);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.kartu-pakai-ket {
+  margin: 8px 0;
+  color: var(--text-dim);
+  font-size: 12.5px;
+}
+
+.kartu-pakai .aksi-baris {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Form manual ---------- */
+
+.catatan-pencatat {
+  margin-bottom: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--info-tint);
+  color: var(--info);
+  font-size: 12.5px;
+}
+
+.baris-pakai {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.8fr) minmax(0, 0.9fr) minmax(0, 1.1fr)
+    36px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.baris-pakai:first-child {
+  border-top: none;
+}
+
+.baris-pakai select,
+.baris-pakai input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+}
+
+.baris-pakai select:disabled {
+  background: #f3f4ef;
+  color: var(--text-faint);
+}
+
+.baris-pakai.ganda select[data-f="bahan"],
+.baris-pakai.lebih input[data-f="jumlah"] {
+  border-color: var(--danger);
+}
+
+.baris-pakai .info-baris {
+  grid-column: 1 / -1;
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.baris-pakai .info-baris:empty {
+  display: none;
+}
+
+.baris-pakai .info-baris .salah {
+  color: var(--danger);
+}
+
+@media (max-width: 720px) {
+  .baris-pakai {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 36px;
+  }
+
+  .baris-pakai select[data-f="bahan"] {
+    grid-column: 1 / 3;
+  }
+
+  .baris-pakai > .btn-ikon {
+    grid-row: 1;
+    grid-column: 3;
+  }
+}
+
+.bantuan-mulai {
+  margin-top: 10px;
+  color: var(--text-faint);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ---------- Detail ---------- */
+
+.detail-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+
+.detail-meta span {
+  display: block;
+  color: var(--text-faint);
+  font-size: 11px;
+}
+
+.detail-meta strong {
+  font-size: 13px;
+}
+
+.detail-blok {
+  margin-top: 14px;
+}
+
+.detail-blok h3 {
+  margin-bottom: 6px;
+  font-family: var(--font-judul);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.detail-menu {
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fafbf7;
+  font-size: 12.5px;
+}
+
+.detail-menu > strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.detail-menu ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-dim);
+}
+
+.detail-peringatan {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--warn-tint);
+  color: var(--warn);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.detail-peringatan.merah {
+  background: #fdecea;
+  color: var(--danger);
+}
+
+@media (max-width: 560px) {
+  .detail-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .item-tertunda {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ---------- Pilih banyak + hapus (owner) ---------- */
+
+.bar-pilih {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--danger);
+  border-radius: 12px;
+  background: var(--danger-tint);
+}
+
+.bar-pilih[hidden] {
+  display: none;
+}
+
+.bar-pilih-aksi {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tabel-pakai th.kol-pilih,
+.tabel-pakai td.kol-pilih {
+  width: 40px;
+  padding-right: 0;
+}
+
+.tabel-pakai tr.batal td.kol-pilih {
+  opacity: 1;
+  text-decoration: none;
+}
+
+.cek-pilih {
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+  accent-color: var(--danger);
+}
+
+.kartu-pakai-atas .kol-pilih {
+  flex: 0 0 auto;
+  padding-top: 2px;
+}
+
+.kartu-pakai-atas > div:first-of-type {
+  flex: 1 1 auto;
+}
+
+.cek-kembalikan {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.cek-kembalikan[hidden] {
+  display: none;
+}
+
+.cek-kembalikan input {
+  margin-top: 3px;
+  accent-color: var(--primary, #2d6a4f);
+}
+
+.cek-kembalikan small {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-faint);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* ---------- Scan foto catatan ---------- */
+
+.aksi-kepala {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.foto-pilih {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.foto-preview {
+  margin: 4px 0 12px;
+  padding: 8px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--accent-tint);
+  text-align: center;
+}
+
+.foto-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 340px;
+  margin: 0 auto;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.catatan-foto-tips {
+  margin-top: 12px;
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.catatan-foto-tips i {
+  margin-right: 4px;
+  color: var(--accent);
+}
+
+.foto-ringkas {
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.foto-ringkas .salah,
+.foto-tabel .salah {
+  color: var(--danger);
+}
+
+.foto-daftar {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.foto-baris {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.foto-baris > i {
+  margin-top: 3px;
+  text-align: center;
+}
+
+.foto-baris.ok > i {
+  color: var(--ok);
+}
+
+.foto-baris.warn {
+  background: var(--warn-tint);
+}
+
+.foto-baris.warn > i {
+  color: var(--warn);
+}
+
+.foto-baris.bahaya {
+  background: var(--danger-tint);
+}
+
+.foto-baris.bahaya > i {
+  color: var(--danger);
+}
+
+.foto-teks {
+  color: var(--text-faint);
+  font-size: 11.5px;
+}
+
+.foto-teks q {
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+.foto-bahan,
+.foto-alasan {
+  display: block;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.foto-ragu {
+  display: inline-block;
+  margin: 4px 6px 0 0;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--warn-tint);
+  color: var(--warn);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.foto-judul {
+  margin: 16px 0 6px;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.foto-tabel {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.foto-tabel-baris {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1.4fr);
+  gap: 8px;
+  padding: 9px 12px;
+  border-top: 1px dashed var(--line);
+  font-size: 12.5px;
+}
+
+.foto-tabel-baris:first-child {
+  border-top: none;
+}
+
+.foto-tabel-baris.lebih {
+  background: var(--danger-tint);
+}
+
+.foto-peringatan {
+  margin-top: 8px;
+  color: var(--warn);
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  .foto-tabel-baris {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .foto-tabel-baris span:last-child {
+    grid-column: 1 / -1;
+    color: var(--text-dim);
+  }
+
+  .foto-pilih .btn-utama,
+  .foto-pilih .btn-garis {
+    flex: 1 1 100%;
+  }
+}
+
+/* ---------- Pesanan manual (menu + harga) ---------- */
+
+.baris-pesanan {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 0.7fr) 36px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.baris-pesanan:first-child {
+  border-top: none;
+}
+
+.baris-pesanan select,
+.baris-pesanan input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+}
+
+.baris-pesanan.ganda select[data-f="menu"],
+.baris-pesanan.salah-jumlah input[data-f="jumlah"] {
+  border-color: var(--danger);
+}
+
+.baris-pesanan .info-baris {
+  grid-column: 1 / -1;
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.baris-pesanan .info-baris:empty {
+  display: none;
+}
+
+.baris-pesanan .info-baris .salah {
+  color: var(--danger);
+}
+
+.ringkas-pesanan-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.ringkas-pesanan-total strong {
+  font-size: 18px;
+}
+
+.ringkas-pesanan-bahan {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.ringkas-pesanan-bahan .salah {
+  color: var(--danger);
+}
+
+@media (max-width: 720px) {
+  .baris-pesanan {
+    grid-template-columns: minmax(0, 1fr) 84px 36px;
+  }
+}

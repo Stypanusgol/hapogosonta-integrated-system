@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>Roadside — Scan QR Code</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/qrcode.css" />
+    <link rel="stylesheet" href="css/status-pesanan.css" />
+    <!-- ==== PWA: Manifest, Icon & Meta (jangan dihapus) ==== -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#170f0a" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/icons/favicon-16x16.png"
+    />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Roadside" />
+    <!-- ==== Tema Gelap/Terang (jangan dihapus) ==== -->
+    <link rel="stylesheet" href="/css/tema-terang.css" />
+    <script src="/js/tema.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <!-- Header halaman -->
+      <header class="topbar">
+        <button class="btn-back" id="btnBack" aria-label="Kembali">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <div class="topbar-judul">Scan QR Code</div>
+        <div class="topbar-side"></div>
+      </header>
+
+      <!-- Ringkasan singkat -->
+      <section class="qr-sapaan">
+        <p class="qr-sapaan-judul">Scan &amp; Bayar</p>
+        <p class="qr-sapaan-sub">
+          Buka aplikasi e-wallet atau m-banking, lalu scan QR di bawah ini
+        </p>
+      </section>
+
+      <!-- ============================================================
+           KARTU QR CODE
+      ============================================================ -->
+      <div class="qr-card">
+        <div class="qr-gambar-wrap">
+          <img
+            src="assets/img/qr-payment.png"
+            alt="QR Code Pembayaran Roadside"
+            class="qr-gambar"
+            id="qrGambar"
+          />
+        </div>
+
+        <p class="qr-nama-toko"><i class="fa-solid fa-store"></i> ROADSIDE</p>
+
+        <div class="qr-garis-putus"></div>
+
+        <div class="qr-total-row">
+          <span>Total Pembayaran</span>
+          <span id="qrTotal">Rp 0</span>
+        </div>
+
+        <div class="qr-info-row">
+          <span>No. Pesanan</span>
+          <span id="qrNomor">-</span>
+        </div>
+        <div class="qr-info-row">
+          <span>Atas Nama</span>
+          <span id="qrNama">-</span>
+        </div>
+      </div>
+
+      <!-- Petunjuk -->
+      <div class="qr-catatan">
+        <i class="fa-solid fa-circle-info"></i>
+        <p>
+          Pesananmu sudah masuk ke barista. Setelah transfer berhasil, kirim
+          bukti pembayarannya ke WhatsApp kami ya 🙏
+        </p>
+      </div>
+
+      <!-- Tombol aksi -->
+      <a
+        href="#"
+        target="_blank"
+        rel="noopener"
+        class="btn-kirim-wa"
+        id="btnKirimBukti"
+      >
+        <i class="fa-brands fa-whatsapp"></i> Kirim Bukti Pembayaran
+      </a>
+
+      <button type="button" class="btn-kembali-struk" id="btnKembaliStruk">
+        <i class="fa-solid fa-receipt"></i> Kembali ke Struk
+      </button>
+    </div>
+
+    <script type="module" src="js/qrcode.js"></script>
+    <script type="module" src="js/status-pesanan.js"></script>
+    <!-- ==== PWA: registrasi Service Worker (app shell cache) ==== -->
+    <script type="module">
+      import { registerServiceWorker } from "/js/pwa-install.js";
+      registerServiceWorker();
+    </script>
+  </body>
+</html>

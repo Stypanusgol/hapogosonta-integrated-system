@@ -1,0 +1,205 @@
+/* ===========================================================
+   Roadside — akun.html
+   Dipakai bersama css/menu-admin.css (layout, sidebar, form, modal).
+   =========================================================== */
+
+.akun-wrap {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.kartu-akun {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kartu-akun-judul {
+  margin: 0 0 4px;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kartu-akun-judul i {
+  color: var(--accent);
+  font-size: 16px;
+}
+
+.form-akun {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-akun .btn-simpan-menu {
+  margin-top: 10px;
+}
+
+.form-input:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ---------- Foto profil ---------- */
+.akun-foto-baris {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 8px;
+}
+
+.akun-avatar {
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card-soft);
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-family: "Baloo 2", sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.akun-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.akun-foto-aksi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.btn-teks-bahaya {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-teks-bahaya:hover {
+  text-decoration: underline;
+}
+
+.btn-teks-bahaya[hidden] {
+  display: none;
+}
+
+/* ---------- Pesan status form ---------- */
+.pesan-akun {
+  margin: 0;
+  min-height: 16px;
+  font-size: 12.5px;
+  color: var(--red);
+}
+
+.pesan-akun.ok {
+  color: var(--green);
+}
+
+/* ---------- Zona bahaya ---------- */
+.kartu-bahaya {
+  border-color: rgba(225, 92, 79, 0.35);
+}
+
+.kartu-bahaya .kartu-akun-judul i {
+  color: var(--red);
+}
+
+.btn-hapus-akun {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 11px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--red);
+  background: transparent;
+  color: var(--red);
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: background 0.15s var(--ease);
+}
+
+.btn-hapus-akun:hover {
+  background: var(--red-bg);
+}
+
+/* ---------- Modal hapus akun ---------- */
+.modal-hapus-akun {
+  max-width: 400px;
+}
+
+.modal-hapus-akun-ikon {
+  align-self: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--red-bg);
+  color: var(--red);
+  font-size: 22px;
+}
+
+.modal-hapus-akun .konfirmasi-judul,
+.modal-hapus-akun .konfirmasi-sub {
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.modal-hapus-akun .konfirmasi-sub {
+  word-break: break-word;
+}
+
+.modal-hapus-akun .konfirmasi-tombol {
+  margin-top: 8px;
+}
+
+.btn-hapus:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .kartu-akun {
+    padding: 18px 16px;
+  }
+
+  .akun-avatar {
+    width: 76px;
+    height: 76px;
+    font-size: 28px;
+  }
+}
+
+/* atribut hidden harus menang atas display:flex di atas */
+.kartu-akun [hidden],
+.modal-hapus-akun [hidden] {
+  display: none !important;
+}

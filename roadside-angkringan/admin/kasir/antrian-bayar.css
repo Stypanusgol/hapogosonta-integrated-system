@@ -1,0 +1,158 @@
+/* ===========================================================
+   Antrian Bayar — daftar "Pembayaran Masuk" di pesanan-aktif.html
+   Dipakai bareng kasir.css (variabel warna & kartu pesanan).
+   =========================================================== */
+
+.ab-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 4px;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.ab-header i {
+  color: var(--accent);
+}
+
+.ab-jumlah {
+  min-width: 22px;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: #1a0f04;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.ab-sub {
+  margin: 0 0 16px;
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ab-pemisah {
+  margin: 30px 0 14px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.kartu-antrian {
+  border-color: rgba(232, 147, 74, 0.35);
+}
+
+.badge-metode-ab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge-metode-ab.cash {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.badge-metode-ab.qris {
+  background: var(--blue-bg);
+  color: var(--blue);
+}
+
+.ab-status-baris {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+
+.ab-bukti {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ab-bukti.ada {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.ab-bukti.belum {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.btn-periksa-antrian {
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-periksa-antrian:hover {
+  filter: brightness(1.08);
+}
+
+/* ---------- Modal konfirmasi ---------- */
+.kb-info {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card-soft);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.kb-info strong {
+  color: var(--text);
+}
+
+.kb-daftar-item {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.btn-tolak-bayar {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(225, 92, 79, 0.45);
+  background: transparent;
+  color: var(--red);
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.btn-tolak-bayar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

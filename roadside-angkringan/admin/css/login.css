@@ -1,0 +1,641 @@
+/* ===========================================================
+   Roadside — login.html
+   Kartu glassmorphism di atas foto kopi, senada welcome.css,
+   tapi warna aksen oranye (--accent) senada menu/keranjang.
+   =========================================================== */
+
+:root {
+  --dark-bg: #170f0a;
+  --cream: #f4ecdd;
+  --text-dim: #d8cdbc;
+  --text-faint: #a89b87;
+  --accent: #e8934a;
+  --accent-soft: #f2b179;
+  --accent-deep: #c97534;
+  --glass-bg: rgba(28, 14, 1, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --error: #e8836a;
+  --green: #3fae58;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(0.22, 0.9, 0.32, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Inter", sans-serif;
+  color: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.panggung {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 40px 20px;
+}
+
+.panggung::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/assets/img/bg-login.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  z-index: -2;
+  transform: scale(1.15);
+}
+
+.panggung::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 10, 8, 0.55) 0%,
+    rgba(13, 10, 8, 0.75) 55%,
+    rgba(13, 10, 8, 0.92) 100%
+  );
+  z-index: -1;
+}
+
+.konten {
+  position: relative;
+  z-index: 1;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  animation: masuk 0.6s var(--ease) both;
+}
+
+@keyframes masuk {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Logo & sapaan ---------- */
+
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.logo-img {
+  max-width: 190px;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sapaan-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(232, 147, 74, 0.14);
+  border: 1px solid rgba(232, 147, 74, 0.3);
+  color: var(--accent);
+  font-size: 22px;
+}
+
+.sapaan-judul {
+  margin: 0 0 6px;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: 21px;
+}
+
+.sapaan-sub {
+  margin: 0 0 24px;
+  color: var(--text-dim);
+  font-size: 13.5px;
+  line-height: 1.55;
+  padding: 0 10px;
+}
+
+/* ---------- Kartu glassmorphism ---------- */
+
+.kartu {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-radius: var(--radius-lg);
+  padding: 24px 22px 22px;
+  text-align: left;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.kartu-judul {
+  margin: 0 0 4px;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.kartu-sub {
+  margin: 0 0 18px;
+  color: var(--text-dim);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.input-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 13px 14px;
+  margin-bottom: 6px;
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.input-wrap:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(232, 147, 74, 0.15);
+}
+
+.input-wrap.error {
+  border-color: var(--error);
+}
+
+.input-wrap.error:focus-within {
+  box-shadow: 0 0 0 4px rgba(232, 131, 106, 0.15);
+}
+
+.icon-input {
+  font-size: 14.5px;
+  color: var(--text-faint);
+  flex-shrink: 0;
+}
+
+/* ---------- Centang animasi untuk kode akses developer ---------- */
+
+.input-wrap.kode-valid {
+  border-color: var(--green);
+}
+
+.input-wrap.kode-valid:focus-within {
+  box-shadow: 0 0 0 4px rgba(63, 174, 88, 0.15);
+}
+
+.icon-kode-cek {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-kode-cek.show {
+  display: flex;
+}
+
+.icon-kode-cek svg {
+  width: 100%;
+  height: 100%;
+}
+
+.icon-kode-cek circle {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2;
+  stroke-dasharray: 63;
+  stroke-dashoffset: 63;
+  animation: kodeCekLingkaran 0.35s var(--ease) forwards;
+}
+
+.icon-kode-cek path {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  animation: kodeCekCentang 0.25s var(--ease) 0.3s forwards;
+}
+
+.icon-kode-cek.spin svg {
+  animation: kodeCekPutar 0.7s linear infinite;
+}
+
+.icon-kode-cek.spin circle {
+  stroke: var(--text-faint);
+  stroke-dasharray: 40 100;
+  stroke-dashoffset: 0;
+  animation: none;
+}
+
+.icon-kode-cek.spin path {
+  display: none;
+}
+
+@keyframes kodeCekLingkaran {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes kodeCekCentang {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes kodeCekPutar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.input-wrap input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--cream);
+  caret-color: var(--accent);
+  font-size: 14.5px;
+  font-family: "Inter", sans-serif;
+}
+
+.input-wrap input::placeholder {
+  color: #7d7264;
+}
+
+/* ---------- Fix warna putih dari autofill browser ---------- */
+
+.input-wrap input:-webkit-autofill,
+.input-wrap input:-webkit-autofill:hover,
+.input-wrap input:-webkit-autofill:focus,
+.input-wrap input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--cream);
+  caret-color: var(--accent);
+  transition: background-color 5000s ease-in-out 0s;
+  -webkit-box-shadow: 0 0 0 1000px rgba(0, 0, 0, 0.3) inset;
+  box-shadow: 0 0 0 1000px rgba(0, 0, 0, 0.3) inset;
+}
+
+.btn-toggle-password {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  font-size: 14.5px;
+  padding: 2px;
+}
+
+.pesan-error {
+  display: none;
+  color: var(--error);
+  font-size: 12px;
+  margin: 2px 2px 14px;
+}
+
+.pesan-error.show {
+  display: block;
+}
+
+/* ---------- Ingat saya & lupa password ---------- */
+
+.baris-opsi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 0 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ingat-saya {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.ingat-saya input {
+  position: absolute;
+  opacity: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.kotak-cek {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  border: 1.5px solid var(--glass-border);
+  background: rgba(0, 0, 0, 0.3);
+  color: transparent;
+  font-size: 10px;
+  flex-shrink: 0;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.ingat-saya input:checked + .kotak-cek {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a1108;
+}
+
+.link-lupa {
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 0;
+}
+
+/* ---------- Tombol login ---------- */
+
+.btn-login {
+  width: 100%;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 15px;
+  background: linear-gradient(120deg, var(--accent-soft), var(--accent-deep));
+  color: #1a1108;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 10px 24px rgba(232, 147, 74, 0.28);
+  transition:
+    transform 0.15s var(--ease),
+    filter 0.15s var(--ease);
+}
+
+.btn-login:hover {
+  filter: brightness(1.05);
+}
+
+.btn-login:active {
+  transform: scale(0.98);
+}
+
+.btn-login:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.pembatas {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 12px;
+  margin: 18px 0;
+}
+
+.pembatas::before,
+.pembatas::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--glass-border);
+}
+
+.pembatas span {
+  padding: 0 12px;
+}
+
+.btn-login-google {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  padding: 13px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--cream);
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.btn-login-google:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-login-google:active {
+  transform: scale(0.98);
+}
+
+.icon-google {
+  width: 17px;
+  height: 17px;
+}
+
+/* ---------- Link ke halaman register / login ---------- */
+
+.link-daftar {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+
+.link-daftar a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link-daftar a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Baris dua kolom (Nama Depan / Nama Belakang) ---------- */
+
+.baris-dua-kolom {
+  display: flex;
+  gap: 12px;
+}
+
+.baris-dua-kolom .kolom {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 360px) {
+  .baris-dua-kolom {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+/* ---------- Catatan akses ---------- */
+
+.catatan-akses {
+  margin: 22px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-faint);
+}
+
+.catatan-akses i {
+  color: var(--text-faint);
+  margin-right: 5px;
+}
+
+/* ---------- Popup notifikasi (dipakai login.js) ---------- */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 6, 3, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.25s var(--ease);
+}
+
+.modal-overlay.show {
+  display: flex;
+  opacity: 1;
+}
+
+.modal-popup {
+  width: 100%;
+  max-width: 340px;
+  text-align: center;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border-radius: 22px;
+  padding: 28px 22px 22px;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transform: translateY(14px) scale(0.96);
+  opacity: 0;
+  transition:
+    transform 0.28s var(--ease),
+    opacity 0.28s var(--ease);
+}
+
+.modal-overlay.show .modal-popup {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.modal-icon {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-soft), var(--accent-deep));
+  box-shadow: 0 10px 24px rgba(232, 147, 74, 0.28);
+  font-size: 20px;
+  color: #1a1108;
+}
+
+.modal-icon.sukses {
+  background: linear-gradient(135deg, #6bd483, var(--green));
+}
+
+.modal-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--cream);
+  font-family: "Baloo 2", sans-serif;
+}
+
+.modal-text {
+  margin: 0 0 20px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+
+.modal-btn-close {
+  width: 100%;
+  border: none;
+  border-radius: 16px;
+  padding: 13px;
+  background: linear-gradient(120deg, var(--accent-soft), var(--accent-deep));
+  color: #1a1108;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+@media (max-width: 340px) {
+  .konten {
+    max-width: 100%;
+  }
+}

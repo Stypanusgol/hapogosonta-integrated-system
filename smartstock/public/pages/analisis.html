@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Analisis Statistik</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/font/fonts.css" />
+    <link rel="stylesheet" href="../css/app.css" />
+    <link rel="stylesheet" href="../css/komponen.css" />
+    <link rel="stylesheet" href="../css/bahan-baku.css" />
+    <link rel="stylesheet" href="../css/analisis.css" />
+    <meta name="theme-color" content="#1b4332" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="256x256"
+      href="../assets/img/tab-icon.png"
+    />
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SmartStock" />
+    <script src="../js/core/pwa.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar"></aside>
+
+      <div class="main">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="konten-halaman">
+          <!-- ===== Judul ===== -->
+          <section class="halaman-kepala">
+            <div>
+              <h1>Analisis Statistik</h1>
+              <p>
+                Statistik dihitung langsung dari catatan Stock Usage dan Waste
+                yang sudah kamu input, bukan data contoh. Makin lama data
+                terkumpul, makin lengkap analisisnya.
+              </p>
+            </div>
+          </section>
+
+          <!-- ===== Filter ===== -->
+          <section class="kartu-dash alat-analisis">
+            <label class="isian-analisis">
+              <span>Periode</span>
+              <select class="pilih" id="selPeriode">
+                <option value="7">7 hari terakhir</option>
+                <option value="14">14 hari terakhir</option>
+                <option value="30" selected>30 hari terakhir</option>
+                <option value="60">60 hari terakhir</option>
+                <option value="90">90 hari terakhir</option>
+              </select>
+            </label>
+            <label class="isian-analisis">
+              <span>Bahan baku yang dianalisis</span>
+              <select class="pilih" id="selBahan"></select>
+            </label>
+            <p class="info-sumber" id="infoSumber"></p>
+          </section>
+
+          <!-- ===== Status muat / kosong ===== -->
+          <section id="statusMuat" class="kartu-dash status-muat">
+            <i class="fa-solid fa-spinner fa-spin"></i> Memuat data...
+          </section>
+
+          <div id="isiAnalisis" hidden>
+            <!-- Ringkasan -->
+            <section class="grid-ringkas" id="ringkasan"></section>
+
+            <!-- 10.1 -->
+            <section class="kartu-dash seksi">
+              <header class="seksi-kepala">
+                <span class="no-step">10.1</span>
+                <div>
+                  <h2>Statistik Deskriptif</h2>
+                  <p>
+                    Gambaran umum pemakaian tiap bahan: berapa hari terpakai,
+                    total, paling sedikit, dan paling banyak. Klik satu baris
+                    untuk memilih bahan yang dianalisis di bawah.
+                  </p>
+                </div>
+              </header>
+              <div id="isi101"></div>
+            </section>
+
+            <!-- 10.2 -->
+            <section class="kartu-dash seksi">
+              <header class="seksi-kepala">
+                <span class="no-step">10.2</span>
+                <div>
+                  <h2>Mean dan Median</h2>
+                  <p>
+                    <strong>Mean</strong> = jumlah pemakaian dibagi banyak hari.
+                    <strong>Median</strong> = nilai tengah setelah diurutkan.
+                  </p>
+                </div>
+              </header>
+              <div id="isi102"></div>
+            </section>
+
+            <!-- 10.3 -->
+            <section class="kartu-dash seksi">
+              <header class="seksi-kepala">
+                <span class="no-step">10.3</span>
+                <div>
+                  <h2>Varians dan Standar Deviasi</h2>
+                  <p>
+                    Seberapa jauh pemakaian harian menyebar dari rata-ratanya.
+                    <strong>Koefisien variasi (CV)</strong> = standar deviasi ÷
+                    mean × 100%. Makin kecil CV, makin stabil pemakaiannya.
+                  </p>
+                </div>
+              </header>
+              <div id="isi103"></div>
+            </section>
+
+            <!-- 10.4 -->
+            <section class="kartu-dash seksi">
+              <header class="seksi-kepala">
+                <span class="no-step">10.4</span>
+                <div>
+                  <h2>Waste Analysis</h2>
+                  <p>
+                    Bahan yang terbuang selama periode ini: berapa kerugiannya,
+                    apa penyebab terbesarnya, dan bahan mana yang paling sering
+                    terbuang.
+                  </p>
+                </div>
+              </header>
+              <div id="isi104"></div>
+            </section>
+
+            <!-- 10.5 -->
+            <section class="kartu-dash seksi">
+              <header class="seksi-kepala">
+                <span class="no-step">10.5</span>
+                <div>
+                  <h2>Anomaly Detection</h2>
+                  <p>
+                    Hari yang pemakaiannya tidak wajar. Setiap hari dihitung
+                    <strong>z-score</strong> = (nilai − mean) ÷ standar deviasi.
+                    Hari dengan z-score di luar ±2 ditandai anomali.
+                  </p>
+                </div>
+              </header>
+              <div id="isi105"></div>
+            </section>
+
+            <!-- 10.6 -->
+            <section class="kartu-dash seksi">
+              <header class="seksi-kepala">
+                <span class="no-step">10.6</span>
+                <div>
+                  <h2>Moving Average</h2>
+                  <p>
+                    Rata-rata bergerak menghaluskan naik turun harian supaya
+                    arah pemakaian terlihat jelas.
+                  </p>
+                </div>
+                <label class="isian-kecil">
+                  <span>Jendela</span>
+                  <select class="pilih" id="selJendela">
+                    <option value="3">3 hari</option>
+                    <option value="7" selected>7 hari</option>
+                  </select>
+                </label>
+              </header>
+              <div id="isi106"></div>
+            </section>
+
+            <!-- 10.7 -->
+            <section class="kartu-dash seksi">
+              <header class="seksi-kepala">
+                <span class="no-step">10.7</span>
+                <div>
+                  <h2>Forecasting</h2>
+                  <p>
+                    Perkiraan kebutuhan bahan 7 hari ke depan dan berapa lama
+                    stok sekarang akan bertahan. Prakiraan hanya muncul kalau
+                    datanya sudah cukup.
+                  </p>
+                </div>
+              </header>
+              <div id="isi107"></div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="../js/analisis.js"></script>
+  </body>
+</html>

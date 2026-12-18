@@ -1,0 +1,266 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ----------------------------------------------------------
+    // Helper
+    // ----------------------------------------------------------
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userPath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    // Akun dianggap aktif kalau dokumen users/{uid} ada dan
+    // status == 'active'. Status lain (mis. 'disabled') ditolak.
+    // Owner baru otomatis 'active' (kode akses developer dicek di
+    // browser, sama seperti roadside-angkringan).
+    function isActive() {
+      return signedIn() && exists(userPath()) && get(userPath()).data.status == 'active';
+    }
+
+    // Anggota toko: aktif dan shopId di profilnya sama dengan toko ini
+    function isMember(shopId) {
+      return isActive() && get(userPath()).data.shopId == shopId;
+    }
+
+    function isOwner(shopId) {
+      return isMember(shopId) && get(userPath()).data.role == 'owner';
+    }
+
+    // Validasi data bahan baku (ingredients). Stok dan harga selalu
+    // dalam SATUAN DASAR: g, ml, atau pcs.
+    function bahanValid(d) {
+      return d.nama is string && d.nama.size() >= 2 && d.nama.size() <= 80
+        && d.kategori is string && d.kategori.size() >= 1 && d.kategori.size() <= 30
+        && d.satuan in ['g', 'ml', 'pcs']
+        && d.currentStock is number && d.currentStock >= 0
+        && d.minStock is number && d.minStock >= 0
+        && d.hargaPerSatuan is number && d.hargaPerSatuan >= 0
+        && d.aktif is bool;
+    }
+
+    // Validasi menu + resep (PHASE 6). Resep disimpan di dokumen menu;
+    // jumlah tiap bahan dalam satuan dasar. Isi tiap item resep dijaga
+    // di aplikasi (rules tidak bisa memeriksa isi daftar satu per satu).
+    function menuValid(d) {
+      return d.nama is string && d.nama.size() >= 2 && d.nama.size() <= 80
+        && d.kategori is string && d.kategori.size() >= 1 && d.kategori.size() <= 30
+        && d.hargaJual is number && d.hargaJual >= 0
+        && d.aktif is bool
+        && d.versi is int && d.versi >= 1
+        && d.resep is list && d.resep.size() >= 1 && d.resep.size() <= 30
+        // Tambahan khusus Dingin (mis. es batu), opsional. Menu lama tanpa
+        // field ini tetap valid.
+        && (!('resepDingin' in d) ||
+            (d.resepDingin is list && d.resepDingin.size() <= 30))
+        && (!('hargaDingin' in d) ||
+            (d.hargaDingin is number && d.hargaDingin >= 0))
+        // bahanIds = bahan di resep dasar + tambahan Dingin (tanpa duplikat)
+        && d.bahanIds is list && d.bahanIds.size() >= d.resep.size()
+        && d.bahanIds.size() <= 60;
+    }
+
+    // Snapshot versi resep: id dokumen harus "v" + nomor versi.
+    function versiMenuValid(d, versionId) {
+      return d.versi is int && d.versi >= 1
+        && versionId == 'v' + string(d.versi)
+        && d.resep is list && d.resep.size() >= 1 && d.resep.size() <= 30
+        && (!('resepDingin' in d) ||
+            (d.resepDingin is list && d.resepDingin.size() <= 30))
+        && d.hpp is number && d.hpp >= 0
+        && d.hargaJual is number && d.hargaJual >= 0
+        && d.createdBy == request.auth.uid;
+    }
+
+    // ----------------------------------------------------------
+    // users/{uid}: profil + peran (owner / staff)
+    // ----------------------------------------------------------
+    match /users/{uid} {
+      // Baca profil sendiri, atau owner membaca anggota tokonya
+      allow read: if signedIn() &&
+        (request.auth.uid == uid || isOwner(resource.data.shopId));
+
+      // Registrasi mandiri: hanya sebagai OWNER toko miliknya sendiri
+      // (shopId = uid), status 'active'. Tidak bisa mendaftar sebagai
+      // staff toko orang lain.
+      allow create: if signedIn() && request.auth.uid == uid &&
+        request.resource.data.keys().hasOnly(
+          ['namaDepan', 'namaBelakang', 'email', 'provider',
+           'role', 'shopId', 'status', 'dibuatPada']) &&
+        request.resource.data.role == 'owner' &&
+        request.resource.data.shopId == uid &&
+        request.resource.data.status == 'active';
+
+      // Staff mendaftar sendiri: status WAJIB 'pending' (menunggu
+      // konfirmasi owner), role 'staff', dan shopId harus milik
+      // seorang owner yang benar-benar ada. Staff tidak bisa membuat
+      // dirinya langsung 'active'.
+      allow create: if signedIn() && request.auth.uid == uid &&
+        request.resource.data.keys().hasOnly(
+          ['namaDepan', 'namaBelakang', 'email', 'provider',
+           'role', 'shopId', 'status', 'dibuatPada']) &&
+        request.resource.data.role == 'staff' &&
+        request.resource.data.status == 'pending' &&
+        request.resource.data.shopId is string &&
+        request.resource.data.shopId != uid &&
+        exists(/databases/$(database)/documents/users/$(request.resource.data.shopId)) &&
+        get(/databases/$(database)/documents/users/$(request.resource.data.shopId)).data.role == 'owner';
+
+      // Owner menambah staff ke tokonya
+      allow create: if signedIn() && request.auth.uid != uid &&
+        isOwner(request.resource.data.shopId) &&
+        request.resource.data.role == 'staff' &&
+        request.resource.data.status in ['active', 'disabled'];
+
+      // User hanya boleh ubah data profilnya sendiri: nama, nomor WhatsApp,
+      // dan foto profil (bukan role/status/shopId/email). Foto disimpan
+      // sebagai data URL kecil, jadi ukurannya dibatasi.
+      allow update: if signedIn() && request.auth.uid == uid &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['namaDepan', 'namaBelakang', 'noWhatsapp', 'fotoProfil']) &&
+        (!('noWhatsapp' in request.resource.data) ||
+          (request.resource.data.noWhatsapp is string &&
+           request.resource.data.noWhatsapp.size() <= 20)) &&
+        (!('fotoProfil' in request.resource.data) ||
+          (request.resource.data.fotoProfil is string &&
+           request.resource.data.fotoProfil.size() <= 150000));
+
+      // Owner boleh ubah status/data staff di tokonya (bukan dirinya sendiri)
+      allow update: if signedIn() && request.auth.uid != uid &&
+        isOwner(resource.data.shopId) &&
+        resource.data.role == 'staff' &&
+        request.resource.data.shopId == resource.data.shopId &&
+        request.resource.data.role == 'staff' &&
+        request.resource.data.status in ['active', 'disabled', 'pending', 'rejected'];
+
+      // Hapus akun permanen: user menghapus dokumen miliknya sendiri
+      // (Owner & Staff), dan Owner boleh menghapus dokumen Staff di
+      // tokonya (dipakai saat Owner menghapus akunnya + seluruh toko).
+      allow delete: if signedIn() &&
+        (request.auth.uid == uid ||
+         (isOwner(resource.data.shopId) && resource.data.role == 'staff'));
+    }
+
+    // ----------------------------------------------------------
+    // shops/{shopId}: data toko. Desain siap multi-tenant, MVP
+    // cukup satu toko (shopId = uid owner).
+    // ----------------------------------------------------------
+    match /shops/{shopId} {
+      allow read: if isMember(shopId);
+      allow create: if isOwner(shopId) && shopId == request.auth.uid;
+      allow update: if isOwner(shopId);
+      // Hanya dipakai saat Owner menghapus akunnya secara permanen
+      allow delete: if isOwner(shopId);
+
+      // Data master: bahan (ingredients) dan menu (menus) dikecualikan,
+      // keduanya punya aturan sendiri di bawah. Staff hanya boleh baca, owner yang kelola.
+      match /{col}/{docId=**} {
+        allow read: if isMember(shopId) &&
+          col in ['recipes', 'suppliers'];
+        allow write: if isOwner(shopId) &&
+          col in ['recipes', 'suppliers'];
+      }
+
+      // Pengaturan toko: semua anggota boleh MEMBACA (staff butuh titik
+      // mulai sinkronisasi Roadside di Stock Usage dan Resep & Menu),
+      // kecuali dokumen 'notifikasi' yang khusus owner. Hanya owner
+      // yang boleh mengubah.
+      match /settings/{docId} {
+        allow read: if isOwner(shopId) ||
+          (isMember(shopId) && docId != 'notifikasi');
+        allow write: if isOwner(shopId);
+      }
+
+      // Laporan tersimpan: khusus owner (berisi data keuangan/performa).
+      match /reports/{docId=**} {
+        allow read, write: if isOwner(shopId);
+      }
+
+      // Catatan penjualan (salesLogs): dibaca hanya oleh owner karena
+      // berisi data pendapatan. Anggota tetap boleh membuat catatan.
+      match /salesLogs/{docId=**} {
+        allow read: if isOwner(shopId);
+        allow create: if isMember(shopId) &&
+          request.resource.data.createdBy == request.auth.uid;
+        allow update, delete: if isOwner(shopId);
+      }
+
+      // Stock Opname: sesi dibuat, diisi, dan disetujui oleh owner.
+      // Staff hanya boleh melihat.
+      match /opnames/{docId=**} {
+        allow read: if isMember(shopId);
+        allow create: if isOwner(shopId) &&
+          request.resource.data.createdBy == request.auth.uid;
+        allow update, delete: if isOwner(shopId);
+      }
+
+      // Menu + resep (PHASE 6):
+      // - Baca: semua anggota toko.
+      // - Tambah/ubah: owner, data wajib valid. Nomor versi hanya boleh
+      //   tetap atau naik 1 (resep berubah = versi baru).
+      // - Hapus: owner (menghapus menu + resep dari SmartStock; catatan
+      //   pemakaian lama menyimpan salinan nama/versi/bahannya sendiri).
+      // - versions/{vN}: snapshot resep. Boleh dibuat owner, tidak boleh
+      //   diubah (mencegah dua perubahan bersamaan menimpa versi yang
+      //   sama). Boleh dihapus owner, hanya ikut saat menu dihapus.
+      match /menus/{menuId} {
+        allow read: if isMember(shopId);
+        allow create: if isOwner(shopId) && menuValid(request.resource.data)
+          && request.resource.data.versi == 1;
+        allow update: if isOwner(shopId) && menuValid(request.resource.data)
+          && request.resource.data.versi in [resource.data.versi, resource.data.versi + 1];
+        allow delete: if isOwner(shopId);
+
+        match /versions/{versionId} {
+          allow read: if isMember(shopId);
+          allow create: if isOwner(shopId) && versiMenuValid(request.resource.data, versionId);
+          allow update: if false;
+          allow delete: if isOwner(shopId);
+        }
+      }
+
+      // Bahan baku:
+      // - Owner: tambah, ubah, hapus (data wajib valid, satuan dasar
+      //   tidak boleh diganti setelah dibuat).
+      // - Staff: hanya baca, dan hanya boleh mengubah angka stok
+      //   (hasil stock in / pemakaian / opname); nilainya harus angka.
+      match /ingredients/{ingredientId} {
+        allow read: if isMember(shopId);
+        allow create: if isOwner(shopId) && bahanValid(request.resource.data);
+        allow delete: if isOwner(shopId);
+        allow update: if
+          (isOwner(shopId) &&
+           bahanValid(request.resource.data) &&
+           request.resource.data.satuan == resource.data.satuan) ||
+          (isMember(shopId) &&
+           request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['currentStock', 'updatedAt', 'updatedBy']) &&
+           request.resource.data.currentStock is number);
+      }
+
+      // Catatan transaksi (log): anggota boleh MEMBUAT, tapi tidak
+      // boleh mengubah/menghapus (jejak audit). Hanya owner yang
+      // bisa koreksi. Setiap dokumen wajib mencantumkan createdBy
+      // = uid pembuatnya.
+      match /{col}/{docId=**} {
+        allow read: if isMember(shopId) &&
+          col in ['stockIn', 'stockUsage', 'waste'];
+        allow create: if isMember(shopId) &&
+          col in ['stockIn', 'stockUsage', 'waste'] &&
+          request.resource.data.createdBy == request.auth.uid;
+        allow update, delete: if isOwner(shopId) &&
+          col in ['stockIn', 'stockUsage', 'waste'];
+      }
+    }
+
+    // ----------------------------------------------------------
+    // Tutup semua path lain secara default
+    // ----------------------------------------------------------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

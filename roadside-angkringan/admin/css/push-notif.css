@@ -1,0 +1,457 @@
+/* ===========================================================
+   Roadside — push-notifikasi.js
+   Banner "aktifkan notifikasi" + toast notifikasi foreground.
+   Dipakai bareng di semua halaman admin (dashboard, pesanan, dst).
+   =========================================================== */
+
+.banner-izin-notif {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 32px);
+  width: 480px;
+  background: var(--bg-card, #1b1512);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  font-family: "Inter", sans-serif;
+  color: var(--text, #f6efe7);
+}
+
+.banner-izin-notif i.fa-bell {
+  color: var(--accent, #e8934a);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.banner-izin-notif span {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-dim, #b2a296);
+}
+
+.banner-izin-notif .btn-aktifkan-notif {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent, #e8934a);
+  color: #1a0f04;
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.banner-izin-notif .btn-tutup-notif {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-faint, #6f6259);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.toast-notif-pesanan {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 3100;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: calc(100vw - 32px);
+  width: 340px;
+  background: var(--bg-card, #1b1512);
+  border: 1px solid var(--accent, #e8934a);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  font-family: "Inter", sans-serif;
+  color: var(--text, #f6efe7);
+  opacity: 0;
+  transform: translateY(-12px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.toast-notif-pesanan.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast-notif-pesanan i.fa-mug-hot {
+  color: var(--accent-soft, #f2b179);
+  font-size: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* Toast "Pembayaran masuk" — dibedakan warna hijau dari toast
+   "Pesanan masuk" (oranye) biar sekilas kelihatan jenisnya. */
+.toast-notif-pesanan.toast-notif-pembayaran {
+  border-color: var(--green, #3fae58);
+}
+
+.toast-notif-pesanan.toast-notif-pembayaran i.fa-sack-dollar {
+  color: var(--green, #3fae58);
+  font-size: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.toast-notif-pesanan.toast-notif-pembayaran:hover {
+  border-color: var(--green, #3fae58);
+}
+
+.toast-notif-pesanan.toast-notif-pembayaran .toast-notif-hint {
+  color: var(--green, #3fae58);
+}
+
+.toast-notif-pesanan div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.toast-notif-pesanan strong {
+  font-size: 13.5px;
+  font-family: "Baloo 2", sans-serif;
+}
+
+.toast-notif-pesanan span {
+  font-size: 12.5px;
+  color: var(--text-dim, #b2a296);
+}
+
+.toast-notif-pesanan:hover {
+  border-color: var(--accent-soft, #f2b179);
+}
+
+.toast-notif-pesanan .toast-notif-hint {
+  margin-top: 2px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent, #e8934a);
+}
+
+@media (max-width: 640px) {
+  .toast-notif-pesanan {
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+}
+
+/* ===========================================================
+   Tombol lonceng notifikasi (di topbar, sebelah "Live")
+   =========================================================== */
+.btn-notif-lonceng {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: var(--bg-card, #1b1512);
+  color: var(--text, #f6efe7);
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn-notif-lonceng:hover {
+  border-color: var(--accent, #e8934a);
+  color: var(--accent-soft, #f2b179);
+}
+
+.btn-notif-lonceng.berdenting i {
+  animation: dentingLonceng 0.6s ease;
+}
+
+@keyframes dentingLonceng {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(18deg);
+  }
+  40% {
+    transform: rotate(-16deg);
+  }
+  60% {
+    transform: rotate(10deg);
+  }
+  80% {
+    transform: rotate(-6deg);
+  }
+}
+
+.badge-notif-lonceng {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--red, #e15c4f);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-family: "Inter", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--bg, #0d0a08);
+  line-height: 1;
+}
+
+/* ===========================================================
+   Panel notifikasi (sidepan dari kanan) + overlay-nya
+   =========================================================== */
+.overlay-panel-notif {
+  position: fixed;
+  inset: 0;
+  z-index: 4990;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.overlay-panel-notif.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.panel-notif-pesanan {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5000;
+  width: 380px;
+  max-width: 100vw;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card, #1b1512);
+  border-left: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.5);
+  font-family: "Inter", sans-serif;
+  color: var(--text, #f6efe7);
+  transform: translateX(100%);
+  transition: transform 0.3s var(--ease, cubic-bezier(0.22, 0.9, 0.32, 1));
+}
+
+.panel-notif-pesanan.show {
+  transform: translateX(0);
+}
+
+.panel-notif-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+}
+
+.panel-notif-header h2 {
+  margin: 0;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 17px;
+}
+
+.panel-notif-header-aksi {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-hapus-semua-notif {
+  border: none;
+  background: transparent;
+  color: var(--text-dim, #b2a296);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm, 10px);
+}
+
+.btn-hapus-semua-notif:hover {
+  color: var(--red, #e15c4f);
+  background: var(--red-bg, rgba(225, 92, 79, 0.12));
+}
+
+.btn-tutup-panel-notif {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-card-soft, #221a16);
+  color: var(--text, #f6efe7);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.panel-notif-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px 18px;
+}
+
+.panel-notif-kosong {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  color: var(--text-faint, #6f6259);
+  text-align: center;
+  padding: 0 24px;
+}
+
+.panel-notif-kosong i {
+  font-size: 30px;
+  opacity: 0.6;
+}
+
+.panel-notif-kosong span {
+  font-size: 13px;
+}
+
+.item-notif-pesanan {
+  position: relative;
+  margin-bottom: 8px;
+  border-radius: var(--radius-md, 14px);
+  overflow: hidden;
+}
+
+.item-notif-hapus-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 20px;
+  background: var(--red, #e15c4f);
+  color: #fff;
+  font-size: 16px;
+  border-radius: var(--radius-md, 14px);
+}
+
+.item-notif-konten {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg-card-soft, #221a16);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: var(--radius-md, 14px);
+  cursor: pointer;
+  touch-action: pan-y;
+  transition: transform 0.2s ease;
+}
+
+.item-notif-konten.geser {
+  transition: none;
+}
+
+.item-notif-konten.hilang {
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+  transform: translateX(-100%) !important;
+  opacity: 0;
+}
+
+.item-notif-ikon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent, #e8934a);
+  color: #1a0f04;
+  font-size: 14px;
+}
+
+/* Item notifikasi "Pembayaran masuk" di dalam panel — ikon hijau,
+   beda dari "Pesanan masuk" yang oranye (lihat .item-notif-ikon di atas). */
+.item-notif-ikon-pembayaran {
+  background: var(--green, #3fae58);
+  color: #0c1f10;
+}
+
+.item-notif-teks {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.item-notif-teks strong {
+  font-size: 13px;
+  font-family: "Baloo 2", sans-serif;
+}
+
+.item-notif-teks span {
+  font-size: 12px;
+  color: var(--text-dim, #b2a296);
+}
+
+.item-notif-teks .item-notif-waktu {
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: var(--text-faint, #6f6259);
+}
+
+.btn-hapus-item-notif {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-faint, #6f6259);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-hapus-item-notif:hover {
+  color: var(--red, #e15c4f);
+  background: var(--red-bg, rgba(225, 92, 79, 0.12));
+}
+
+@media (max-width: 640px) {
+  .panel-notif-pesanan {
+    width: 100%;
+  }
+}

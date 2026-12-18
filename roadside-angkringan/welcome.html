@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>Roadside — Hey, Roadies!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@600;800&family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link href="https://fonts.cdnfonts.com/css/br-segma" rel="stylesheet" />
+    <link href="https://fonts.cdnfonts.com/css/kathiega" rel="stylesheet" />
+    <link href="https://fonts.cdnfonts.com/css/braah-one" rel="stylesheet" />
+    <link href="https://fonts.cdnfonts.com/css/caveat" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <link href="https://fonts.cdnfonts.com/css/flex" rel="stylesheet" />
+
+    <link rel="stylesheet" href="css/welcome.css" />
+    <!-- ==== PWA: Manifest, Icon & Meta (jangan dihapus) ==== -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#170f0a" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/icons/favicon-16x16.png"
+    />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Roadside" />
+    <link rel="stylesheet" href="/css/pwa-install.css" />
+  </head>
+  <body>
+    <div class="panggung">
+      <div class="konten">
+        <div class="logo-wrap" id="logoWrap">
+          <img
+            src="assets/img/logo-roadside.png"
+            alt="Roadside"
+            class="logo-img"
+            id="logoImg"
+          />
+        </div>
+        <p class="tagline">COFFEE &amp; GOOD VIBES</p>
+
+        <div class="headline">
+          <span class="hey">Ngopi</span>
+          <span class="roadies">Yuk!!</span>
+        </div>
+        <p class="subjudul">
+          Biar pesanan nggak nyasar,<br />
+          tulis nama & nomor meja kamu dulu ya. ☕
+        </p>
+
+        <form class="kartu" id="formNama">
+          <div class="kartu-label-row">
+            <label for="inputNama"
+              >Boleh tau nama kamu sama nomor mejanya?</label
+            >
+          </div>
+
+          <div class="input-wrap">
+            <i class="fa-solid fa-user icon-user"></i>
+            <input
+              type="text"
+              id="inputNama"
+              placeholder="Tulis nama kamu di sini..."
+              maxlength="25"
+              autocomplete="off"
+            />
+          </div>
+
+          <p class="pesan-error" id="pesanError">
+            Nama jangan kosong ya, biar barista bisa manggil kamu 😉
+          </p>
+
+          <div class="input-wrap">
+            <i class="fa-solid fa-chair icon-user"></i>
+            <input
+              type="text"
+              id="inputMeja"
+              placeholder="Contoh: 12"
+              maxlength="4"
+              inputmode="numeric"
+              autocomplete="off"
+            />
+          </div>
+
+          <p class="pesan-error" id="pesanErrorMeja">
+            Nomor meja jangan kosong ya, biar pesanan sampai ke meja kamu 😉
+          </p>
+
+          <button type="submit" class="btn-mulai">
+            <i class="fa-solid fa-mug-hot"></i>
+            <span>Mulai Ngopi</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+
+          <button type="button" class="link-cek-pesanan" id="btnCekPesanan">
+            <i class="fa-solid fa-receipt"></i>
+            <span>Sudah pesan? <u>Cek pesananmu</u></span>
+          </button>
+        </form>
+
+        <div class="catatan-wrap">
+          <img src="assets/img/panah.png" alt="Panah" class="panah-catatan" />
+
+          <p class="catatan-kecil">
+            🚦Lampu merah boleh bikin nunggu, kopi jangan.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <a
+      href="/admin/login.html"
+      class="btn-admin"
+      id="btnAdmin"
+      aria-label="Masuk sebagai Admin"
+      title="Admin"
+    >
+      <i class="fa-solid fa-user-shield"></i>
+    </a>
+
+    <script type="module" src="js/welcome.js"></script>
+    <!-- ==== PWA: registrasi Service Worker + tombol & popup Install ==== -->
+    <script type="module">
+      import { initPwaInstall } from "/js/pwa-install.js";
+      initPwaInstall();
+    </script>
+  </body>
+</html>

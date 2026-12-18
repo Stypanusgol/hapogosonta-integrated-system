@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>Roadside — Struk Pesanan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/struk.css" />
+    <link rel="stylesheet" href="css/status-pesanan.css" />
+    <!-- ==== PWA: Manifest, Icon & Meta (jangan dihapus) ==== -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#170f0a" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/icons/favicon-16x16.png"
+    />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Roadside" />
+    <!-- ==== Tema Gelap/Terang (jangan dihapus) ==== -->
+    <link rel="stylesheet" href="/css/tema-terang.css" />
+    <script src="/js/tema.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <!-- Header halaman (nggak ikut ke-print) -->
+      <header class="topbar">
+        <button class="btn-back" id="btnBack" aria-label="Kembali ke menu">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <div class="topbar-judul" id="topbarJudul">Rincian Pesanan</div>
+        <div class="topbar-side"></div>
+      </header>
+
+      <!-- ============================================================
+           STRUK BELANJA — bagian ini yang di-print / di-download
+      ============================================================ -->
+      <div class="struk-wrap">
+        <div class="struk" id="strukArea">
+          <div class="struk-gerigi struk-gerigi-atas" aria-hidden="true"></div>
+
+          <div class="struk-isi">
+            <div class="struk-logo-wrap">
+              <img
+                src="assets/img/Hitam_Roadside-removebg-preview.png"
+                alt="Roadside"
+                class="struk-logo"
+              />
+            </div>
+            <p class="struk-toko-nama">PESANAN ANDA</p>
+            <p class="struk-alamat">
+              Jl. Renville Loket Betahamu Pematangsiantar<br />
+              0895-3513-21759
+            </p>
+
+            <div class="struk-garis-putus"></div>
+
+            <div class="struk-info-row">
+              <span>No. Pesanan</span>
+              <span id="strukNomor">-</span>
+            </div>
+            <div class="struk-info-row">
+              <span>Tanggal</span>
+              <span id="strukTanggal">-</span>
+            </div>
+            <div class="struk-info-row">
+              <span>Jam</span>
+              <span id="strukJam">-</span>
+            </div>
+            <div class="struk-info-row">
+              <span>Meja</span>
+              <span id="strukMeja">-</span>
+            </div>
+            <div class="struk-info-row">
+              <span>Atas Nama</span>
+              <span id="strukNama">-</span>
+            </div>
+
+            <div class="struk-garis-putus"></div>
+
+            <div class="struk-item-list" id="strukItemList">
+              <!-- diisi JS -->
+            </div>
+
+            <div class="struk-garis-putus"></div>
+
+            <div class="struk-total-row">
+              <span>TOTAL</span>
+              <span id="strukTotal">Rp 0</span>
+            </div>
+
+            <div class="struk-garis-putus struk-garis-putus-tipis"></div>
+
+            <p class="struk-footer-note">
+              Terima kasih sudah ngopi di Roadside ☕<br />
+              Semoga harimu makin bersemangat!
+            </p>
+          </div>
+
+          <div class="struk-gerigi struk-gerigi-bawah" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Tombol aksi (nggak ikut ke-print) -->
+      <div class="aksi-struk">
+        <button type="button" class="btn-aksi-outline" id="btnCetak">
+          <i class="fa-solid fa-print"></i> Cetak
+        </button>
+        <button type="button" class="btn-aksi-outline" id="btnDownload">
+          <i class="fa-solid fa-download"></i> Download
+        </button>
+      </div>
+
+      <button type="button" class="btn-bayar-pesanan" id="btnBayarPesanan">
+        <i class="fa-solid fa-wallet"></i> Bayar Pesanan
+      </button>
+    </div>
+
+    <!-- ============================================================
+         POPUP METODE PEMBAYARAN — Cash / Scan QR Code
+    ============================================================ -->
+    <div class="modal-overlay" id="modalBayar">
+      <div class="modal-bayar-popup">
+        <button class="modal-close" id="modalBayarClose" aria-label="Tutup">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <p class="modal-bayar-judul">Pilih Metode Pembayaran</p>
+        <p class="modal-bayar-total">
+          Total: <span id="modalBayarTotal">Rp 0</span>
+        </p>
+
+        <div class="modal-bayar-pilihan">
+          <button type="button" class="btn-metode-bayar" id="btnMetodeCash">
+            <i class="fa-solid fa-money-bill-wave"></i>
+            <span>Cash</span>
+          </button>
+          <button type="button" class="btn-metode-bayar" id="btnMetodeQr">
+            <i class="fa-solid fa-qrcode"></i>
+            <span>Scan QR Code</span>
+          </button>
+        </div>
+
+        <!-- muncul kalau pilih Cash -->
+        <div class="info-cash" id="infoCash">
+          <i class="fa-solid fa-circle-info"></i>
+          <p>
+            Pesananmu langsung masuk ke barista. Silakan bayar tunai di kasir
+            dan sebutkan nomor pesananmu ya 🙏
+          </p>
+          <button type="button" class="btn-oke-cash" id="btnOkeCash">
+            Oke, Pesan Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script type="module" src="js/struk.js"></script>
+    <script type="module" src="js/status-pesanan.js"></script>
+    <!-- ==== PWA: registrasi Service Worker (app shell cache) ==== -->
+    <script type="module">
+      import { registerServiceWorker } from "/js/pwa-install.js";
+      registerServiceWorker();
+    </script>
+  </body>
+</html>

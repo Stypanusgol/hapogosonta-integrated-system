@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/font/fonts.css" />
+    <link rel="stylesheet" href="../css/app.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <!-- Sambutan setelah login: sembunyikan konten dari awal agar tidak berkedip -->
+    <script>
+      try {
+        if (
+          sessionStorage.getItem("smartstock_sambutan") &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          document.documentElement.classList.add("sambutan-aktif");
+        }
+      } catch (e) {}
+    </script>
+    <meta name="theme-color" content="#1b4332" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="256x256"
+      href="../assets/img/tab-icon.png"
+    />
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+    <!-- Chart.js untuk semua grafik (dimuat sebelum modul di bawah) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SmartStock" />
+    <script src="../js/core/pwa.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar"></aside>
+
+      <div class="main">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="konten-halaman">
+          <!-- ===== Sapaan + banner ===== -->
+          <section class="sapaan-halaman">
+            <div class="sapaan-teks">
+              <h1 id="judulSapaan">Selamat datang!</h1>
+              <p>
+                Berikut adalah ringkasan aktivitas dan kondisi bisnis Anda hari
+                ini.
+              </p>
+              <p class="info-mulai" id="infoMulai" hidden>
+                <i class="fa-solid fa-seedling"></i> Data masih kosong. Mulai
+                dari menambah <a href="bahan-baku.html">Bahan Baku</a>, lalu
+                atur <a href="resep-menu.html">Resep &amp; Menu</a>.
+              </p>
+            </div>
+          </section>
+
+          <!-- ===== Ringkasan (KPI) ===== -->
+          <section
+            class="grid-kpi"
+            id="kpiGrid"
+            aria-label="Ringkasan"
+          ></section>
+
+          <!-- ===== Ringkasan Keuangan (khusus owner, data asli) =====
+               Disembunyikan dulu; dashboard.js menampilkannya untuk owner. -->
+          <section class="grid-12" id="bagianKeuangan" hidden>
+            <article class="kartu-dash span-12">
+              <div class="kartu-kepala">
+                <h3>
+                  Ringkasan Keuangan <small id="subKeuangan">(bulan ini)</small>
+                </h3>
+                <button
+                  type="button"
+                  class="link-kecil"
+                  data-ke="keuangan.html"
+                >
+                  Lihat detail
+                </button>
+              </div>
+              <div class="keuangan-isi">
+                <div class="keuangan-kartu" id="keuanganKartu">
+                  <p class="status-keuangan">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Memuat data
+                    keuangan...
+                  </p>
+                </div>
+                <div class="keuangan-grafik">
+                  <div class="area-grafik pendek">
+                    <canvas id="grafikKeuangan"></canvas>
+                  </div>
+                  <p class="kosong-keuangan" id="kosongKeuangan" hidden>
+                    Belum ada pendapatan atau pembelian bulan ini.
+                  </p>
+                </div>
+              </div>
+              <p class="penjelasan" id="penjelasanKeuangan">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span
+                  ><strong>Cara membaca:</strong> pendapatan dari pesanan
+                  Roadside yang sudah selesai, pengeluaran dari pembelian bahan.
+                  <b>Estimasi selisih</b> hanyalah pendapatan dikurangi
+                  pembelian, bukan laba bersih. <b>Laba kotor</b> hanya
+                  menghitung pesanan yang sudah punya catatan Penggunaan.
+                  Rincian dan peringatan data ada di halaman Keuangan.</span
+                >
+              </p>
+            </article>
+          </section>
+
+          <!-- ===== Stok yang perlu dibeli (tindakan utama) ===== -->
+          <section class="grid-12">
+            <article class="kartu-dash span-12" id="kartuStokBeli">
+              <div class="kartu-kepala">
+                <h3>
+                  Stok yang Perlu Dibeli <small>(menipis atau kritis)</small>
+                </h3>
+                <button
+                  type="button"
+                  class="link-kecil"
+                  data-ke="bahan-baku.html"
+                >
+                  Lihat Bahan Baku
+                </button>
+              </div>
+              <div class="tabel-bungkus">
+                <table class="tabel" id="tabelStokBeli"></table>
+              </div>
+              <p class="penjelasan">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span
+                  ><strong>Cara membaca:</strong> "Sisa hari" = stok sekarang
+                  dibagi rata-rata pemakaian per hari. <b>Kritis</b> ≤ 2 hari,
+                  <b>Menipis</b> ≤ 5 hari. Saran beli = kebutuhan 7 hari
+                  (ditambah cadangan 10%) dikurangi stok yang ada.</span
+                >
+              </p>
+            </article>
+          </section>
+
+          <!-- ===== Penggunaan bahan + analisis menu ===== -->
+          <section class="grid-12">
+            <article class="kartu-dash span-7">
+              <div class="kartu-kepala">
+                <h3 id="judulPenggunaan">
+                  Penggunaan Bahan Baku <small>(7 Hari Terakhir)</small>
+                </h3>
+                <div class="toggle" id="toggleRentang">
+                  <button type="button" data-mode="harian" class="aktif">
+                    Harian
+                  </button>
+                  <button type="button" data-mode="mingguan">Mingguan</button>
+                </div>
+              </div>
+              <div class="area-grafik">
+                <canvas id="grafikPenggunaan"></canvas>
+              </div>
+              <p class="kosong-grafik" id="kosongPenggunaan" hidden>
+                Belum ada pemakaian bahan dalam 4 minggu terakhir. Grafik muncul
+                setelah ada catatan di Stock Usage.
+              </p>
+              <p class="penjelasan">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span
+                  ><strong>Cara membaca:</strong> tiap garis adalah satu bahan.
+                  Garis yang naik berarti bahan itu makin banyak dipakai.
+                  Arahkan kursor ke titik untuk melihat angkanya.</span
+                >
+              </p>
+            </article>
+
+            <article class="kartu-dash span-5">
+              <div class="kartu-kepala">
+                <h3>Analisis Menu</h3>
+                <button
+                  type="button"
+                  class="link-kecil"
+                  data-ke="resep-menu.html"
+                >
+                  Lihat Semua
+                </button>
+              </div>
+              <div class="tab-kecil" id="tabMenu">
+                <button type="button" data-tab="hpp" class="aktif">
+                  Biaya Produksi Tertinggi
+                </button>
+                <button type="button" data-tab="profit">
+                  Gross Profit Tertinggi
+                </button>
+              </div>
+              <div class="tabel-bungkus">
+                <table class="tabel" id="tabelMenu"></table>
+              </div>
+              <p class="penjelasan" id="penjelasanMenu"></p>
+            </article>
+          </section>
+
+          <!-- ===== Aktivitas dan peringatan lainnya ===== -->
+          <section class="grid-12">
+            <article class="kartu-dash span-12">
+              <div class="kartu-kepala">
+                <h3>Aktivitas &amp; Peringatan Lainnya</h3>
+              </div>
+              <ul class="daftar-notif" id="daftarNotif"></ul>
+            </article>
+          </section>
+
+          <!-- ===== Statistical Insights ===== -->
+          <section class="grid-12" id="statistikOverview">
+            <article class="kartu-dash span-12">
+              <div class="kartu-kepala">
+                <h3>
+                  Statistical Insights
+                  <small>Analisis Statistik Persediaan</small>
+                </h3>
+                <button
+                  type="button"
+                  class="link-kecil"
+                  data-ke="analisis.html"
+                >
+                  Analisis Lengkap
+                </button>
+              </div>
+              <p class="stat-pembuka">
+                Analisis statistika deskriptif terhadap pola penggunaan bahan
+                baku. <span id="subStatistik"></span>
+              </p>
+              <div id="gridStatistik"></div>
+            </article>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="../js/dashboard.js"></script>
+  </body>
+</html>

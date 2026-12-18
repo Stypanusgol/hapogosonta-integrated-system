@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login | SmartStock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/font/fonts.css" />
+    <link rel="stylesheet" href="../css/login.css" />
+    <meta name="theme-color" content="#226847" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="256x256"
+      href="../assets/img/tab-icon.png"
+    />
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SmartStock" />
+    <script src="../js/core/pwa.js" defer></script>
+  </head>
+  <body>
+    <div class="panggung fit">
+      <main class="split">
+        <!-- Sisi kiri: gambar brand -->
+        <aside class="split-visual">
+          <img
+            src="../assets/img/side-login.png"
+            alt="SmartStock — Kelola stok dengan lebih cerdas"
+          />
+        </aside>
+
+        <!-- Sisi kanan: form login -->
+        <section class="split-form">
+          <img
+            class="logo-mobile"
+            src="../assets/img/Smart1.png"
+            alt="SmartStock Inventory Intelligence"
+          />
+
+          <h1 class="judul">Welcome Back!</h1>
+          <p class="sub">Masuk ke akun SmartStock Anda untuk melanjutkan</p>
+
+          <form id="formLogin">
+            <div
+              class="pilih-peran"
+              role="radiogroup"
+              aria-label="Masuk sebagai"
+            >
+              <label class="peran-opsi">
+                <input type="radio" name="peran" value="owner" checked />
+                <span><i class="fa-solid fa-user-tie"></i> Owner</span>
+              </label>
+              <label class="peran-opsi">
+                <input type="radio" name="peran" value="staff" />
+                <span><i class="fa-solid fa-user"></i> Staff</span>
+              </label>
+            </div>
+            <p class="info-peran" id="infoPeran"></p>
+
+            <label class="input-label" for="inputEmail">Email</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-envelope icon-input"></i>
+              <input
+                type="email"
+                id="inputEmail"
+                placeholder="nama@perusahaan.com"
+                autocomplete="username"
+              />
+            </div>
+            <p class="pesan-error" id="pesanErrorEmail">
+              Email jangan kosong ya, isi dulu buat lanjut login.
+            </p>
+
+            <label class="input-label" for="inputPassword">Password</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-lock icon-input"></i>
+              <input
+                type="password"
+                id="inputPassword"
+                placeholder="Masukkan password"
+                autocomplete="current-password"
+              />
+              <button
+                type="button"
+                class="btn-toggle-password"
+                id="btnTogglePassword"
+                aria-label="Tampilkan password"
+              >
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+            <p class="pesan-error" id="pesanErrorPassword">
+              Password jangan kosong ya, isi dulu buat lanjut login.
+            </p>
+
+            <div class="baris-opsi">
+              <label class="ingat-saya">
+                <input type="checkbox" id="checkIngat" checked />
+                <span class="kotak-cek">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+                <span>Ingat saya</span>
+              </label>
+              <button type="button" class="link-lupa" id="btnLupaPassword">
+                Lupa password?
+              </button>
+            </div>
+
+            <button type="submit" class="btn-login" id="btnLogin">
+              <span>Login</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <div id="blokGoogle">
+              <div class="pembatas">
+                <span>atau</span>
+              </div>
+
+              <!-- Kode akses developer: wajib diisi untuk login Google -->
+              <label class="input-label" for="inputKodeAksesGoogle"
+                >Kode akses developer</label
+              >
+              <div class="input-wrap kompak">
+                <i class="fa-solid fa-key icon-input"></i>
+                <input
+                  type="text"
+                  id="inputKodeAksesGoogle"
+                  placeholder="Wajib diisi untuk login Google"
+                  autocomplete="off"
+                />
+                <span class="icon-kode-cek" id="iconKodeAksesGoogleCek">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M7 12.5l3.2 3.2L17 8.5"></path>
+                  </svg>
+                </span>
+              </div>
+              <p class="pesan-error" id="pesanErrorKodeAksesGoogle">
+                Kode akses developer jangan kosong ya.
+              </p>
+
+              <button
+                type="button"
+                class="btn-login-google"
+                id="btnLoginGoogle"
+              >
+                <img
+                  src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                  alt=""
+                  class="icon-google"
+                />
+                <span>Login dengan Google</span>
+              </button>
+            </div>
+
+            <p class="link-daftar" id="linkDaftar">
+              Belum punya akun?
+              <a href="register.html">Daftar di sini</a>
+            </p>
+            <p class="link-daftar" id="catatanStaff" hidden>
+              Belum punya akun Staff?
+              <a href="register.html?peran=staff">Daftar sebagai Staff</a>
+              (perlu konfirmasi Owner).
+            </p>
+          </form>
+        </section>
+      </main>
+
+      <p class="footer-hak">
+        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+        <span
+          >SmartStock © <span id="tahunHakCipta">2026</span>. All rights
+          reserved.</span
+        >
+      </p>
+    </div>
+
+    <script>
+      document.getElementById("tahunHakCipta").textContent =
+        new Date().getFullYear();
+    </script>
+    <script type="module" src="../js/login.js"></script>
+  </body>
+</html>

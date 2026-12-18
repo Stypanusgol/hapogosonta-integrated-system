@@ -1,0 +1,332 @@
+/* ===========================================================
+   Roadside — riwayat.html
+   Numpang palet & layout dari pesanan.css, ditambah
+   toolbar, filter periode, tabel transaksi, dan pagination.
+   =========================================================== */
+
+/* ============== TOOLBAR (search + filter) ============== */
+.riwayat-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.riwayat-toolbar .filter-status {
+  margin-bottom: 0;
+}
+
+.kotak-cari-riwayat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 240px;
+  min-width: 220px;
+  padding: 10px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-faint);
+}
+
+.kotak-cari-riwayat input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+}
+
+.kotak-cari-riwayat input::placeholder {
+  color: var(--text-faint);
+}
+
+/* ============== JUDUL + PERIODE ============== */
+.judul-riwayat {
+  border-left: 4px solid var(--accent);
+  padding-left: 12px;
+}
+
+.periode-riwayat,
+.rentang-tanggal input {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  color: var(--text);
+}
+
+.periode-riwayat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.periode-riwayat i {
+  color: var(--accent);
+}
+
+.periode-riwayat select {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font:
+    600 13px "Inter",
+    sans-serif;
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+.periode-riwayat option {
+  background: var(--bg-card);
+  color: var(--text);
+}
+
+.rentang-tanggal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+
+.rentang-tanggal[hidden] {
+  display: none;
+}
+
+.rentang-tanggal input {
+  margin-left: 6px;
+  padding: 7px 12px;
+  font-family: inherit;
+}
+
+/* ============== TABEL ============== */
+.panel-riwayat {
+  container-type: inline-size;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.tabel-riwayat {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.tabel-riwayat th {
+  padding: 11px 10px;
+  background: var(--bg-card-soft);
+  color: var(--text-dim);
+  font-weight: 600;
+  text-align: left;
+}
+
+.tabel-riwayat td {
+  padding: 7px 10px;
+  border-top: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.tabel-riwayat tbody tr {
+  cursor: pointer;
+}
+
+.tabel-riwayat tbody tr:hover {
+  background: var(--bg-card-soft);
+}
+
+.tabel-riwayat small {
+  color: var(--text-dim);
+  font-size: 11.5px;
+}
+
+.k-total small,
+.k-tanggal small {
+  display: block;
+}
+
+.k-nomor,
+.k-total {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.k-nomor i {
+  margin-right: 6px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(232, 147, 74, 0.14);
+  color: var(--accent);
+}
+
+.k-tanggal {
+  white-space: nowrap;
+}
+
+.tag-asal {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(232, 147, 74, 0.14);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tag-asal.kasir {
+  background: var(--blue-bg);
+  color: var(--blue);
+}
+
+.badge-status-pesanan.selesai {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.badge-status-pesanan.dibatalkan {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.k-status span {
+  white-space: nowrap;
+}
+
+.btn-detail,
+.kaki-riwayat button {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-detail {
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+
+.btn-detail:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ============== KAKI + PAGINATION ============== */
+.kaki-riwayat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.kaki-riwayat nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kaki-riwayat button {
+  min-width: 32px;
+  height: 32px;
+}
+
+.kaki-riwayat button.aktif {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a0f04;
+}
+
+.kaki-riwayat button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Layar sempit: tiap baris disusun jadi blok ringkas */
+@container (max-width: 760px) {
+  .tabel-riwayat thead {
+    display: none;
+  }
+
+  .tabel-riwayat,
+  .tabel-riwayat tbody {
+    display: block;
+  }
+
+  .tabel-riwayat tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 10px;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .tabel-riwayat td {
+    padding: 0;
+    border: none;
+  }
+
+  .k-status,
+  .k-total,
+  .k-tanggal,
+  .k-aksi {
+    text-align: right;
+  }
+
+  .k-nomor {
+    order: 1;
+  }
+  .k-status {
+    order: 2;
+  }
+  .k-pelanggan {
+    order: 3;
+  }
+  .k-tanggal {
+    order: 4;
+  }
+  .k-menu {
+    order: 5;
+  }
+  .k-total {
+    order: 6;
+  }
+  .k-aksi {
+    order: 7;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .riwayat-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Di layout column, flex-basis 240px kepakai buat TINGGI, bukan
+     lebar, makanya kotak cari jadi raksasa. Reset di sini. */
+  .kotak-cari-riwayat {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    padding: 11px 14px;
+  }
+
+  .topbar-admin {
+    flex-wrap: wrap;
+  }
+}

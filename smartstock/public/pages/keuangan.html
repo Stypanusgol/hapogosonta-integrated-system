@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Keuangan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/font/fonts.css" />
+    <link rel="stylesheet" href="../css/app.css" />
+    <link rel="stylesheet" href="../css/komponen.css" />
+    <link rel="stylesheet" href="../css/bahan-baku.css" />
+    <link rel="stylesheet" href="../css/keuangan.css" />
+    <meta name="theme-color" content="#1b4332" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="256x256"
+      href="../assets/img/tab-icon.png"
+    />
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+    <!-- Chart.js untuk grafik harian (dimuat sebelum modul di bawah) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <!-- Mesin PDF yang sama dengan halaman Laporan -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <!-- Export Excel (SheetJS) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SmartStock" />
+    <script src="../js/core/pwa.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar"></aside>
+
+      <div class="main">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="konten-halaman">
+          <!-- ===== Judul halaman ===== -->
+          <section class="halaman-kepala">
+            <div>
+              <h1>Keuangan</h1>
+              <p>
+                Pendapatan dari pesanan Roadside yang sudah selesai, pengeluaran
+                dari pembelian bahan, serta keuntungan dan laba kotor pada
+                periode yang dipilih.
+              </p>
+            </div>
+            <div class="aksi-kepala" id="aksiExport" hidden>
+              <button type="button" class="btn-garis" id="btnExcel" disabled>
+                <i class="fa-solid fa-file-excel"></i> Excel
+              </button>
+              <button type="button" class="btn-utama" id="btnPdf" disabled>
+                <i class="fa-solid fa-file-pdf"></i> PDF
+              </button>
+            </div>
+          </section>
+
+          <!-- Khusus owner -->
+          <section id="bukanOwner" class="kartu-dash pesan-keuangan" hidden>
+            <i class="fa-solid fa-lock"></i>
+            <div>
+              <strong>Keuangan hanya untuk owner.</strong>
+              <p>
+                Halaman ini memuat pendapatan, biaya, dan laba. Minta owner
+                untuk membukanya.
+              </p>
+            </div>
+          </section>
+
+          <div id="isiKeuangan" hidden>
+            <!-- ===== Periode ===== -->
+            <section class="kartu-dash">
+              <div class="toolbar toolbar-periode">
+                <label class="isian-keuangan">
+                  <span>Periode</span>
+                  <select class="pilih" id="selPeriode" aria-label="Periode">
+                    <option value="bulan-ini">Bulan ini</option>
+                    <option value="bulan-lalu">Bulan lalu</option>
+                    <option value="7">7 hari terakhir</option>
+                    <option value="30">30 hari terakhir</option>
+                    <option value="kustom">Pilih tanggal...</option>
+                  </select>
+                </label>
+                <label class="isian-keuangan" id="boxDari" hidden>
+                  <span>Dari tanggal</span>
+                  <input type="date" class="pilih" id="tglDari" />
+                </label>
+                <label class="isian-keuangan" id="boxSampai" hidden>
+                  <span>Sampai tanggal</span>
+                  <input type="date" class="pilih" id="tglSampai" />
+                </label>
+              </div>
+              <p class="info-periode" id="infoPeriode"></p>
+              <p class="galat-periode" id="galatPeriode" hidden></p>
+            </section>
+
+            <!-- ===== Peringatan data ===== -->
+            <section
+              class="daftar-peringatan"
+              id="areaPeringatan"
+              aria-live="polite"
+              hidden
+            ></section>
+
+            <!-- ===== 4 kartu ringkasan ===== -->
+            <section
+              class="grid-ringkas grid-keuangan"
+              id="ringkasan"
+              aria-label="Ringkasan keuangan"
+            >
+              <div class="status-muat">
+                <i class="fa-solid fa-spinner fa-spin"></i> Memuat data...
+              </div>
+            </section>
+
+            <!-- ===== Grafik harian ===== -->
+            <section class="kartu-dash">
+              <header class="kartu-kepala">
+                <h2>Pendapatan dan pengeluaran per hari</h2>
+                <p>
+                  Pengeluaran dicatat pada tanggal pembelian, bukan saat bahan
+                  dipakai.
+                </p>
+              </header>
+              <div class="grafik-keuangan">
+                <canvas id="grafikHarian"></canvas>
+              </div>
+              <p class="kosong-grafik" id="kosongGrafik" hidden>
+                Belum ada pendapatan atau pembelian pada periode ini.
+              </p>
+            </section>
+
+            <!-- ===== Rincian ===== -->
+            <div class="grid-rincian">
+              <section class="kartu-dash">
+                <header class="kartu-kepala">
+                  <h2>Pendapatan</h2>
+                  <p>Pesanan berstatus selesai.</p>
+                </header>
+                <div id="rincianPendapatan"></div>
+              </section>
+
+              <section class="kartu-dash">
+                <header class="kartu-kepala">
+                  <h2>Laba kotor</h2>
+                  <p>Pendapatan dikurangi HPP, per pesanan yang sama.</p>
+                </header>
+                <div id="rincianLaba"></div>
+              </section>
+            </div>
+
+            <section class="kartu-dash catatan-waste" id="infoWaste"></section>
+
+            <!-- ===== Tabel rincian ===== -->
+            <section class="kartu-dash">
+              <div class="toolbar">
+                <div class="saklar-tabel" role="tablist" aria-label="Tabel">
+                  <button
+                    type="button"
+                    class="aktif"
+                    data-tab="pesanan"
+                    role="tab"
+                    aria-selected="true"
+                  >
+                    Pesanan selesai
+                  </button>
+                  <button
+                    type="button"
+                    data-tab="pembelian"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    Pembelian bahan
+                  </button>
+                </div>
+              </div>
+
+              <div id="areaTabel" aria-live="polite"></div>
+              <p class="info-jumlah" id="infoJumlah"></p>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="../js/keuangan.js"></script>
+  </body>
+</html>

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registrasi | SmartStock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/font/fonts.css" />
+    <link rel="stylesheet" href="../css/login.css" />
+    <meta name="theme-color" content="#226847" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="256x256"
+      href="../assets/img/tab-icon.png"
+    />
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SmartStock" />
+    <script src="../js/core/pwa.js" defer></script>
+  </head>
+  <body>
+    <div class="panggung">
+      <main class="split">
+        <!-- Sisi kiri: gambar brand -->
+        <aside class="split-visual">
+          <img
+            src="../assets/img/side-login.png"
+            alt="SmartStock — Kelola stok dengan lebih cerdas"
+          />
+        </aside>
+
+        <!-- Sisi kanan: form registrasi -->
+        <section class="split-form">
+          <img
+            class="logo-mobile"
+            src="../assets/img/Smart1.png"
+            alt="SmartStock Inventory Intelligence"
+          />
+
+          <h1 class="judul" id="judulDaftar">Daftar Owner</h1>
+          <p class="sub" id="subDaftar">
+            Buat akun owner baru untuk mengelola stok dan bahan baku.
+          </p>
+
+          <div
+            class="pilih-peran"
+            role="radiogroup"
+            aria-label="Daftar sebagai"
+          >
+            <label class="peran-opsi">
+              <input type="radio" name="peranDaftar" value="owner" checked />
+              <span><i class="fa-solid fa-user-tie"></i> Owner</span>
+            </label>
+            <label class="peran-opsi">
+              <input type="radio" name="peranDaftar" value="staff" />
+              <span><i class="fa-solid fa-user"></i> Staff</span>
+            </label>
+          </div>
+
+          <div class="kotak-info" id="infoStaffDaftar" hidden>
+            <strong>Akun Staff perlu dikonfirmasi Owner.</strong> Isi data di
+            bawah, lalu tunggu Owner menyetujui akunmu. Setelah disetujui, kamu
+            bisa login lewat halaman Login dengan memilih peran Staff.
+          </div>
+
+          <form id="formRegister" novalidate>
+            <div id="blokKodeDev">
+              <label class="input-label" for="inputKodeAkses"
+                >Kode akses developer</label
+              >
+              <div class="input-wrap kompak">
+                <i class="fa-solid fa-key icon-input"></i>
+                <input
+                  type="text"
+                  id="inputKodeAkses"
+                  placeholder="Masukkan kode akses dari developer"
+                  autocomplete="off"
+                />
+                <span class="icon-kode-cek" id="iconKodeAksesCek">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M7 12.5l3.2 3.2L17 8.5"></path>
+                  </svg>
+                </span>
+              </div>
+              <p class="pesan-error" id="pesanErrorKodeAkses">
+                Kode akses developer jangan kosong ya.
+              </p>
+            </div>
+
+            <div id="blokKodeToko" hidden>
+              <label class="input-label" for="inputKodeToko">Kode toko</label>
+              <div class="input-wrap kompak">
+                <i class="fa-solid fa-store icon-input"></i>
+                <input
+                  type="text"
+                  id="inputKodeToko"
+                  placeholder="Kode toko dari Owner"
+                  autocomplete="off"
+                />
+              </div>
+              <p class="pesan-error" id="pesanErrorKodeToko">
+                Kode toko jangan kosong ya. Minta ke Owner toko.
+              </p>
+            </div>
+
+            <div class="baris-dua-kolom">
+              <div class="kolom">
+                <label class="input-label" for="inputNamaDepan"
+                  >Nama depan</label
+                >
+                <div class="input-wrap kompak">
+                  <i class="fa-solid fa-user icon-input"></i>
+                  <input
+                    type="text"
+                    id="inputNamaDepan"
+                    placeholder="Budi"
+                    autocomplete="given-name"
+                  />
+                </div>
+                <p class="pesan-error" id="pesanErrorNamaDepan">
+                  Nama depan jangan kosong ya.
+                </p>
+              </div>
+
+              <div class="kolom">
+                <label class="input-label" for="inputNamaBelakang"
+                  >Nama belakang</label
+                >
+                <div class="input-wrap kompak">
+                  <i class="fa-solid fa-user icon-input"></i>
+                  <input
+                    type="text"
+                    id="inputNamaBelakang"
+                    placeholder="Santoso"
+                    autocomplete="family-name"
+                  />
+                </div>
+                <p class="pesan-error" id="pesanErrorNamaBelakang">
+                  Nama belakang jangan kosong ya.
+                </p>
+              </div>
+            </div>
+
+            <label class="input-label" for="inputEmail">Email</label>
+            <div class="input-wrap kompak">
+              <i class="fa-solid fa-envelope icon-input"></i>
+              <input
+                type="email"
+                id="inputEmail"
+                placeholder="nama@perusahaan.com"
+                autocomplete="username"
+              />
+            </div>
+            <p class="pesan-error" id="pesanErrorEmail">
+              Email jangan kosong ya, isi dulu buat lanjut daftar.
+            </p>
+
+            <div class="baris-dua-kolom">
+              <div class="kolom">
+                <label class="input-label" for="inputPassword">Password</label>
+                <div class="input-wrap kompak">
+                  <i class="fa-solid fa-lock icon-input"></i>
+                  <input
+                    type="password"
+                    id="inputPassword"
+                    placeholder="Min. 6 karakter"
+                    autocomplete="new-password"
+                  />
+                  <button
+                    type="button"
+                    class="btn-toggle-password"
+                    id="btnTogglePassword"
+                    aria-label="Tampilkan password"
+                  >
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+                <p class="pesan-error" id="pesanErrorPassword">
+                  Password minimal 6 karakter ya.
+                </p>
+              </div>
+
+              <div class="kolom">
+                <label class="input-label" for="inputKonfirmasiPassword"
+                  >Konfirmasi password</label
+                >
+                <div class="input-wrap kompak">
+                  <i class="fa-solid fa-lock icon-input"></i>
+                  <input
+                    type="password"
+                    id="inputKonfirmasiPassword"
+                    placeholder="Ulangi password"
+                    autocomplete="new-password"
+                  />
+                  <button
+                    type="button"
+                    class="btn-toggle-password"
+                    id="btnToggleKonfirmasiPassword"
+                    aria-label="Tampilkan konfirmasi password"
+                  >
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+                <p class="pesan-error" id="pesanErrorKonfirmasiPassword">
+                  Konfirmasi password belum cocok nih.
+                </p>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-login" id="btnRegister">
+              <span>Daftar</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <p class="link-daftar">
+              Sudah punya akun?
+              <a href="login.html">Masuk di sini</a>
+            </p>
+          </form>
+        </section>
+      </main>
+
+      <p class="footer-hak">
+        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+        <span
+          >Akses terbatas untuk owner. Data yang kamu isi hanya dipakai untuk
+          login SmartStock.</span
+        >
+      </p>
+    </div>
+
+    <script>
+      // Pilihan peran: Owner pakai kode akses developer,
+      // Staff pakai kode toko dan menunggu konfirmasi Owner
+      (function () {
+        var radio = document.querySelectorAll('input[name="peranDaftar"]');
+        var info = document.getElementById("infoStaffDaftar");
+        var judul = document.getElementById("judulDaftar");
+        var sub = document.getElementById("subDaftar");
+        var blokDev = document.getElementById("blokKodeDev");
+        var blokToko = document.getElementById("blokKodeToko");
+        function terapkan() {
+          var staff =
+            document.querySelector('input[name="peranDaftar"]:checked')
+              .value === "staff";
+          info.hidden = !staff;
+          blokDev.hidden = staff;
+          blokToko.hidden = !staff;
+          judul.textContent = staff ? "Daftar Staff" : "Daftar Owner";
+          sub.textContent = staff
+            ? "Buat akun staff, lalu tunggu konfirmasi dari Owner."
+            : "Buat akun owner baru untuk mengelola stok dan bahan baku.";
+        }
+        for (var i = 0; i < radio.length; i++)
+          radio[i].addEventListener("change", terapkan);
+        if (
+          new URLSearchParams(window.location.search).get("peran") === "staff"
+        ) {
+          document.querySelector(
+            'input[name="peranDaftar"][value="staff"]',
+          ).checked = true;
+        }
+        terapkan();
+      })();
+    </script>
+    <script type="module" src="../js/register.js"></script>
+  </body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <title>Roadside — Riwayat Transaksi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/pesanan.css" />
+    <link rel="stylesheet" href="css/pesanan-detail.css" />
+    <link rel="stylesheet" href="css/riwayat.css" />
+    <!-- ==== PWA: Manifest, Icon & Meta (jangan dihapus) ==== -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#170f0a" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/icons/favicon-16x16.png"
+    />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Roadside" />
+    <!-- ==== Tema Gelap/Terang (jangan dihapus) ==== -->
+    <link rel="stylesheet" href="/css/tema-terang.css" />
+    <script src="/js/tema.js"></script>
+  </head>
+  <body>
+    <div class="layout-admin">
+      <!-- ============================================================
+           SIDEBAR (drawer di mobile, tetap terbuka di desktop)
+      ============================================================ -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <img src="/assets/img/logo-roadside.png" alt="Roadside" />
+          <span>Roadside Admin</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-item">
+            <i class="fa-solid fa-chart-line"></i> Dashboard
+          </a>
+          <a href="menu-admin.html" class="nav-item">
+            <i class="fa-solid fa-mug-saucer"></i> Kelola Menu
+          </a>
+          <a href="pesanan.html" class="nav-item">
+            <i class="fa-solid fa-receipt"></i> Pesanan Masuk
+          </a>
+          <a href="riwayat.html" class="nav-item aktif">
+            <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Transaksi
+          </a>
+          <a href="pengunjung.html" class="nav-item">
+            <i class="fa-solid fa-users"></i> Data Pengunjung
+          </a>
+          <a href="akun.html" class="nav-item">
+            <i class="fa-solid fa-user-gear"></i> Akun Saya
+          </a>
+        </nav>
+
+        <button class="btn-logout" id="btnLogout">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </aside>
+
+      <div class="overlay-sidebar" id="overlaySidebar"></div>
+
+      <!-- ============================================================
+           KONTEN UTAMA
+      ============================================================ -->
+      <main class="konten-admin">
+        <header class="topbar-admin">
+          <button class="btn-burger" id="btnBurger" aria-label="Buka menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="topbar-judul judul-riwayat">
+            <h1>Riwayat Transaksi</h1>
+            <p>Pesanan yang sudah selesai atau dibatalkan.</p>
+          </div>
+          <div class="periode-riwayat">
+            <i class="fa-solid fa-calendar-days"></i>
+            <select id="filterPeriode" aria-label="Periode transaksi">
+              <option value="semua">Semua Periode</option>
+              <option value="hari-ini">Hari Ini</option>
+              <option value="kemarin">Kemarin</option>
+              <option value="7">7 Hari Terakhir</option>
+              <option value="30">30 Hari Terakhir</option>
+              <option value="bulan-ini">Bulan Ini</option>
+              <option value="custom">Pilih Tanggal</option>
+            </select>
+          </div>
+        </header>
+
+        <div class="rentang-tanggal" id="rentangTanggal" hidden>
+          <label>Dari <input type="date" id="tglDari" /></label>
+          <label>Sampai <input type="date" id="tglSampai" /></label>
+        </div>
+
+        <!-- Search + filter -->
+        <div class="riwayat-toolbar">
+          <div class="kotak-cari-riwayat">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="text"
+              id="cariRiwayat"
+              placeholder="Cari nomor pesanan atau nama pembeli..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="filter-status" id="filterStatus">
+            <button type="button" class="chip-filter aktif" data-filter="semua">
+              Semua
+            </button>
+            <button type="button" class="chip-filter" data-filter="selesai">
+              Selesai
+            </button>
+            <button type="button" class="chip-filter" data-filter="dibatalkan">
+              Dibatalkan
+            </button>
+          </div>
+        </div>
+
+        <section class="panel-riwayat" id="panelRiwayat">
+          <table class="tabel-riwayat">
+            <thead>
+              <tr>
+                <th>Nomor Pesanan</th>
+                <th>Pelanggan</th>
+                <th>Menu</th>
+                <th>Total</th>
+                <th>Tanggal</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="isiRiwayat"></tbody>
+          </table>
+          <p class="panel-status" id="statusRiwayat">Memuat riwayat...</p>
+          <div class="kaki-riwayat">
+            <span id="infoRiwayat"></span>
+            <nav id="paginasiRiwayat" aria-label="Halaman"></nav>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ============================================================
+         MODAL DETAIL PESANAN (komponen sama dengan pesanan.html)
+    ============================================================ -->
+    <div class="modal-overlay" id="modalDetailOverlay">
+      <div class="modal-detail-pesanan">
+        <button
+          type="button"
+          class="btn-tutup-detail"
+          id="btnTutupDetailPesanan"
+          aria-label="Tutup"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div id="modalDetailIsi">
+          <p class="panel-status">Memuat detail pesanan...</p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/badge-pesanan.js"></script>
+    <script type="module" src="js/riwayat.js"></script>
+    <script type="module" src="js/akun-nav.js"></script>
+    <!-- ==== PWA: registrasi Service Worker (app shell cache) ==== -->
+    <script type="module">
+      import { registerServiceWorker } from "/js/pwa-install.js";
+      registerServiceWorker();
+    </script>
+  </body>
+</html>

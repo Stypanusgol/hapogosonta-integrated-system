@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>SmartStock</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="256x256"
+      href="assets/img/tab-icon.png"
+    />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SmartStock" />
+    <script src="./js/core/pwa.js" defer></script>
+    <noscript>
+      <meta http-equiv="refresh" content="0; url=/pages/login.html" />
+    </noscript>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #ffffff;
+        overflow: hidden;
+      }
+      .splash {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        background: #ffffff;
+      }
+      .splash video {
+        display: block;
+        width: min(100vw, 1100px);
+        height: auto;
+        max-height: 100%;
+        object-fit: contain;
+        background: #ffffff;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      Splash screen SmartStock: video tampil setiap aplikasi dibuka, lalu
+      lanjut ke halaman login (atau halaman tujuan awal lewat ?next=).
+      Halaman lain memanggil splash ini sekali per sesi lewat
+      js/core/splash.js, jadi membuka alamat halaman mana pun tetap
+      memutar splash dulu.
+    -->
+    <main class="splash">
+      <video
+        id="videoSplash"
+        src="assets/video/splash_screen.mp4"
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+        disablepictureinpicture
+      ></video>
+    </main>
+
+    <script>
+      (function () {
+        var KUNCI = "smartstock_splash_selesai";
+        var BATAS_MAKS_MS = 10000; // jaga-jaga: video macet / tidak bisa diputar
+        var sudahPergi = false;
+
+        // Tujuan setelah splash: hanya halaman di /pages/ (cegah open redirect)
+        function tujuan() {
+          var n = new URLSearchParams(window.location.search).get("next");
+          if (n && /^\/pages\/[A-Za-z0-9_-]+\.html(\?[^#]*)?(#.*)?$/.test(n))
+            return n;
+          return "/pages/login.html";
+        }
+
+        function lanjut() {
+          if (sudahPergi) return;
+          sudahPergi = true;
+          try {
+            sessionStorage.setItem(KUNCI, "1");
+          } catch (e) {}
+          window.location.replace(tujuan());
+        }
+
+        var v = document.getElementById("videoSplash");
+        v.addEventListener("ended", lanjut);
+        v.addEventListener("error", lanjut);
+        setTimeout(lanjut, BATAS_MAKS_MS);
+
+        // Coba dengan suara dulu; kalau browser memblokir, putar tanpa suara
+        v.muted = false;
+        var p = v.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(function () {
+            v.muted = true;
+            var p2 = v.play();
+            if (p2 && typeof p2.catch === "function") p2.catch(lanjut);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

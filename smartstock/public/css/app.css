@@ -1,0 +1,988 @@
+/* ===========================================================
+   SmartStock — app.css
+   Kerangka umum halaman setelah login: sidebar hijau, topbar,
+   kartu, tabel, badge, toast. Dipakai semua halaman (dashboard,
+   bahan baku, dst). CSS khusus tiap halaman ada di file sendiri.
+   =========================================================== */
+
+:root {
+  --page-bg: #faf9f6;
+  --card: #ffffff;
+  --ink: #17352a;
+  --text-dim: #4d6a5d;
+  --text-faint: #7f958a;
+  --accent: #2d6a4f;
+  --accent-soft: #40916c;
+  --accent-deep: #1b4332;
+  --accent-tint: #e6f1ea;
+  --line: rgba(27, 67, 50, 0.1);
+  --ok: #2f9e5b;
+  --ok-tint: #e2f4e8;
+  --warn: #d98a1f;
+  --warn-tint: #fdf1dc;
+  --danger: #c0392b;
+  --danger-tint: #fbe6e3;
+  --info: #3b6fb0;
+  --info-tint: #e3edf8;
+  --sidebar-w: 248px;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(27, 67, 50, 0.05), 0 6px 18px rgba(27, 67, 50, 0.06);
+  --ease: cubic-bezier(0.22, 0.9, 0.32, 1);
+  /* Ganti 3 baris ini untuk mengubah warna topbar */
+  --topbar-bg: #faf9f6;
+  --topbar-bg-solid: #ffffff;
+  --topbar-line: rgba(27, 67, 50, 0.08);
+  --kontrol-bg: #f1f6f3; /* isi kolom cari, lonceng, profil */
+  --kontrol-bg-hover: #e6f1ea;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--page-bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Atribut hidden harus selalu menang, walau elemen punya display dari kelas */
+[hidden] {
+  display: none !important;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* ---------- Kerangka ---------- */
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--sidebar-w);
+}
+
+.konten-halaman {
+  padding: 28px 28px 40px; /* atas, kanan-kiri, bawah */
+  max-width: 1480px;
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-w);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 14px 16px;
+  background: linear-gradient(180deg, #1d4a39 0%, #153427 100%);
+  color: #fff;
+  overflow-y: auto;
+  border-radius: 0 28px 28px 0;
+  box-shadow: 8px 0 24px -6px rgba(45, 106, 79, 0.22);
+  transition: transform 0.28s var(--ease);
+}
+
+.sb-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 8px 22px;
+}
+
+.sb-logo {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.sb-logo svg {
+  width: 24px;
+  height: 24px;
+}
+
+.sb-nama {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.sb-tagline {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.sb-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sb-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.sb-nav a i {
+  width: 18px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.sb-nav a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.sb-nav a.aktif {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 #95d5b2;
+}
+
+.sb-bawah {
+  margin-top: auto;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sb-toko {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sb-toko-ikon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 14px;
+}
+
+.sb-toko-nama {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.sb-toko-paket {
+  margin-top: 2px;
+  font-size: 11px;
+  color: #f2c75c;
+}
+
+.sb-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.sb-user:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sb-user-teks {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sb-user-nama {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sb-user-role {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.sb-user > i {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #74c69d, #2d6a4f);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.sb-overlay {
+  display: none;
+}
+
+/* ---------- Topbar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 68px;
+  padding: 0 28px;
+  background: var(--topbar-bg);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--topbar-line);
+}
+
+.btn-hamburger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 12px;
+  background: var(--kontrol-bg);
+  color: var(--ink);
+  transition: background-color 0.15s ease;
+}
+
+.btn-hamburger:hover {
+  background: var(--kontrol-bg-hover);
+}
+/* ---------- Kolom cari ---------- */
+
+.cari {
+  flex: 1;
+  min-width: 0;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  height: 42px;
+  border-radius: 999px;
+  background: var(--kontrol-bg);
+  border: 1px solid transparent;
+  color: var(--text-faint);
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.cari:hover {
+  background: var(--kontrol-bg-hover);
+}
+
+.cari i {
+  font-size: 14px;
+  transition: color 0.18s ease;
+}
+
+.cari input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+}
+
+.cari input::placeholder {
+  color: var(--text-faint);
+}
+
+.cari:focus-within {
+  background: #fff;
+  border-color: var(--accent-soft);
+  box-shadow: 0 0 0 4px rgba(64, 145, 108, 0.16);
+}
+
+.cari:focus-within i {
+  color: var(--accent);
+}
+
+/* ---------- Sisi kanan topbar ---------- */
+
+.topbar-kanan {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn-lonceng {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: var(--kontrol-bg);
+  color: var(--accent-deep);
+  font-size: 17px;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.btn-lonceng:hover {
+  background: var(--kontrol-bg-hover);
+}
+
+.btn-lonceng:active {
+  transform: scale(0.95);
+}
+
+.badge-lonceng {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--danger);
+  border: 2px solid var(--topbar-bg-solid);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.topbar-tanggal {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-deep);
+}
+
+.topbar-tanggal span {
+  color: var(--text-dim);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px 4px 4px;
+  border: none;
+  border-radius: 999px;
+  background: var(--kontrol-bg);
+  color: var(--ink);
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.topbar-user:hover {
+  background: var(--kontrol-bg-hover);
+}
+
+.topbar-user-teks {
+  display: flex;
+  flex-direction: column;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.topbar-user-teks span {
+  color: var(--text-faint);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.topbar-user > i {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.menu-profil {
+  position: fixed;
+  z-index: 60;
+  min-width: 160px;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 30px rgba(27, 67, 50, 0.18);
+}
+
+.menu-profil[hidden] {
+  display: none;
+}
+
+.menu-profil button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.menu-profil button:hover {
+  background: var(--accent-tint);
+}
+
+.menu-profil button.bahaya {
+  color: var(--danger);
+}
+
+.menu-profil button.bahaya:hover {
+  background: var(--danger-tint);
+}
+
+/* ---------- Kartu, tabel, badge ---------- */
+
+.kartu-dash {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+  min-width: 0;
+}
+
+.kartu-kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.kartu-kepala h3 {
+  font-family: var(--font-judul);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.kartu-kepala h3 small {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.link-kecil {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.link-kecil:hover {
+  text-decoration: underline;
+}
+
+.penjelasan {
+  display: flex;
+  gap: 9px;
+  margin-top: 14px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--accent-tint);
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.penjelasan i {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--accent-soft);
+}
+
+.penjelasan strong {
+  color: var(--accent-deep);
+}
+
+.tabel-bungkus {
+  overflow-x: auto;
+}
+
+.tabel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.tabel th {
+  padding: 8px 8px;
+  background: #f6f7f2;
+  color: var(--text-dim);
+  font-weight: 600;
+  font-size: 11.5px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tabel th:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+.tabel th:last-child {
+  border-radius: 0 8px 8px 0;
+}
+
+.tabel td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.tabel tr:last-child td {
+  border-bottom: none;
+}
+
+.tabel .kanan {
+  text-align: right;
+}
+
+.sel-nama {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+}
+
+.thumb {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge-ok {
+  background: var(--ok-tint);
+  color: var(--ok);
+}
+
+.badge-warn {
+  background: var(--warn-tint);
+  color: var(--warn);
+}
+
+.badge-danger {
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+
+.teks-ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.teks-danger {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* ---------- Toast ---------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 80;
+  max-width: calc(100% - 40px);
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--accent-deep);
+  color: #fff;
+  font-size: 13px;
+  box-shadow: 0 12px 30px rgba(27, 67, 50, 0.3);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  pointer-events: none;
+  transition:
+    opacity 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Responsif: sidebar jadi laci ---------- */
+
+@media (max-width: 1024px) {
+  .main {
+    margin-left: 0;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .app.sb-buka .sidebar {
+    transform: translateX(0);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .app.sb-buka ~ .sb-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgba(23, 53, 42, 0.45);
+  }
+
+  .btn-hamburger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .topbar {
+    padding: 0 16px;
+  }
+
+  .konten-halaman {
+    padding: 20px 16px 32px;
+  }
+
+  .topbar {
+    gap: 10px;
+  }
+
+  .topbar-kanan {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .topbar-tanggal,
+  .topbar-user-teks,
+  .topbar-user > i {
+    display: none;
+  }
+}
+
+/* ---------- Logo brand di sidebar (gambar) ---------- */
+
+/* Logo mentok penuh ke tepi atas/kiri/kanan sidebar: tanpa padding,
+   latar putih. Bagian transparan di tepi Smart1.png dipotong lewat
+   CSS (tanpa mengubah file gambar). */
+
+.sb-brand {
+  margin: -22px -14px 20px;
+  padding: 0;
+}
+
+.sb-logo-gambar {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1000 / 268; /* tinggi bar putih: tadinya 328 */
+  overflow: hidden;
+  padding: 0;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.sb-logo-gambar:focus-visible {
+  outline: 3px solid #95d5b2;
+  outline-offset: -3px;
+}
+
+.sb-logo-gambar img {
+  display: block;
+  width: 80%; /* ukuran logo (tadinya 73.1%) */
+  max-width: none;
+  height: auto;
+  margin-left: 9.536%; /* tengah kiri-kanan */
+  margin-top: -3.34%; /* tengah atas-bawah */
+}
+
+/* ============================================================
+   Tombol hamburger + sidebar bisa dikecilkan (layar lebar)
+   ============================================================ */
+
+/* Hamburger selalu terlihat (sebelumnya hanya tampil di layar kecil) */
+.btn-hamburger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+/* Tinggi bar logo dibuat tetap (248px x 268/1000) supaya logo penuh
+   dan logo ikon bisa saling memudar tanpa mengubah tinggi. */
+.sb-logo-gambar {
+  position: relative;
+  aspect-ratio: auto;
+  height: 66.5px;
+}
+.sb-logo-gambar .sb-logo-penuh {
+  position: absolute;
+  left: 23.65px;
+  top: -8.28px;
+  width: 198.4px;
+  margin: 0;
+}
+.sb-logo-gambar .sb-logo-ikon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: auto;
+  height: 38px;
+  margin: 0;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.85);
+  pointer-events: none;
+}
+
+/* Lebar isi dikunci supaya teks tidak "patah baris" saat animasi;
+   sisanya dipotong oleh overflow sidebar. */
+.sidebar {
+  overflow-x: hidden;
+}
+.sb-nav a {
+  overflow: hidden;
+  white-space: normal;
+}
+.sb-nav a span {
+  flex: 0 0 166px;
+  width: 166px;
+}
+.sb-toko {
+  overflow: hidden;
+}
+.sb-toko > div:last-child {
+  flex: 0 0 152px;
+  width: 152px;
+}
+.sb-user {
+  overflow: hidden;
+}
+.sb-user-teks {
+  flex: 1 0 120px;
+}
+.sb-user > i {
+  flex-shrink: 0;
+}
+
+/* Tooltip nama menu saat sidebar kecil */
+.sb-tip {
+  position: fixed;
+  z-index: 100;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #102a20;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  animation: sbTipMasuk 0.15s ease both;
+}
+@keyframes sbTipMasuk {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Animasi halus: hanya aktif setelah tombol diklik,
+   jadi saat halaman dibuka tidak ada "gerakan" yang mengganggu ---------- */
+html.sb-anim .sidebar {
+  transition:
+    width 0.32s var(--ease),
+    transform 0.28s var(--ease);
+}
+html.sb-anim .main {
+  transition: margin-left 0.32s var(--ease);
+}
+html.sb-anim .sb-logo-penuh,
+html.sb-anim .sb-logo-ikon,
+html.sb-anim .sb-nav a span,
+html.sb-anim .sb-toko > div:last-child,
+html.sb-anim .sb-user-teks,
+html.sb-anim .sb-user > i {
+  transition:
+    opacity 0.2s ease,
+    transform 0.32s var(--ease);
+}
+html.sb-anim .sb-toko,
+html.sb-anim .sb-user {
+  transition:
+    padding 0.32s var(--ease),
+    background-color 0.15s ease;
+}
+
+/* ---------- Keadaan sidebar kecil (hanya ikon) ---------- */
+@media (min-width: 1025px) {
+  /* 70px = 28px padding sidebar + 42px (12 + 18 ikon + 12), jadi ikon
+     otomatis berada di tengah tanpa perlu mengubah perataan. */
+  html.sb-kecil {
+    --sidebar-w: 70px;
+  }
+
+  html.sb-kecil .sb-logo-penuh {
+    opacity: 0;
+  }
+  html.sb-kecil .sb-logo-ikon {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  html.sb-kecil .sb-nav a span,
+  html.sb-kecil .sb-toko > div:last-child,
+  html.sb-kecil .sb-user-teks,
+  html.sb-kecil .sb-user > i {
+    opacity: 0;
+  }
+
+  html.sb-kecil .sb-toko {
+    padding-left: 3px;
+    padding-right: 3px;
+  }
+  html.sb-kecil .sb-user {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  html.sb-kecil .sidebar {
+    scrollbar-width: none;
+  }
+  html.sb-kecil .sidebar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.sb-anim .sidebar,
+  html.sb-anim .main,
+  html.sb-anim .sb-logo-penuh,
+  html.sb-anim .sb-logo-ikon,
+  html.sb-anim .sb-nav a span,
+  html.sb-anim .sb-toko,
+  html.sb-anim .sb-toko > div:last-child,
+  html.sb-anim .sb-user,
+  html.sb-anim .sb-user-teks,
+  html.sb-anim .sb-user > i {
+    transition: none;
+  }
+}

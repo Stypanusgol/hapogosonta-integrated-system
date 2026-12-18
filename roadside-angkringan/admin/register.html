@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>Roadside — Registrasi Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/login.css" />
+    <!-- ==== PWA: Manifest, Icon & Meta (jangan dihapus) ==== -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#170f0a" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/icons/favicon-16x16.png"
+    />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Roadside" />
+  </head>
+  <body>
+    <div class="panggung">
+      <div class="konten">
+        <div class="logo-wrap">
+          <img
+            src="/assets/img/logo-roadside.png"
+            alt="Roadside"
+            class="logo-img"
+          />
+        </div>
+
+        <div class="sapaan-icon">
+          <i class="fa-solid fa-user-plus"></i>
+        </div>
+        <p class="sapaan-judul">Daftar Admin</p>
+        <p class="sapaan-sub">
+          Buat akun admin baru untuk bisa mengakses dashboard.
+        </p>
+
+        <!-- ============================================================
+             KARTU REGISTRASI
+        ============================================================ -->
+        <form class="kartu" id="formRegister" novalidate>
+          <p class="kartu-judul">Registrasi Admin</p>
+          <p class="kartu-sub">
+            Lengkapi data di bawah ini untuk membuat akun admin baru.
+          </p>
+
+          <label class="input-label" for="inputKodeAkses"
+            >Kode Akses Developer</label
+          >
+          <div class="input-wrap">
+            <i class="fa-solid fa-key icon-input"></i>
+            <input
+              type="text"
+              id="inputKodeAkses"
+              placeholder="Masukkan kode akses dari developer"
+              autocomplete="off"
+            />
+            <span class="icon-kode-cek" id="iconKodeAksesCek">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M7 12.5l3.2 3.2L17 8.5"></path>
+              </svg>
+            </span>
+          </div>
+          <p class="pesan-error" id="pesanErrorKodeAkses">
+            Kode akses developer jangan kosong ya.
+          </p>
+
+          <div class="baris-dua-kolom">
+            <div class="kolom">
+              <label class="input-label" for="inputNamaDepan">Nama Depan</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-user icon-input"></i>
+                <input
+                  type="text"
+                  id="inputNamaDepan"
+                  placeholder="Budi"
+                  autocomplete="given-name"
+                />
+              </div>
+              <p class="pesan-error" id="pesanErrorNamaDepan">
+                Nama depan jangan kosong ya.
+              </p>
+            </div>
+
+            <div class="kolom">
+              <label class="input-label" for="inputNamaBelakang"
+                >Nama Belakang</label
+              >
+              <div class="input-wrap">
+                <i class="fa-solid fa-user icon-input"></i>
+                <input
+                  type="text"
+                  id="inputNamaBelakang"
+                  placeholder="Santoso"
+                  autocomplete="family-name"
+                />
+              </div>
+              <p class="pesan-error" id="pesanErrorNamaBelakang">
+                Nama belakang jangan kosong ya.
+              </p>
+            </div>
+          </div>
+
+          <label class="input-label" for="inputEmail">Email</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-envelope icon-input"></i>
+            <input
+              type="email"
+              id="inputEmail"
+              placeholder="admin@roadsidecoffee.id"
+              autocomplete="username"
+            />
+          </div>
+          <p class="pesan-error" id="pesanErrorEmail">
+            Email jangan kosong ya, isi dulu buat lanjut daftar.
+          </p>
+
+          <label class="input-label" for="inputPassword">Password</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock icon-input"></i>
+            <input
+              type="password"
+              id="inputPassword"
+              placeholder="Minimal 6 karakter"
+              autocomplete="new-password"
+            />
+            <button
+              type="button"
+              class="btn-toggle-password"
+              id="btnTogglePassword"
+              aria-label="Tampilkan password"
+            >
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+          <p class="pesan-error" id="pesanErrorPassword">
+            Password minimal 6 karakter ya.
+          </p>
+
+          <label class="input-label" for="inputKonfirmasiPassword"
+            >Konfirmasi Password</label
+          >
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock icon-input"></i>
+            <input
+              type="password"
+              id="inputKonfirmasiPassword"
+              placeholder="Ulangi password"
+              autocomplete="new-password"
+            />
+            <button
+              type="button"
+              class="btn-toggle-password"
+              id="btnToggleKonfirmasiPassword"
+              aria-label="Tampilkan konfirmasi password"
+            >
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+          <p class="pesan-error" id="pesanErrorKonfirmasiPassword">
+            Konfirmasi password belum cocok nih.
+          </p>
+
+          <button type="submit" class="btn-login" id="btnRegister">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Daftar</span>
+          </button>
+
+          <p class="link-daftar">
+            Sudah punya akun admin?
+            <a href="login.html">Masuk di sini</a>
+          </p>
+        </form>
+
+        <p class="catatan-akses">
+          <i class="fa-solid fa-shield-halved"></i>
+          Akses terbatas untuk admin.<br />
+          Data yang kamu isi hanya dipakai untuk keperluan login dashboard.
+        </p>
+      </div>
+    </div>
+
+    <script type="module" src="js/register.js"></script>
+    <!-- ==== PWA: registrasi Service Worker (app shell cache) ==== -->
+    <script type="module">
+      import { registerServiceWorker } from "/js/pwa-install.js";
+      registerServiceWorker();
+    </script>
+  </body>
+</html>

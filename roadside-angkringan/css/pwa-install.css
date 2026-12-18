@@ -1,0 +1,229 @@
+/* ============================================================
+   pwa-install.css — Tombol & Popup "Install Aplikasi"
+   Palet warna disamakan dengan css/welcome.css biar menyatu:
+   dark bg #170f0a, gradient amber #d49258 → #986b43, cream #f4ecdd
+   ============================================================ */
+
+/* ---------- Tombol mengambang "Install Aplikasi" ---------- */
+/* Posisi: tengah bawah layar (biar nggak numpuk sama tombol admin di kanan bawah).
+   Semua transform di bawah WAJIB diawali translateX(-50%) supaya tetap di tengah. */
+.pwa-install-btn {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d49258, #986b43);
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 8px 24px rgba(23, 15, 10, 0.45);
+  white-space: nowrap;
+  cursor: pointer;
+
+  /* Default: disembunyikan sampai beforeinstallprompt nembak */
+  opacity: 0;
+  transform: translateX(-50%) translateY(24px) scale(0.9);
+  pointer-events: none;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pwa-install-btn__icon {
+  font-size: 14px;
+}
+
+.pwa-install-btn--show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+  pointer-events: auto;
+  animation: pwaBtnPulse 2.4s ease-in-out 0.6s 2;
+}
+
+.pwa-install-btn--hide {
+  opacity: 0;
+  transform: translateX(-50%) translateY(24px) scale(0.9);
+  pointer-events: none;
+}
+
+.pwa-install-btn:hover {
+  filter: brightness(1.08);
+  transform: translateX(-50%) translateY(-2px) scale(1.02);
+}
+
+.pwa-install-btn:active {
+  transform: translateX(-50%) translateY(0) scale(0.97);
+}
+
+@keyframes pwaBtnPulse {
+  0%,
+  100% {
+    box-shadow: 0 8px 24px rgba(23, 15, 10, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 8px 24px rgba(23, 15, 10, 0.45),
+      0 0 0 8px rgba(212, 146, 88, 0.18);
+  }
+}
+
+/* ---------- Popup ajakan install ---------- */
+.pwa-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  background: rgba(23, 15, 10, 0);
+  pointer-events: none;
+  transition: background 0.35s ease;
+}
+
+.pwa-popup--show {
+  background: rgba(23, 15, 10, 0.55);
+  pointer-events: auto;
+}
+
+.pwa-popup__card {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  background: linear-gradient(160deg, #2a1c12, #170f0a);
+  border: 1px solid rgba(212, 146, 88, 0.25);
+  border-radius: 22px;
+  padding: 26px 22px 22px;
+  text-align: center;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.4);
+
+  transform: translateY(40px);
+  opacity: 0;
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.35s ease;
+}
+
+.pwa-popup--show .pwa-popup__card {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.pwa-popup__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(244, 236, 221, 0.08);
+  color: #d8cdbc;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.pwa-popup__close:hover {
+  background: rgba(244, 236, 221, 0.18);
+}
+
+.pwa-popup__icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #d49258, #986b43);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(212, 146, 88, 0.35);
+}
+
+.pwa-popup__icon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.pwa-popup__judul {
+  margin: 0 0 8px;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 800;
+  font-size: 19px;
+  color: #f4ecdd;
+}
+
+.pwa-popup__desc {
+  margin: 0 0 20px;
+  font-family: "Inter", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #d8cdbc;
+}
+
+.pwa-popup__aksi {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pwa-popup__btn-install {
+  border: none;
+  border-radius: 14px;
+  padding: 13px;
+  background: linear-gradient(135deg, #d49258, #986b43);
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 14.5px;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease;
+}
+
+.pwa-popup__btn-install:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.pwa-popup__btn-install:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.pwa-popup__btn-nanti {
+  border: none;
+  background: transparent;
+  color: #a89b87;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 8px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.pwa-popup__btn-nanti:hover {
+  color: #d8cdbc;
+}
+
+/* Layar lebar (desktop/tablet): popup jadi card tengah, bukan nempel bawah */
+@media (min-width: 640px) {
+  .pwa-popup {
+    align-items: center;
+  }
+  .pwa-popup__card {
+    transform: translateY(20px) scale(0.96);
+  }
+  .pwa-popup--show .pwa-popup__card {
+    transform: translateY(0) scale(1);
+  }
+}
