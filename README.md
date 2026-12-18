@@ -108,31 +108,36 @@ Akun demo disediakan untuk membantu juri TECHCOMFEST 2027 mencoba dan mengevalua
 - JavaScript
 - Firebase
 
+
 ## Struktur Proyek
 
 Repository ini menggabungkan source code dari dua aplikasi dalam satu repository.
 
+```text
 hapogosonta-integrated-system/
 │
 ├── roadside-angkringan/
-│ └── Source code Roadside Angkringan
+│   └── Source code Roadside Angkringan
 │
 ├── smartstock/
-│ └── Source code SmartStock
+│   └── Source code SmartStock
 │
 └── README.md
+```
 
 ## Cara Menjalankan Proyek
 
 1. Clone repository:
 
-   bash
+   ```bash
    git clone https://github.com/Stypanusgol/hapogosonta-integrated-system.git
+   ```
 
 2. Masuk ke folder repository:
 
-   bash
+   ```bash
    cd hapogosonta-integrated-system
+   ```
 
 3. Pilih folder aplikasi yang ingin dijalankan:
    - `roadside-angkringan`
