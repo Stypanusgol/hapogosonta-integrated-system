@@ -1,115 +1,181 @@
-# HAPOGOSANTA Integrated UMKM Management System
+# 🍢 HAPOGOSANTA Integrated UMKM Management System
 
-## Tentang Proyek
+> Solusi digital terpadu untuk pemesanan, kasir, dan manajemen persediaan UMKM kuliner.
 
-**Hapogosanta Integrated UMKM Management System** merupakan solusi berbasis web yang dirancang untuk membantu pengelolaan operasional bisnis UMKM kuliner secara digital.
+**Dikembangkan untuk TECHCOMFEST 2027 oleh Hapogosanta Team**
 
-Sistem ini terdiri dari dua aplikasi yang saling melengkapi, yaitu **Roadside Angkringan** dan **SmartStock**.
+| Aplikasi | Fungsi | Demo |
+| --- | --- | --- |
+| 🛒 **Roadside Angkringan** | Pemesanan online, POS/kasir, dan pengelolaan penjualan | [roadside-angkringan.web.app](https://roadside-angkringan.web.app/) |
+| 📦 **SmartStock** | Manajemen persediaan, penggunaan bahan, waste, dan analisis operasional | [smart-stok.web.app](https://smart-stok.web.app/) |
 
-Roadside Angkringan berfokus pada pengelolaan pemesanan dan transaksi penjualan, sedangkan SmartStock berfokus pada pengelolaan persediaan bahan baku, penggunaan bahan, pencatatan limbah, serta analisis operasional usaha.
+---
 
-Melalui kedua aplikasi ini, pelaku UMKM kuliner dapat mengelola kegiatan usaha secara lebih praktis, terstruktur, dan efisien.
+## 📖 Daftar Isi
 
-## Demo Aplikasi
+1. [Tentang Proyek](#-tentang-proyek)
+2. [Latar Belakang dan Tujuan](#-latar-belakang-dan-tujuan)
+3. [Alur Sistem](#-alur-sistem)
+4. [Roadside Angkringan](#-roadside-angkringan)
+5. [SmartStock](#-smartstock)
+6. [Sistem Identitas Perusahaan (Shop ID)](#-sistem-identitas-perusahaan-shop-id)
+7. [Panduan Pengujian untuk Juri](#-panduan-pengujian-untuk-juri)
+8. [Teknologi yang Digunakan](#-teknologi-yang-digunakan)
+9. [Struktur Proyek](#-struktur-proyek)
+10. [Cara Menjalankan Proyek](#-cara-menjalankan-proyek)
+11. [Tim Pengembang](#-tim-pengembang)
+12. [Lisensi](#-lisensi)
 
-### 1. Roadside Angkringan
+---
 
-Aplikasi pemesanan online dan Point of Sale (POS) untuk membantu proses pemesanan, transaksi, pengelolaan penjualan, menu, serta aktivitas kasir.
+## 📌 Tentang Proyek
 
-**Link Aplikasi:** [https://roadside-angkringan.web.app/](https://roadside-angkringan.web.app/)
+**Hapogosanta Integrated UMKM Management System** adalah solusi berbasis web untuk membantu pengelolaan operasional bisnis UMKM kuliner secara digital.
 
-### 2. SmartStock
+Sistem terdiri dari dua aplikasi yang saling melengkapi:
 
-Aplikasi manajemen persediaan dan operasional bahan baku yang membantu pelaku usaha memantau stok, mencatat aktivitas persediaan, mengelola penggunaan bahan, serta menganalisis kondisi operasional usaha.
+- **Roadside Angkringan** berfokus pada pemesanan dan transaksi penjualan.
+- **SmartStock** berfokus pada persediaan bahan baku, penggunaan bahan, pencatatan limbah, dan analisis operasional usaha.
 
-**Link Aplikasi:** [https://smart-stok.web.app/](https://smart-stok.web.app/)
+Dengan keduanya, pelaku UMKM kuliner dapat mengelola usaha secara lebih praktis, terstruktur, dan efisien.
 
-## Fitur Utama
+## 🎯 Latar Belakang dan Tujuan
 
-### Roadside Angkringan
+Banyak UMKM kuliner masih mencatat pesanan, penjualan, dan stok bahan secara manual. Cara ini rentan terhadap pesanan yang terlewat, selisih stok, bahan terbuang tanpa tercatat, dan laporan keuangan yang sulit dipantau.
 
-- **Pemesanan Online:** Memudahkan pelanggan melakukan pemesanan secara digital.
-- **Pemesanan Praktis untuk Pelanggan:** Pelanggan cukup mengisi **nama** dan **nomor tempat duduk** untuk memesan, tanpa perlu membuat akun atau mendaftar.
-- **Pengelolaan Transaksi:** Membantu pencatatan dan pengelolaan transaksi penjualan.
-- **Sistem Kasir (POS):** Mendukung aktivitas transaksi dan pelayanan pelanggan dengan mendatangi ke meja pelanggan yang mau mesan.
-- **Pengelolaan Menu:** Membantu pengelolaan daftar menu yang tersedia.
+Hapogosanta hadir untuk:
 
-### SmartStock
+- Mempermudah pelanggan memesan tanpa proses pendaftaran yang rumit.
+- Membantu penjual mengelola pesanan, menu, dan transaksi dalam satu dashboard.
+- Menjaga ketersediaan stok melalui pencatatan pembelian, penggunaan, waste, dan stock opname.
+- Menyajikan data penjualan dan operasional untuk pengambilan keputusan usaha.
 
-- **Dashboard:** Menampilkan ringkasan informasi dan kondisi persediaan usaha.
-- **Keuangan:** Menyediakan informasi keuangan untuk membantu pemantauan kondisi usaha.
-- **Bahan Baku:** Mengelola data bahan baku yang digunakan dalam operasional usaha.
-- **Resep & Menu:** Mengelola resep dan kebutuhan bahan baku untuk setiap menu.
-- **Pembelian (Stock In):** Mencatat pembelian dan penambahan stok bahan baku.
-- **Penggunaan (Stock Usage):** Mencatat penggunaan bahan baku dalam kegiatan operasional.
-- **Waste Management:** Mencatat dan mengelola bahan baku yang terbuang atau mengalami kerusakan.
-- **Stock Opname:** Membantu pemeriksaan dan pencocokan stok fisik dengan catatan persediaan.
-- **Analisis Statistik:** Menampilkan informasi statistik untuk membantu analisis persediaan dan operasional.
-- **Laporan:** Menyediakan laporan terkait aktivitas dan pengelolaan persediaan.
-- **Pengaturan:** Mengelola konfigurasi dan pengaturan aplikasi sera sinkronisasi data dari roadside angkrignan.
+## 🔄 Alur Sistem
 
-## Cara Pemesanan untuk Pelanggan (Roadside Angkringan)
+```text
+Pelanggan                     Roadside Angkringan                   SmartStock
+─────────                     ───────────────────                   ──────────
+Isi nama + nomor meja  ──►    Pesanan masuk ke admin/kasir
+Pilih menu & bayar     ──►    Transaksi tercatat           ──►     Data tersinkronisasi
+(cash / QRIS)                 Pesanan diproses & diantar           (penjualan & penggunaan bahan)
+Terima kode unik pesanan                                           Stok, waste, opname, laporan
+```
 
-Pelanggan yang ingin membeli di Roadside Angkringan **tidak perlu membuat akun atau login**. Cukup ikuti langkah berikut:
+---
+
+## 🛒 Roadside Angkringan
+
+Aplikasi pemesanan online dan Point of Sale (POS) dengan dua sisi: **pelanggan** dan **admin**.
+
+### 👤 Sisi Pelanggan
+
+Pelanggan **tidak perlu membuat akun atau login**. Cukup:
 
 1. Buka aplikasi Roadside Angkringan.
-2. Isi **Nama** pelanggan.
-3. Isi **Nomor Tempat Duduk**.
-4. Pilih menu yang diinginkan, lalu selesaikan pembayaran baik cash atau qris lalu lakukan pesanan diproses.
-5. Pesanan akan diterima oleh kasir/penjual dan diantar ke tempat duduk sesuai nomor yang diisi.
+2. Isi **Nama**.
+3. Isi **Nomor Meja / Tempat Duduk**.
+4. Pilih menu yang diinginkan.
+5. Selesaikan pembayaran, baik **tunai (cash)** maupun **QRIS**, lalu pesanan diproses.
+6. Setelah memesan, pelanggan mendapatkan **kode unik pesanan** agar pesanan tidak hilang dan dapat dilacak kembali.
+7. Pesanan diterima kasir/penjual dan diantar ke meja sesuai nomor yang diisi.
 
-> Hanya dua data yang dibutuhkan dari pelanggan: **nama** dan **nomor tempat duduk**.
+> Data yang dibutuhkan dari pelanggan hanya **nama**, **nomor meja**, dan **kode unik** yang diberikan sistem setelah memesan.
 
-## Sistem Identitas Perusahaan (Shop ID)
+### 🛠️ Sisi Admin (Roadside Admin)
 
-Aplikasi menggunakan **Shop ID (kode unik perusahaan)** sebagai identitas masing-masing usaha.
+Sisi admin digunakan oleh pemilik, kasir, atau pengelola usaha setelah login. Berikut menu dan fitur yang tersedia:
 
-Setiap perusahaan memiliki Shop ID tersendiri untuk mengidentifikasi dan mengelompokkan data operasionalnya.
+| Menu | Penjelasan |
+| --- | --- |
+| **📊 Dashboard** | Ringkasan kondisi penjualan secara langsung (real-time). Menampilkan **Pendapatan Hari Ini** (dengan filter periode dan tombol sembunyikan/tampilkan nominal), **Pesanan Terbaru**, jumlah **Transaksi**, jumlah **Cup Terjual**, dan **Total Pengunjung**. Tersedia juga grafik **Tren Pendapatan 7 Hari Terakhir** beserta informasi hari paling ramai pelanggan. |
+| **🍽️ Kelola Menu** | Menambah, mengubah, dan mengelola daftar menu yang ditampilkan kepada pelanggan. |
+| **🧾 Pesanan Masuk** | Memantau pesanan yang baru dikirim pelanggan agar dapat segera diproses dan diantar ke meja. |
+| **🕘 Riwayat Transaksi** | Melihat catatan transaksi yang telah selesai sebagai arsip dan bahan evaluasi penjualan. |
+| **👥 Data Pengunjung** | Melihat data pelanggan yang telah melakukan pemesanan. |
+| **👤 Akun Saya** | Mengelola informasi akun pengguna admin. |
 
-Sistem ini dirancang agar data setiap perusahaan terpisah sehingga satu usaha tidak dapat mengakses data milik usaha lainnya.
+**Fitur pendukung pada antarmuka admin:**
+
+- **Tombol Kasir:** akses cepat ke mode POS. Kasir dapat mendatangi meja pelanggan dan membuat pesanan langsung.
+- **Notifikasi:** penanda jumlah pesanan baru yang masuk.
+- **Indikator Live:** menandakan dashboard terhubung dan data diperbarui secara langsung.
+- **Tampilan (Tema):** pilihan mode **Gelap**, **Terang**, atau **Auto** mengikuti perangkat.
+- **Logout:** keluar dari akun dengan aman.
+
+---
+
+## 📦 SmartStock
+
+Aplikasi manajemen persediaan dan operasional bahan baku yang membantu pelaku usaha memantau stok, mencatat aktivitas persediaan, mengelola penggunaan bahan, dan menganalisis kondisi operasional.
+
+| Fitur | Penjelasan |
+| --- | --- |
+| **Dashboard** | Ringkasan informasi dan kondisi persediaan usaha. |
+| **Keuangan** | Informasi keuangan untuk memantau kondisi usaha. |
+| **Bahan Baku** | Pengelolaan data bahan baku yang digunakan dalam operasional. |
+| **Resep & Menu** | Pengelolaan resep dan kebutuhan bahan baku untuk setiap menu. |
+| **Pembelian (Stock In)** | Pencatatan pembelian dan penambahan stok bahan baku. |
+| **Penggunaan (Stock Usage)** | Pencatatan penggunaan bahan baku dalam kegiatan operasional. |
+| **Waste Management** | Pencatatan bahan baku yang terbuang atau rusak. |
+| **Stock Opname** | Pemeriksaan dan pencocokan stok fisik dengan catatan persediaan. |
+| **Analisis Statistik** | Informasi statistik untuk analisis persediaan dan operasional. |
+| **Laporan** | Laporan aktivitas dan pengelolaan persediaan. |
+| **Pengaturan** | Konfigurasi aplikasi serta sinkronisasi data dari Roadside Angkringan. |
+
+---
+
+## 🏷️ Sistem Identitas Perusahaan (Shop ID)
+
+Aplikasi menggunakan **Shop ID** (kode unik perusahaan) sebagai identitas masing-masing usaha. Setiap perusahaan memiliki Shop ID tersendiri untuk mengidentifikasi dan mengelompokkan data operasionalnya.
+
+Sistem dirancang agar data setiap perusahaan **terpisah**, sehingga satu usaha tidak dapat mengakses data usaha lainnya.
 
 Contoh format Shop ID:
 
-| Perusahaan   | Contoh Shop ID |
-| ------------ | -------------- |
-| Angkringan A | SHOP-ANG001    |
-| Kedai B      | SHOP-KED002    |
-| Warung C     | SHOP-WRG003    |
+| Perusahaan | Contoh Shop ID |
+| --- | --- |
+| Angkringan A | SHOP-ANG001 |
+| Kedai B | SHOP-KED002 |
+| Warung C | SHOP-WRG003 |
 
-_Contoh di atas hanya ilustrasi format kode._
+*Contoh di atas hanya ilustrasi format kode.*
 
-## Akun Demo untuk Pengujian
+---
 
-Akun demo disediakan untuk membantu juri TECHCOMFEST 2027 mencoba dan mengevaluasi aplikasi.
+## 🧪 Panduan Pengujian untuk Juri
 
-### SmartStock
+Akun demo disediakan untuk membantu juri **TECHCOMFEST 2027** mencoba dan mengevaluasi aplikasi.
 
-- **Email:** demo.smartstock@gmail.com
-- **Password:** SmartStockDemo#2027
-- **Shop ID:** BNW-NSN-86X7-KQ4P
+### Akun Demo
 
-### Roadside Angkringan
+| Aplikasi | Email | Password | Shop ID |
+| --- | --- | --- | --- |
+| **SmartStock** | demo.smartstock@gmail.com | `SmartStockDemo#2027` | `BNW-NSN-86X7-KQ4P` |
+| **Roadside Angkringan (Admin)** | demo.order@gmail.com | `OrderDemo#2027` | `BNW-NSN-86X7-KQ4P` |
 
-- **Email:** demo.order@gmail.com
-- **Password:** OrderDemo#2027
-- **Shop ID:** BNW-NSN-86X7-KQ4P
+### Skenario Uji yang Disarankan
 
-**Catatan:**
+1. **Sebagai pelanggan:** buka [Roadside Angkringan](https://roadside-angkringan.web.app/), isi nama dan nomor meja, pilih menu, lalu lakukan pemesanan. Catat kode unik yang diberikan.
+2. **Sebagai admin:** login ke sisi admin Roadside Angkringan, lalu periksa **Pesanan Masuk**, **Dashboard**, dan **Riwayat Transaksi**.
+3. **Sebagai pengelola stok:** login ke [SmartStock](https://smart-stok.web.app/), lalu jelajahi **Bahan Baku**, **Resep & Menu**, **Stock In/Usage**, **Waste**, **Stock Opname**, dan **Laporan**.
+
+### Catatan
 
 - Gunakan Shop ID yang sesuai dengan akun demo.
-- Akun ini disediakan khusus untuk demonstrasi dan evaluasi aplikasi.
-- Jangan mengubah atau menghapus data penting yang digunakan untuk demonstrasi.
+- Akun disediakan khusus untuk demonstrasi dan evaluasi aplikasi.
+- Mohon tidak mengubah atau menghapus data penting yang digunakan untuk demonstrasi.
 - Akun di atas digunakan oleh sisi pengelola (kasir/admin). Pelanggan tidak memerlukan akun untuk memesan.
 
-## Teknologi yang Digunakan
+---
+
+## 🧰 Teknologi yang Digunakan
 
 - HTML
 - CSS
 - JavaScript
-- Firebase
+- Firebase (database dan hosting)
 
-
-## Struktur Proyek
+## 🗂️ Struktur Proyek
 
 Repository ini menggabungkan source code dari dua aplikasi dalam satu repository.
 
@@ -125,7 +191,7 @@ hapogosonta-integrated-system/
 └── README.md
 ```
 
-## Cara Menjalankan Proyek
+## ▶️ Cara Menjalankan Proyek
 
 1. Clone repository:
 
@@ -147,10 +213,14 @@ hapogosonta-integrated-system/
 
 5. Jalankan aplikasi menggunakan lingkungan pengembangan yang sesuai dengan konfigurasi proyek.
 
-## Tim Pengembang
+## 👥 Tim Pengembang
 
 **Hapogosanta Team**
 
 - Nico Stypanus Nainggolan
 - Fiona R. Pardede
 - Eros Indah Manurung
+
+## 📄 Lisensi
+
+Proyek ini dikembangkan untuk keperluan kompetisi dan demonstrasi. Ketentuan penggunaan dan distribusi source code mengikuti kebijakan tim pengembang.
